@@ -57,7 +57,7 @@ export default function ReservationsAdminClient({ initial }: { initial: Reservat
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-3">
         {reservations.length === 0 ? (
-          <p className="rounded-lg border-2 border-dashed border-[color:var(--vb-line)] p-10 text-center text-zinc-500">
+          <p className="rounded-lg border border-dashed border-[color:var(--vb-line)] p-10 text-center text-zinc-500">
             No reservations yet. Reserve your first username on the right.
           </p>
         ) : (
@@ -72,7 +72,7 @@ export default function ReservationsAdminClient({ initial }: { initial: Reservat
               <button
                 onClick={() => remove(r.id, r.username)}
                 disabled={busy}
-                className="flex-none rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+                className="flex-none rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
               >
                 Remove
               </button>

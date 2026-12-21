@@ -87,7 +87,7 @@ export default function FollowButton({
         } ${size === 'sm' ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'} ${
           following
             ? 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-300'
-            : 'border-[#0c0c13] bg-brand-600 text-white shadow-[3px_3px_0_0_var(--vb-ink)] hover:-translate-x-px hover:-translate-y-px hover:bg-brand-500 hover:shadow-[4px_4px_0_0_var(--vb-ink)]'
+            : 'border-brand-400/40 bg-brand-500 text-white hover:-translate-x-px hover:-translate-y-px hover:bg-brand-500'
         }`}
       >
         {following ? (

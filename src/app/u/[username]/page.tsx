@@ -115,7 +115,7 @@ export default async function ProfilePage({ params }: Props) {
 
   return (
     <div className="pt-4 sm:pt-6">
-      <div className="animate-fade-up relative h-40 overflow-hidden rounded-xl border-2 border-[color:var(--vb-line)] shadow-[6px_6px_0_0_var(--vb-ink)] sm:h-44 lg:h-48">
+      <div className="animate-fade-up relative h-40 overflow-hidden rounded-xl border border-[color:var(--vb-line)] sm:h-44 lg:h-48">
         {profile.bannerUrl && profile.bannerType === 'video' ? (
           <video
             src={profile.bannerUrl}
@@ -215,7 +215,7 @@ export default async function ProfilePage({ params }: Props) {
           {badges.map((badge) => (
             <span
               key={badge.id}
-              className="inline-flex items-center gap-1 rounded border border-black/40 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-white shadow-[2px_2px_0_0_var(--vb-ink)]"
+              className="inline-flex items-center gap-1 rounded border border-black/40 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-white"
               style={{ background: `linear-gradient(100deg, ${badge.from}, ${badge.to})` }}
               title={badge.label}
             >

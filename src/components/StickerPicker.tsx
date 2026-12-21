@@ -131,7 +131,7 @@ export default function StickerPicker({
                 aria-label={`Insert sticker ${s.token}${s.label ? ` (${s.label})` : ''}`}
                 title={`${s.token}${s.label ? ` — ${s.label}` : ''}`}
                 onClick={() => onSelect(s.token)}
-                className="flex aspect-square min-h-[44px] items-center justify-center overflow-hidden rounded-md border-2 border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] p-1 transition-colors hover:border-brand-400/60 hover:bg-[#14141e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                className="flex aspect-square min-h-[44px] items-center justify-center overflow-hidden rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] p-1 transition-colors hover:border-brand-400/60 hover:bg-[#14141e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
               >
                 <span className="flex h-9 w-9 items-center justify-center text-2xl">
                   <StickerImage

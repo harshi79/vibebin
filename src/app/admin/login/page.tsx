@@ -13,7 +13,7 @@ export default async function AdminLoginPage() {
       <div className="w-full max-w-md">
         <div className="animate-fade-up card rounded-xl p-8">
           <div className="mb-6 text-center">
-            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border-2 border-[#0c0c13] bg-amber-500 text-xl shadow-[4px_4px_0_0_var(--vb-ink)]">
+            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-brand-400/40 bg-amber-500 text-xl">
               🛡
             </div>
             <h1 className="text-2xl font-black uppercase tracking-tight text-white">Admin sign-in</h1>

@@ -72,7 +72,7 @@ export default function RichPasteView({ doc, stickers, language, bare = false }:
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] shadow-[6px_6px_0_0_var(--vb-ink)]">
+    <div className="overflow-hidden rounded-lg border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)]">
       <div className="flex items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line-soft)] bg-black/30 px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="window-dots" aria-hidden="true">

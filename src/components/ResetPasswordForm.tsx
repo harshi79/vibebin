@@ -52,7 +52,7 @@ export default function ResetPasswordForm({ initialToken }: { initialToken: stri
     return (
       <div className="grid min-h-[72vh] place-items-center py-6 sm:py-8">
         <div className="card animate-fade-up w-full max-w-md rounded-xl p-6 text-center sm:p-8">
-          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border-2 border-[#0c0c13] bg-emerald-600 text-xl shadow-[4px_4px_0_0_var(--vb-ink)] sm:h-14 sm:w-14">
+          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border border-brand-400/40 bg-emerald-600 text-xl sm:h-14 sm:w-14">
             ✅
           </div>
           <p className="eyebrow justify-center">Password updated</p>
@@ -80,7 +80,7 @@ export default function ResetPasswordForm({ initialToken }: { initialToken: stri
       <div className="animate-fade-up w-full max-w-lg">
         <div className="card rounded-xl p-6 sm:p-8">
           <div className="mb-6 text-center">
-            <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border-2 border-[#0c0c13] bg-brand-600 text-xl shadow-[4px_4px_0_0_var(--vb-ink)] sm:h-14 sm:w-14">
+            <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border border-brand-400/40 bg-brand-500 text-xl sm:h-14 sm:w-14">
               🔒
             </div>
             <p className="eyebrow justify-center">Choose a new password</p>

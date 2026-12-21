@@ -243,7 +243,7 @@ export default async function PastePage({ params }: Props) {
               <ProfileHoverCard data={authorHover} following={followingAuthor} guest={!session}>
                 <Link
                   href={`/u/${authorRow.username}`}
-                  className="inline-flex min-w-0 max-w-[200px] items-center gap-2 rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-3 text-xs font-bold text-zinc-200 transition-colors hover:border-brand-400/60 hover:bg-[#1a1a24] sm:max-w-[240px]"
+                  className="inline-flex min-w-0 max-w-[200px] items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-3 text-xs font-bold text-zinc-200 transition-colors hover:border-brand-400/60 hover:bg-[#1d2228] sm:max-w-[240px]"
                 >
                   <Avatar value={authorRow.avatarUrl} label={authorRow.username} className="h-5 w-5 sm:h-6 sm:w-6" />
                   <span className="min-w-0 truncate">{authorRow.displayName || authorRow.username}</span>

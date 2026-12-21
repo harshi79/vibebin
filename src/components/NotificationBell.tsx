@@ -200,7 +200,7 @@ export default function NotificationBell({ onOpen }: Props) {
         ref={bellRef}
         type="button"
         onClick={toggle}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#40404f] hover:bg-[#1a1a24]"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228]"
         aria-label={badge ? `Notifications, ${badge} unread` : 'Notifications'}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -242,7 +242,7 @@ export default function NotificationBell({ onOpen }: Props) {
             id="notification-panel"
             role="dialog"
             aria-label="Notifications"
-            className="animate-pop fixed inset-x-2 bottom-2 z-50 flex max-h-[min(74dvh,32rem)] flex-col overflow-hidden rounded-xl border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] shadow-[6px_6px_0_0_var(--vb-ink)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.65rem)] md:max-h-[26rem] md:w-[24rem]"
+            className="animate-pop fixed inset-x-2 bottom-2 z-50 flex max-h-[min(74dvh,32rem)] flex-col overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.65rem)] md:max-h-[26rem] md:w-[24rem]"
           >
             <div className="flex items-center justify-between gap-2 border-b-2 border-dashed border-[color:var(--vb-line-soft)] px-4 py-3">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-brand-300">
@@ -253,7 +253,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   type="button"
                   onClick={() => void markAll()}
                   disabled={unreadCount === 0 || markingAll}
-                  className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-[#40404f] hover:text-white disabled:opacity-50"
+                  className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white disabled:opacity-50"
                 >
                   {markingAll ? 'Marking…' : 'Mark all as read'}
                 </button>
@@ -261,7 +261,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close notifications"
-                  className="grid h-9 w-9 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-[#40404f] hover:text-white md:hidden"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white md:hidden"
                 >
                   ×
                 </button>
@@ -286,7 +286,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   <button
                     type="button"
                     onClick={() => void refresh()}
-                    className="mt-3 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-[#40404f] hover:text-white"
+                    className="mt-3 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-[#3d454e] hover:text-white"
                   >
                     Try again
                   </button>

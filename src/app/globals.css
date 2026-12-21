@@ -5,17 +5,17 @@
     "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   /* Set from next/font (Archivo) on <html>; falls back to the sans stack. */
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
-    "Courier New", monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 
-  --color-night-950: #06060c;
-  --color-night-900: #0a0a14;
-  --color-night-800: #10101d;
-  --color-night-700: #181829;
-  --color-brand-300: #c4b5fd;
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6;
-  --color-brand-600: #7c3aed;
+  --color-night-950: #0a0c0e;
+  --color-night-900: #0e1013;
+  --color-night-800: #14171a;
+  --color-night-700: #1b1f24;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #15803d;
 
   /* Brutalist radius scale — sharpens every rounded-* utility app-wide
      so the whole skin reads as controlled geometry, not soft bubbles. */
@@ -45,15 +45,15 @@
 /* borders, hard offset shadows. Pure presentation variables.          */
 /* ------------------------------------------------------------------ */
 :root {
-  --vb-bg: #0a0a0f;        /* page base */
-  --vb-panel: #101016;     /* major surface */
-  --vb-panel-2: #14141c;   /* raised surface */
-  --vb-inset: #0c0c11;     /* recessed surface (inputs, code wells) */
-  --vb-line: #2b2b36;      /* strong border */
-  --vb-line-soft: #1d1d26; /* quiet border */
-  --vb-accent: #8b5cf6;    /* VibeBin violet */
-  --vb-accent-2: #22d3ee;  /* VibeBin cyan */
-  --vb-ink: #050508;       /* hard-shadow ink */
+  --vb-bg: #0c0e10;        /* page base */
+  --vb-panel: #121518;     /* major surface */
+  --vb-panel-2: #171b1f;   /* raised surface */
+  --vb-inset: #0a0c0e;     /* recessed surface (inputs, code wells) */
+  --vb-line: #2a3037;      /* strong border */
+  --vb-line-soft: #1e2328; /* quiet border */
+  --vb-accent: #4ade80;    /* phosphor green */
+  --vb-accent-2: #e3b341;  /* amber highlight */
+  --vb-ink: #05070a;       /* deep shadow ink */
 }
 
 html {
@@ -83,7 +83,7 @@ body::before {
 
 ::selection {
   background: var(--vb-accent);
-  color: #ffffff;
+  color: #05070a;
 }
 
 * {
@@ -97,11 +97,12 @@ body::before {
 /* thin/subtle scrollbar rule above stays everywhere else.             */
 /* ------------------------------------------------------------------ */
 
+/* Editor scrollbar — green thumb on neutral track. */
 .paste-editor-scroll {
   /* Firefox + newer Chromium: force the classic (non-overlay)
      scrollbar with a bright, easy-to-grab thumb. */
   scrollbar-width: auto;
-  scrollbar-color: rgba(139, 92, 246, 0.8) rgba(255, 255, 255, 0.07);
+  scrollbar-color: rgba(74, 222, 128, 0.65) rgba(255, 255, 255, 0.07);
 }
 
 /* WebKit / Safari: same treatment via the legacy pseudo-elements. */
@@ -116,14 +117,14 @@ body::before {
 }
 
 .paste-editor-scroll::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.75);
+  background: rgba(74, 222, 128, 0.55);
   border: 3px solid transparent;
   border-radius: 3px;
   background-clip: padding-box;
 }
 
 .paste-editor-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 1);
+  background: rgba(74, 222, 128, 0.85);
   background-clip: padding-box;
 }
 
@@ -1148,32 +1149,32 @@ body::before {
 /* shadows, tactile press physics. No frosted glass.                   */
 /* ------------------------------------------------------------------ */
 
-/* Panel surface (kept name for compatibility). Compose freely. */
+/* Surfaces: flat panels, crisp 1px borders, no offset shadows. */
 .glass {
-  border: 2px solid var(--vb-line);
-  border-radius: 12px;
+  border: 1px solid var(--vb-line);
+  border-radius: 8px;
   background: var(--vb-panel);
-  box-shadow: 6px 6px 0 0 var(--vb-ink);
 }
 
 .card {
   position: relative;
-  border-radius: 10px;
-  border: 2px solid var(--vb-line);
+  border-radius: 8px;
+  border: 1px solid var(--vb-line);
   background: var(--vb-panel);
-  box-shadow: 5px 5px 0 0 var(--vb-ink);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
     border-color 0.15s ease;
 }
 
+.card:hover {
+  border-color: #3d454e;
+}
+
 /* Lighter variant for dense lists — same family, less visual weight. */
 .card--flat {
-  border-width: 1px;
   border-color: var(--vb-line-soft);
   background: var(--vb-panel-2);
-  box-shadow: 3px 3px 0 0 var(--vb-ink);
 }
 
 /* Recessed, flat sub-surface for options/labels inside a card. */
@@ -1189,7 +1190,7 @@ body::before {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--vb-accent);
@@ -1197,11 +1198,10 @@ body::before {
 
 .eyebrow::before {
   content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: linear-gradient(135deg, var(--vb-accent), var(--vb-accent-2));
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--vb-accent);
 }
 
 .pill {
@@ -1229,21 +1229,21 @@ a:hover > .pill,
 .stat-card {
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
-  border: 2px solid var(--vb-line);
+  border-radius: 8px;
+  border: 1px solid var(--vb-line);
   background: var(--vb-panel);
-  box-shadow: 5px 5px 0 0 var(--vb-ink);
 }
 
-/* Accent rail along the top edge — instant hierarchy, zero blur. */
+/* Accent rail along the top edge. */
 .stat-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--vb-accent), var(--vb-accent-2));
+  height: 2px;
+  background: var(--vb-accent);
+  opacity: 0.6;
 }
 
 .window-dots {
@@ -1259,39 +1259,30 @@ a:hover > .pill,
   border: 1px solid rgba(0, 0, 0, 0.55);
 }
 
-/* Primary action — solid accent block with press physics. */
+/* Primary action — solid accent block, flat press. */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-radius: 8px;
-  border: 2px solid #0c0c13;
-  background: var(--color-brand-600);
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: var(--color-brand-500);
   padding: 0.65rem 1.15rem;
   font-size: 0.875rem;
-  font-weight: 800;
-  color: #ffffff;
-  box-shadow:
-    4px 4px 0 0 var(--vb-ink),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  font-weight: 700;
+  color: #052e16;
   transition:
     background 0.12s ease,
     transform 0.12s ease,
-    box-shadow 0.12s ease;
+    border-color 0.12s ease;
 }
 .btn-primary:hover {
-  background: var(--color-brand-500);
-  transform: translate(-1px, -1px);
-  box-shadow:
-    5px 5px 0 0 var(--vb-ink),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: var(--color-brand-400);
+  border-color: rgba(74, 222, 128, 0.6);
 }
 .btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow:
-    1px 1px 0 0 var(--vb-ink),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(1px);
 }
 .btn-primary:disabled {
   opacity: 0.5;
@@ -1305,35 +1296,30 @@ a:hover > .pill,
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-radius: 8px;
-  border: 2px solid var(--vb-line);
+  border-radius: 6px;
+  border: 1px solid var(--vb-line);
   background: var(--vb-panel-2);
   padding: 0.65rem 1rem;
   font-size: 0.875rem;
-  font-weight: 700;
-  color: #d8d8e4;
+  font-weight: 600;
+  color: #d7dce2;
   transition:
     background 0.12s ease,
     border-color 0.12s ease,
     color 0.12s ease,
-    transform 0.12s ease,
-    box-shadow 0.12s ease;
+    transform 0.12s ease;
 }
 .btn-ghost:hover {
-  background: #1a1a24;
-  border-color: #40404f;
+  background: #1d2228;
+  border-color: #3d454e;
   color: #ffffff;
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--vb-ink);
 }
 .btn-ghost:active {
-  transform: translate(1px, 1px);
-  box-shadow: none;
+  transform: translateY(1px);
 }
 .btn-ghost:disabled {
   opacity: 0.5;
   transform: none;
-  box-shadow: none;
   cursor: not-allowed;
 }
 
@@ -1360,12 +1346,6 @@ a:hover > .pill,
   background: rgba(239, 68, 68, 0.16);
   border-color: rgba(248, 113, 113, 0.75);
   color: #fee2e2;
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--vb-ink);
-}
-.btn-danger:active {
-  transform: translate(1px, 1px);
-  box-shadow: none;
 }
 .btn-danger:disabled {
   opacity: 0.5;
@@ -1404,27 +1384,23 @@ a:hover > .pill,
 
 .input {
   width: 100%;
-  border-radius: 8px;
-  border: 2px solid var(--vb-line);
+  border-radius: 6px;
+  border: 1px solid var(--vb-line);
   background: var(--vb-inset);
   padding: 0.7rem 0.9rem;
   font-size: 0.875rem;
-  color: #f4f4f8;
+  color: #e8ecf0;
   outline: none;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  transition: border-color 0.12s ease, background 0.12s ease;
 }
 .input::placeholder {
-  color: #5d5d70;
+  color: #556069;
 }
 .input:hover {
-  border-color: #3a3a49;
+  border-color: #3d454e;
 }
 .input:focus {
   border-color: var(--vb-accent);
-  box-shadow:
-    3px 3px 0 0 rgba(124, 58, 237, 0.35),
-    inset 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
 /* Consistent, professional focus ring everywhere. */
@@ -1486,7 +1462,7 @@ a:hover > .pill,
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(255, 255, 255, 0.28) 45%,
+    rgba(255, 255, 255, 0.35) 45%,
     transparent
   );
   transform: skewX(-18deg);
@@ -1505,11 +1481,12 @@ a:hover > .pill,
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--vb-accent), var(--vb-accent-2));
+  background: var(--vb-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+  opacity: 0.7;
 }
 .card:hover::before,
 .group:hover .card::before {
@@ -1587,7 +1564,7 @@ a:hover > .pill,
 }
 .hljs-comment,
 .hljs-quote {
-  color: #6b7394;
+  color: #5c6b62;
   font-style: italic;
 }
 .hljs-keyword,
@@ -1595,35 +1572,35 @@ a:hover > .pill,
 .hljs-literal,
 .hljs-doctag,
 .hljs-formula {
-  color: #ff7b9c;
+  color: #7ee2a8;
 }
 .hljs-name,
 .hljs-tag {
-  color: #7ee0ff;
+  color: #6fd3e8;
 }
 .hljs-string,
 .hljs-regexp,
 .hljs-addition,
 .hljs-meta .hljs-string {
-  color: #a5e075;
+  color: #d8b45a;
 }
 .hljs-number,
 .hljs-symbol,
 .hljs-bullet,
 .hljs-link {
-  color: #ffbc7d;
+  color: #e8a15c;
 }
 .hljs-title,
 .hljs-section,
 .hljs-title.function_ {
-  color: #82aaff;
+  color: #8fc7f2;
 }
 .hljs-title.class_,
 .hljs-type,
 .hljs-built_in,
 .hljs-builtin-name,
 .hljs-params {
-  color: #ffd479;
+  color: #c9d86e;
 }
 .hljs-attr,
 .hljs-attribute,
@@ -1632,10 +1609,10 @@ a:hover > .pill,
 .hljs-selector-attr,
 .hljs-selector-class,
 .hljs-selector-id {
-  color: #c792ea;
+  color: #b8a7e8;
 }
 .hljs-meta {
-  color: #61afef;
+  color: #6faed8;
 }
 .hljs-deletion {
   color: #ff6b6b;

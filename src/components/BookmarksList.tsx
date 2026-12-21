@@ -75,7 +75,7 @@ function SkeletonCards() {
 function EmptyState() {
   return (
     <div className="card animate-pop rounded-lg px-5 py-14 text-center sm:px-8 sm:py-16">
-      <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300 shadow-[3px_3px_0_0_var(--vb-ink)]">
+      <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300">
         <BookmarkIcon />
       </div>
       <h2 className="mt-5 text-2xl font-black uppercase tracking-tight text-white">
@@ -368,7 +368,7 @@ export default function BookmarksList() {
                   type="button"
                   onClick={() => void loadMore()}
                   disabled={busy}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-5 py-2.5 text-xs font-black uppercase tracking-[0.16em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-5 py-2.5 text-xs font-black uppercase tracking-[0.16em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                   {loadingMore ? 'Loading more…' : 'Load more'}
                 </button>

@@ -57,7 +57,7 @@ export default function UnlockForm({ pasteId }: { pasteId: string }) {
 
   return (
     <div className="card animate-pop mx-auto max-w-md rounded-xl p-5 text-center sm:p-7">
-      <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-2xl shadow-[3px_3px_0_0_var(--vb-ink)] sm:h-14 sm:w-14">
+      <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-2xl sm:h-14 sm:w-14">
         🔒
       </div>
       <h2 className="text-xl font-black uppercase tracking-tight text-white sm:text-2xl">Password protected</h2>

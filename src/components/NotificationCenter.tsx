@@ -66,7 +66,7 @@ function SkeletonRows() {
           className="card flex animate-pulse gap-3.5 rounded-lg px-4 py-4 sm:px-5 sm:py-5"
           aria-hidden
         >
-          <div className="h-11 w-11 shrink-0 rounded-md border-2 border-[color:var(--vb-line-soft)] bg-white/[0.06]" />
+          <div className="h-11 w-11 shrink-0 rounded-md border border-[color:var(--vb-line-soft)] bg-white/[0.06]" />
           <div className="min-w-0 flex-1">
             <div className="h-4 w-3/5 rounded bg-white/10" />
             <div className="mt-3 h-3 w-2/5 rounded bg-white/[0.06]" />
@@ -82,7 +82,7 @@ function EmptyState({ filter }: { filter: Filter }) {
   const unread = filter === 'unread';
   return (
     <div className="card rounded-lg px-5 py-14 text-center sm:px-8 sm:py-16">
-      <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300 shadow-[3px_3px_0_0_var(--vb-ink)]">
+      <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300">
         <BellIcon className="h-7 w-7" />
       </div>
       <h2 className="mt-5 text-2xl font-black uppercase tracking-tight text-white">
@@ -358,7 +358,7 @@ export default function NotificationCenter() {
             type="button"
             onClick={() => void markAll()}
             disabled={markingAll || markingIds.size > 0 || unreadCount === 0 || !!error}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3.5 py-2.5 text-xs font-black uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-45 sm:px-4"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3.5 py-2.5 text-xs font-black uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-45 sm:px-4"
           >
             <span aria-hidden className="text-brand-300">{markingAll ? '…' : '✓'}</span>
             {markingAll ? 'Marking read' : 'Mark all read'}
@@ -368,7 +368,7 @@ export default function NotificationCenter() {
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div
-          className="inline-flex w-full rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] p-1 sm:w-auto"
+          className="inline-flex w-full rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] p-1 sm:w-auto"
           role="tablist"
           aria-label="Notification filter"
         >
@@ -383,7 +383,7 @@ export default function NotificationCenter() {
                 onClick={() => setActiveFilter(option)}
                 className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm px-5 py-2 text-xs font-black uppercase tracking-[0.16em] transition-colors sm:flex-none ${
                   active
-                    ? 'bg-brand-500 text-white shadow-[3px_3px_0_0_var(--vb-ink)]'
+                    ? 'bg-brand-500 text-white'
                     : 'text-zinc-500 hover:bg-white/[0.05] hover:text-zinc-200'
                 }`}
               >
@@ -449,7 +449,7 @@ export default function NotificationCenter() {
                   type="button"
                   onClick={() => void loadMore()}
                   disabled={busy}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-5 py-2.5 text-xs font-black uppercase tracking-[0.16em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-5 py-2.5 text-xs font-black uppercase tracking-[0.16em] text-zinc-300 transition-colors hover:border-brand-400/60 hover:bg-brand-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                   {loadingMore ? 'Loading more…' : 'Load more'}
                 </button>

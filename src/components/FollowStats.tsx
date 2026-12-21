@@ -121,7 +121,7 @@ export default function FollowStats({ username, followersCount, followingCount, 
             role="dialog"
             aria-modal="true"
             aria-label={open === 'followers' ? 'Followers' : 'Following'}
-            className="animate-pop w-full max-w-md overflow-hidden rounded-xl border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] shadow-[8px_8px_0_0_var(--vb-ink)]"
+            className="animate-pop w-full max-w-md overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)]"
           >
             <div className="flex items-center justify-between border-b-2 border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] px-5 py-3.5">
               <h3 className="text-sm font-bold text-white">
@@ -131,7 +131,7 @@ export default function FollowStats({ username, followersCount, followingCount, 
                 type="button"
                 onClick={() => setOpen(null)}
                 aria-label="Close list"
-                className="grid h-8 w-8 place-items-center rounded-md border-2 border-[color:var(--vb-line)] text-lg leading-none text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="grid h-8 w-8 place-items-center rounded-md border border-[color:var(--vb-line)] text-lg leading-none text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
               >
                 ×
               </button>

@@ -41,21 +41,21 @@ export default async function AdminHome() {
       <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link
           href="/admin/users"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)]"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
         >
           <h3 className="font-black uppercase tracking-tight text-white">Users</h3>
           <p className="mt-1 text-sm text-zinc-400">Search accounts and assign tags.</p>
         </Link>
         <Link
           href="/admin/tags"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)]"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
         >
           <h3 className="font-black uppercase tracking-tight text-white">Tags</h3>
           <p className="mt-1 text-sm text-zinc-400">Create the tags you can award.</p>
         </Link>
         <Link
           href="/admin/stickers"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)]"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
         >
           <h3 className="font-black uppercase tracking-tight text-white">Stickers</h3>
           <p className="mt-1 text-sm text-zinc-400">
@@ -64,14 +64,14 @@ export default async function AdminHome() {
         </Link>
         <Link
           href="/admin/notifications"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)]"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
         >
           <h3 className="font-black uppercase tracking-tight text-white">Broadcast</h3>
           <p className="mt-1 text-sm text-zinc-400">Send a notification to every registered user.</p>
         </Link>
         <Link
           href="/admin/reservations"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)]"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
         >
           <h3 className="font-black uppercase tracking-tight text-white">Username reservations</h3>
           <p className="mt-1 text-sm text-zinc-400">Reserve usernames only you can use.</p>

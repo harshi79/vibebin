@@ -98,7 +98,7 @@ export default function ReactionPicker({
               onClick={() => onSelect(reaction)}
               className={`flex h-11 w-11 min-h-[44px] items-center justify-center rounded-md border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                 active
-                  ? 'border-brand-400/70 bg-brand-500/15 shadow-[2px_2px_0_0_var(--vb-ink)] hover:bg-brand-500/25'
+                  ? 'border-brand-400/70 bg-brand-500/15 hover:bg-brand-500/25'
                   : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] hover:border-brand-400/60 hover:bg-[#14141e]'
               }`}
             >
@@ -132,7 +132,7 @@ export default function ReactionPicker({
                   onClick={() => onSelect(s.token)}
                   className={`flex aspect-square min-h-[44px] items-center justify-center overflow-hidden rounded-md border-2 p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
                     active
-                      ? 'border-brand-400/70 bg-brand-500/15 shadow-[2px_2px_0_0_var(--vb-ink)] hover:bg-brand-500/25'
+                      ? 'border-brand-400/70 bg-brand-500/15 hover:bg-brand-500/25'
                       : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] hover:border-brand-400/60 hover:bg-[#14141e]'
                   }`}
                 >

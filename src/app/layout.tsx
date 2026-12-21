@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Archivo } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Logo from '@/components/Logo';
@@ -15,6 +15,13 @@ const archivo = Archivo({
   subsets: ['latin'],
   weight: ['600', '700', '800', '900'],
   variable: '--font-archivo',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
@@ -54,20 +61,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body className="relative font-sans antialiased">
         <CursorTrail />
-        {/* Accent progress bar — the one loud line on the page. */}
+        {/* Terminal status line — thin accent strip at the very top. */}
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-gradient-to-r from-brand-500 via-brand-400 to-cyan-400"
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-brand-500/80"
         />
-        {/* Hard-edged backdrop geometry — flat shapes, no blur. */}
+        {/* Quiet monochrome grid backdrop. */}
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-24 top-24 h-72 w-72 rotate-3 border-2 border-white/[0.04]" />
-          <div className="absolute -right-28 bottom-24 h-80 w-80 -rotate-2 border-2 border-white/[0.035]" />
-          <div className="absolute right-[12%] top-0 h-40 w-[34rem] max-w-full -translate-y-1/2 rotate-[-4deg] bg-brand-600/[0.07]" />
-          <div className="absolute -left-16 bottom-1/4 h-32 w-[26rem] max-w-full rotate-[3deg] bg-cyan-500/[0.05]" />
+          <div className="absolute -left-24 top-24 h-72 w-72 rotate-3 border border-white/[0.03]" />
+          <div className="absolute -right-28 bottom-24 h-80 w-80 -rotate-2 border border-white/[0.025]" />
         </div>
 
         <Nav

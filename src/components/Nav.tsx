@@ -90,7 +90,7 @@ export default function Nav({ session }: { session: NavUser }) {
           </Link>
 
           {desktopLinks.length > 0 && (
-            <div className="hidden md:flex items-center gap-1 rounded-md border-2 border-[color:var(--vb-line-soft)] bg-black/30 p-1">
+            <div className="hidden md:flex items-center gap-1 rounded-md border border-[color:var(--vb-line-soft)] bg-black/30 p-1">
               {desktopLinks.map((link) => (
                 <NavLink key={link.href} href={link.href} label={link.label} active={pathname === link.href} />
               ))}
@@ -119,7 +119,7 @@ export default function Nav({ session }: { session: NavUser }) {
                     setAccountOpen((open) => !open);
                     setMobileOpen(false);
                   }}
-                  className="inline-flex items-center gap-2 rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-[#40404f] hover:bg-[#1a1a24] sm:pr-3"
+                  className="inline-flex items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] sm:pr-3"
                   title="Account menu"
                   aria-expanded={accountOpen}
                 >
@@ -127,7 +127,7 @@ export default function Nav({ session }: { session: NavUser }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={session.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-600 text-xs font-black text-white">
+                    <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-500 text-xs font-black text-white">
                       {(session.displayName || session.username).slice(0, 1).toUpperCase()}
                     </span>
                   )}
@@ -145,7 +145,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 </button>
 
                 {accountOpen && (
-                  <div className="animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] p-2 shadow-[6px_6px_0_0_var(--vb-ink)]">
+                  <div className="animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] p-2">
                     <div className="rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-3 py-3 text-xs text-zinc-400">
                       <p className="font-semibold text-zinc-200">{session.displayName || session.username}</p>
                       <p className="mt-1 font-mono text-[11px] text-zinc-500">@{session.username}</p>
@@ -185,7 +185,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 setMobileOpen((open) => !open);
                 setAccountOpen(false);
               }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#40404f] hover:bg-[#1a1a24] md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] md:hidden"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-panel"
               aria-label="Toggle navigation menu"
@@ -198,7 +198,7 @@ export default function Nav({ session }: { session: NavUser }) {
         {mobileOpen && (
           <div
             id="mobile-nav-panel"
-            className="animate-pop mt-3 grid gap-2 rounded-lg border-2 border-dashed border-[color:var(--vb-line)] bg-black/20 p-2 md:hidden"
+            className="animate-pop mt-3 grid gap-2 rounded-lg border border-dashed border-[color:var(--vb-line)] bg-black/20 p-2 md:hidden"
           >
             {!session && (
               <div className="grid grid-cols-2 gap-2 pb-1">
@@ -218,7 +218,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 className={`rounded-md border-2 px-3.5 py-3 text-left transition-colors ${
                   pathname === link.href
                     ? 'border-brand-400/60 bg-brand-500/10'
-                    : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] hover:border-[color:var(--vb-line)] hover:bg-[#1a1a24]'
+                    : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] hover:border-[color:var(--vb-line)] hover:bg-[#1d2228]'
                 }`}
               >
                 <p className="text-sm font-semibold text-white">{link.label}</p>
@@ -238,7 +238,7 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
       href={href}
       className={`rounded-md px-3.5 py-2 text-sm font-bold uppercase tracking-wide transition-all ${
         active
-          ? 'bg-brand-600 text-white shadow-[2px_2px_0_0_var(--vb-ink)]'
+          ? 'bg-brand-500 text-white'
           : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
       }`}
     >

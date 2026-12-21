@@ -32,8 +32,8 @@ export default function AdminNav({ active }: { active?: string }) {
               href={it.href}
               className={`rounded-md border-2 px-3 py-1.5 text-sm font-bold uppercase tracking-wide transition-all ${
                 on
-                  ? 'border-brand-400/70 bg-brand-600/25 text-white shadow-[2px_2px_0_0_var(--vb-ink)]'
-                  : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:border-[#40404f] hover:text-white'
+                  ? 'border-brand-400/70 bg-brand-600/25 text-white'
+                  : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:border-[#3d454e] hover:text-white'
               }`}
             >
               {it.label}
@@ -43,7 +43,7 @@ export default function AdminNav({ active }: { active?: string }) {
       </div>
       <button
         onClick={logout}
-        className="rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
+        className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
       >
         Sign out
       </button>

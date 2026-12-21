@@ -100,7 +100,7 @@ export default function ProfileCustomizer({
   const tabBtn = (active: boolean) =>
     `inline-flex min-h-[2.75rem] flex-1 items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold uppercase tracking-wide transition-all sm:flex-none ${
       active
-        ? 'bg-brand-600 text-white shadow-[2px_2px_0_0_var(--vb-ink)]'
+        ? 'bg-brand-500 text-white'
         : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
     }`;
 
@@ -138,7 +138,7 @@ export default function ProfileCustomizer({
             Fine-tune your avatar, banner, display name, animated effects, links, and profile copy.
             The preview updates live so you can polish the final result before saving.
           </p>
-          <div className="mt-5 flex w-full flex-wrap items-center gap-2 rounded-lg border-2 border-[color:var(--vb-line-soft)] bg-black/30 p-1">
+          <div className="mt-5 flex w-full flex-wrap items-center gap-2 rounded-lg border border-[color:var(--vb-line-soft)] bg-black/30 p-1">
             <button type="button" className={tabBtn(tab === 'profile')} onClick={() => setTab('profile')}>
               Profile & media
             </button>
@@ -222,7 +222,7 @@ export default function ProfileCustomizer({
               </div>
 
               {showEmojiPicker && (
-                <div className="animate-pop mt-3 max-w-md rounded-lg border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] p-2 shadow-[4px_4px_0_0_var(--vb-ink)]">
+                <div className="animate-pop mt-3 max-w-md rounded-lg border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] p-2">
                   <div className="mb-2 flex gap-1 rounded-md border border-[color:var(--vb-line-soft)] bg-black/30 p-1">
                     <button
                       type="button"
@@ -379,7 +379,7 @@ export default function ProfileCustomizer({
                 <div className="flex flex-wrap items-center gap-3">
                   <input
                     type="color"
-                    className="h-10 w-16 cursor-pointer rounded-md border-2 border-[color:var(--vb-line)] bg-transparent"
+                    className="h-10 w-16 cursor-pointer rounded-md border border-[color:var(--vb-line)] bg-transparent"
                     value={state.accent}
                     onChange={(e) => set('accent', e.target.value)}
                   />
@@ -400,7 +400,7 @@ export default function ProfileCustomizer({
                     key={template.id}
                     type="button"
                     onClick={() => applyTemplate(template)}
-                    className="rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-200 transition-all hover:-translate-x-px hover:-translate-y-px hover:border-brand-400/60 hover:bg-[#1a1a24] hover:shadow-[2px_2px_0_0_var(--vb-ink)]"
+                    className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-200 transition-all hover:-translate-x-px hover:-translate-y-px hover:border-brand-400/60 hover:bg-[#1d2228]"
                   >
                     {template.label}
                   </button>
@@ -449,7 +449,7 @@ export default function ProfileCustomizer({
                     <label className={label}>Color A</label>
                     <input
                       type="color"
-                      className="h-10 w-16 cursor-pointer rounded-md border-2 border-[color:var(--vb-line)] bg-transparent"
+                      className="h-10 w-16 cursor-pointer rounded-md border border-[color:var(--vb-line)] bg-transparent"
                       value={state.nameFrom}
                       onChange={(e) => set('nameFrom', e.target.value)}
                     />
@@ -458,7 +458,7 @@ export default function ProfileCustomizer({
                     <label className={label}>Color B</label>
                     <input
                       type="color"
-                      className="h-10 w-16 cursor-pointer rounded-md border-2 border-[color:var(--vb-line)] bg-transparent"
+                      className="h-10 w-16 cursor-pointer rounded-md border border-[color:var(--vb-line)] bg-transparent"
                       value={state.nameTo}
                       onChange={(e) => set('nameTo', e.target.value)}
                     />
@@ -584,7 +584,7 @@ export default function ProfileCustomizer({
 
       <div className="lg:sticky lg:top-24 lg:self-start">
         <p className="eyebrow">Live preview</p>
-        <div className="animate-fade-up mt-3 overflow-hidden rounded-xl border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] shadow-[6px_6px_0_0_var(--vb-ink)]">
+        <div className="animate-fade-up mt-3 overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)]">
           <div className="relative h-36">
             {state.bannerUrl && state.bannerType === 'video' ? (
               <video
@@ -621,14 +621,14 @@ export default function ProfileCustomizer({
               <img
                 src={state.avatarUrl}
                 alt=""
-                className="h-16 w-16 rounded-full border-2 object-cover"
-                style={{ borderColor: 'var(--vb-line)', boxShadow: `4px 4px 0 var(--vb-ink)` }}
+                className="h-16 w-16 rounded-full border object-cover"
+                style={{ borderColor: 'var(--vb-line)' }}
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                 }}
               />
             ) : (
-              <span className="grid h-16 w-16 place-items-center rounded-full border-2 bg-brand-600 text-xl font-black text-white" style={{ borderColor: 'var(--vb-line)', boxShadow: `4px 4px 0 var(--vb-ink)` }}>
+              <span className="grid h-16 w-16 place-items-center rounded-full border bg-brand-500 text-xl font-black text-[#052e16]" style={{ borderColor: 'var(--vb-line)' }}>
                 {(state.displayName || username).slice(0, 1).toUpperCase()}
               </span>
             )}

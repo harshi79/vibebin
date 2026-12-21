@@ -23,7 +23,7 @@ export default function Avatar({ value, label, className = 'h-10 w-10' }: Props)
   }
   return (
     <span
-      className={`${className} grid place-items-center rounded-full border-2 border-black/50 bg-brand-600 font-black text-white`}
+      className={`${className} grid place-items-center rounded-full border border-black/50 bg-brand-500 font-black text-[#052e16]`}
     >
       {label.slice(0, 1).toUpperCase()}
     </span>

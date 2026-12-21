@@ -238,7 +238,7 @@ export default function BroadcastAdminClient({ userCount = 0 }: { userCount?: nu
                   aria-controls="broadcast-sticker-picker"
                   disabled={busy || confirming}
                   title="Insert a sticker"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-all hover:border-[#40404f] hover:bg-[#1a1a24] hover:text-white active:translate-x-px active:translate-y-px sm:min-h-0"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-all hover:border-[#3d454e] hover:bg-[#1d2228] hover:text-white active:translate-x-px active:translate-y-px sm:min-h-0"
                 >
                   <StickerGlyph />
                   Sticker

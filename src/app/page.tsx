@@ -157,7 +157,7 @@ export default function HomePage() {
               className="card group flex flex-col gap-4 p-5 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="grid h-10 w-10 flex-none place-items-center rounded-md border-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-brand-300 shadow-[2px_2px_0_0_var(--vb-ink)]">
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-brand-300">
                   {feature.icon}
                 </span>
                 <span className="font-mono text-xs font-bold text-zinc-600">

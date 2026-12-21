@@ -76,9 +76,9 @@ export default function DashboardList({
         return (
           <article
             key={paste.id}
-            className={`card rounded-lg px-4 py-4 transition-all hover:border-[#40404f] sm:px-5 sm:py-5 ${
+            className={`card rounded-lg px-4 py-4 transition-all hover:border-[#3d454e] sm:px-5 sm:py-5 ${
               isNew
-                ? 'border-emerald-400/60 shadow-[5px_5px_0_0_rgba(16,185,129,0.25)]'
+                ? 'border-emerald-400/60'
                 : expired
                   ? 'border-red-500/30 opacity-70'
                   : ''
