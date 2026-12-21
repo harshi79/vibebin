@@ -1,6 +1,5 @@
 import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql';
-import { createClient } from '@libsql/client';
-import { sql } from 'drizzle-orm';
+import { createClient, type Client } from '@libsql/client';
 import * as schema from './schema';
 import { seedIfEmpty } from './seed';
 import { migrateReactionsUnified } from './migrateReactions';
@@ -254,7 +253,7 @@ const SCHEMA_STATEMENTS = [
 
 const g = globalThis as unknown as { __vibedb?: Promise<DB> };
 
-async function createDb(): Promise<DB> {
+async function createDb(): Promise<{ db: DB; client: Client }> {
   const tursoUrl = process.env.TURSO_DATABASE_URL;
   const tursoToken = process.env.TURSO_AUTH_TOKEN;
 
@@ -264,7 +263,7 @@ async function createDb(): Promise<DB> {
       url: tursoUrl,
       authToken: tursoToken,
     });
-    return drizzle(client, { schema });
+    return { db: drizzle(client, { schema }), client };
   }
 
   // Local development: use a local SQLite file
@@ -278,7 +277,7 @@ async function createDb(): Promise<DB> {
   const client = createClient({
     url: 'file:local.db',
   });
-  return drizzle(client, { schema });
+  return { db: drizzle(client, { schema }), client };
 }
 
 /**
@@ -288,37 +287,29 @@ async function createDb(): Promise<DB> {
 export async function getDb(): Promise<DB> {
   if (!g.__vibedb) {
     g.__vibedb = (async () => {
-      const db = await createDb();
+      const { db, client } = await createDb();
 
-      // Enable foreign key enforcement (SQLite requires this per connection)
-      await db.run(sql`PRAGMA foreign_keys = ON`);
+      // PRAGMA is a no-op inside a transaction, so it runs before the batch.
+      await client.execute('PRAGMA foreign_keys = ON');
 
       // Check if users table exists
-      const exists = await db.all(
-        sql`SELECT name FROM sqlite_master WHERE type='table' AND name='users'`,
+      const exists = await client.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='users'",
       );
 
-      if (exists.length > 0) {
-        // Existing deployment: schema already exists — apply the
-        // idempotent additions for newer tables, run the one-time
-        // data migrations (marker-guarded), then seed if needed.
-        for (const stmt of MIGRATION_STATEMENTS) {
-          await db.run(sql.raw(stmt));
-        }
-        for (const stmt of BASE_INDEX_STATEMENTS) {
-          await db.run(sql.raw(stmt));
-        }
-        await migrateReactionsUnified(db);
-        await seedIfEmpty(db);
-        return db;
-      }
+      // All idempotent DDL runs as ONE server round trip instead of ~20
+      // sequential queries — this is the dominant cold-start cost when the
+      // database is remote (Turso over HTTP).
+      const statements =
+        exists.rows.length > 0
+          ? [...MIGRATION_STATEMENTS, ...BASE_INDEX_STATEMENTS]
+          : [...SCHEMA_STATEMENTS];
+      await client.batch(
+        statements.map((s) => ({ sql: s, args: [] })),
+        'write',
+      );
 
-      // Fresh database: create all tables
-      for (const stmt of SCHEMA_STATEMENTS) {
-        await db.run(sql.raw(stmt));
-      }
-      // Fresh databases are created with the unified schema already;
-      // this only records the migration marker so later boots no-op.
+      // One-time data migrations (marker-guarded, no-op when already done).
       await migrateReactionsUnified(db);
       await seedIfEmpty(db);
       return db;
