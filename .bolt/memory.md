@@ -3,33 +3,36 @@
 ## Product intent & audience
 
 - **VibeBin** — a social pastebin app on Next.js 15 + React 19 + Tailwind, with a local database layer.
-- Features: user accounts, profiles, pastes with syntax highlighting, reactions, follows, bookmarks, notifications, stickers, admin tools.
+- Features: user accounts, profiles, pastes with syntax highlighting, reactions, follows, bookmarks, notifications, stickers, admin tools, and public paste search.
 - Audience: creators/developers sharing code snippets socially; a mature app, not a prototype.
-- Has an unusually thorough test suite (50+ test files: auth, notifications, stickers, editor behavior).
+- Unusually thorough test suite (50+ files, ~556 tests) — all expected green after changes.
 
 ## Brand personality & voice
 
-- Playful, expressive, community-oriented ("vibe" culture) but with serious engineering discipline underneath.
-- Signature fun feature: 40+ animated name effects for profiles (neon, glitch, aurora, gold, etc.) — a key differentiator.
+- Playful, expressive, community-oriented ("vibe" culture) with serious engineering discipline underneath.
+- Signature fun feature: 40+ animated profile name effects (neon, glitch, aurora, gold, etc.) — a key differentiator.
 
 ## Visual design & UX direction
 
 - **"VibeBin Brutal" skin**: flat dark panels, 2px ink borders, hard offset shadows (~6px 6px), sharp radius scale, monospace eyebrows, violet + cyan accent pair.
-- Centralized design tokens (colors, radii, animations) with shared classes: `.card`, `.btn-primary`, `.input`, `.pill`, `.feedback-*`.
-- Button press physics (shift on hover/active), card hover lift.
-- Accessibility: global focus-visible ring, `prefers-reduced-motion` disables ambient animation, `aria-hidden` on decorations, aria-labels.
-- Custom syntax highlighting theme matched to UI; scoped editor scrollbar styling.
-- Known weaknesses identified: homepage is thin (3 feature cards, no demo paste/screenshot); heavy shadows make dense card grids feel bulky; system-only fonts lack a characterful display face.
+- Centralized design tokens with shared classes: `.card`, `.btn-primary`, `.input`, `.pill`, `.feedback-*`; button press physics, card hover lift.
+- Search results reuse the standard paste-card component in a responsive grid — visual consistency with browse pages is the pattern.
+- Accessibility: global focus-visible ring, `prefers-reduced-motion` support, aria-labels on icon-only nav controls.
+- Known weaknesses: homepage is thin (no demo paste/screenshot); heavy shadows feel bulky in dense grids; system-only fonts lack a characterful display face.
 
 ## Decisions, constraints & rationale
 
-- Keep the token system as the single source of styling truth — changes propagate cleanly; recommended accent swap is low-cost because of this.
-- Design critique delivered: suggested considering a more distinctive accent than violet (violet reads as generic "AI-app" color; acid green or amber suggested) — not yet decided.
-- Suggested improvements pending user decision: showcase demo paste on homepage, lighter shadow variant for list items vs. primary panels, optional display font for headings.
+- Token system is the single source of styling truth; accent swap is low-cost if chosen.
+- **Search implemented** (`/search`): server-side query over public pastes matching title + full content, case-insensitive; 24/page with Previous/Next paging; nav search icon (desktop + mobile menu); included in sitemap.
+- **Privacy by design**: unlisted, password-protected, and expired pastes are hard-excluded from search results.
+- Input safety: query length caps and SQLite wildcard escaping (explicit ESCAPE clause required — SQLite needs it for wildcard escaping to work).
+- Editing lesson learned: complex file edits via chained string replacement corrupted a file twice; fix was rewriting the mangled block with python — prefer that approach for tricky multi-line edits.
+- Pending design suggestions (awaiting user): distinct accent color (acid green/amber vs violet), homepage demo paste showcase, lighter shadow variant for list items, optional display font for headings.
 
 ## Open questions & assumptions
 
-- Accent color: stay violet or trial an alternative palette for comparison? (Awaiting user.)
-- Should the homepage be redesigned to showcase a demo paste and profile name effects?
-- No `.bolt/prompt` present — no explicit global user instructions beyond this conversation.
-- User is highly invested in design quality (explicitly paid for premium help) — prioritize polish and honest, high-standard design feedback.
+- Accent color: stay violet or trial an alternative palette? (Awaiting user.)
+- Homepage redesign to showcase a demo paste and name effects? (Awaiting user.)
+- Possible future search upgrades raised but not requested: language filters and matched-text highlighting in result cards.
+- No `.bolt/prompt` present — no explicit global user instructions beyond the conversation.
+- User values polish and honest, high-standard design feedback (invested in design quality).
