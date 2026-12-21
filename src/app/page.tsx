@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import TypingDemoCard from '@/components/TypingDemoCard';
 
 const LANGUAGES = [
   'TypeScript', 'Python', 'Rust', 'Go', 'JavaScript', 'C++', 'SQL', 'Swift',
@@ -109,7 +110,7 @@ export default function HomePage() {
               Pastes that look this good
             </h2>
             <div className="mt-5">
-              <DemoPasteCard />
+              <TypingDemoCard />
             </div>
           </Reveal>
 
@@ -193,49 +194,6 @@ export default function HomePage() {
         </div>
         </Reveal>
       </section>
-    </div>
-  );
-}
-
-function DemoPasteCard() {
-  return (
-    <div className="card overflow-hidden">
-      <div className="flex items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="window-dots" aria-hidden>
-            <span className="window-dot bg-red-500/80" />
-            <span className="window-dot bg-amber-400/80" />
-            <span className="window-dot bg-emerald-400/80" />
-          </span>
-          <span className="truncate font-mono text-xs text-zinc-400">cache-invalidate.ts</span>
-        </div>
-        <span className="pill !py-1 !text-[11px]">
-          <span className="h-2 w-2 rounded-full bg-[#3178c6]" />
-          TypeScript
-        </span>
-      </div>
-
-      <pre className="overflow-x-auto bg-[color:var(--vb-inset)] p-4 font-mono text-[12.5px] leading-6 text-zinc-300 sm:p-5 sm:text-[13px]">
-        <code>
-          <span className="hljs-keyword">const</span> <span className="hljs-title function_">invalidate</span> = {'('}
-          <span className="hljs-params">keys: string[]</span>{')'} {'=>'} {'{\n'}
-          {'  '}<span className="hljs-keyword">for</span> {'('}<span className="hljs-keyword">const</span> key{' '}
-          <span className="hljs-keyword">of</span> keys{')'} cache.{'\n'}
-          {'    '}<span className="hljs-title function_">delete</span>(key.{'\n'}
-          {'      '}<span className="hljs-title function_">trim</span>());{'\n'}
-          {'  '}
-          <span className="hljs-keyword">return</span> {'{'} <span className="hljs-attr">ok</span>{'} '},{' '}
-          <span className="hljs-attr">count</span>: keys.<span className="hljs-property">length</span> {'};'};{'\n'}
-          {'}'};
-        </code>
-      </pre>
-
-      <div className="flex flex-wrap items-center gap-2 border-t-2 border-[color:var(--vb-line)] px-4 py-3 text-xs text-zinc-500">
-        <span className="pill">👁 1,204</span>
-        <span className="pill">♥ 87</span>
-        <span className="pill">2h ago</span>
-        <span className="pill">@nova</span>
-      </div>
     </div>
   );
 }

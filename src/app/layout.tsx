@@ -5,6 +5,7 @@ import './globals.css';
 import Nav from '@/components/Nav';
 import Logo from '@/components/Logo';
 import CursorTrail from '@/components/CursorTrail';
+import ScrollProgress from '@/components/ScrollProgress';
 import { getSessionUser } from '@/lib/auth';
 import { loadStickerByToken } from '@/lib/stickerPack.server';
 
@@ -64,11 +65,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body className="relative font-sans antialiased">
         <CursorTrail />
-        {/* Terminal status line — thin accent strip at the very top. */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-brand-500/80"
-        />
+        {/* Scroll progress — fills as the visitor moves down the page. */}
+        <ScrollProgress />
         {/* Quiet monochrome grid backdrop. */}
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="absolute -left-24 top-24 h-72 w-72 rotate-3 border border-white/[0.03]" />

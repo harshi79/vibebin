@@ -1411,6 +1411,21 @@ a:hover > .pill,
 } /* @layer components */
 
 /* ------------------------------------------------------------------ */
+/* Page transition — every route fades and rises on navigation. */
+.page-enter {
+  animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Scroll reveal — fade-and-rise driven by IntersectionObserver.        */
 /* ------------------------------------------------------------------ */
 
