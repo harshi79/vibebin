@@ -36,8 +36,15 @@ const LANG_COLORS: Record<string, string> = {
   plaintext: '#71717a',
 };
 
-export default function PasteCard({ paste }: { paste: PasteCardData }) {
+export default function PasteCard({
+  paste,
+  renderTitle,
+}: {
+  paste: PasteCardData;
+  renderTitle?: (title: string) => React.ReactNode;
+}) {
   const dot = LANG_COLORS[paste.language] ?? '#71717a';
+  const titleText = paste.title;
 
   return (
     <Link
@@ -51,7 +58,7 @@ export default function PasteCard({ paste }: { paste: PasteCardData }) {
             className="mt-2 line-clamp-2 break-words text-base font-bold leading-6 text-zinc-100 transition-colors group-hover:text-white sm:text-lg sm:leading-7"
             style={paste.titleColor ? { color: paste.titleColor } : undefined}
           >
-            {paste.title}
+            {renderTitle ? renderTitle(titleText) : titleText}
           </h3>
         </div>
         {paste.pinned && <span className="pill !py-1 !text-[11px]">📌 Pinned</span>}

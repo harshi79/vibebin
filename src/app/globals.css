@@ -1700,6 +1700,15 @@ a:hover > .pill,
   }
 }
 
+/* Search hit — matched terms glow in the result cards. */
+.search-hit {
+  background: rgba(74, 222, 128, 0.18);
+  color: #bbf7d0;
+  border-radius: 3px;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
 /* ------------------------------------------------------------------ */
 /* highlight.js — custom theme tuned for VibeBin                       */
 /* ------------------------------------------------------------------ */
