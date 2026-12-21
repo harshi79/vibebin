@@ -24,15 +24,16 @@ export default function AdminNav({ active }: { active?: string }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line)] pb-3">
       <div className="flex flex-wrap items-center gap-1.5">
-        {ITEMS.map((it) => {
+        {ITEMS.map((it, i) => {
           const on = active ? it.href === active : pathname === it.href;
           return (
             <Link
               key={it.href}
               href={it.href}
-              className={`rounded-md border-2 px-3 py-1.5 text-sm font-bold uppercase tracking-wide transition-all ${
+              style={{ animationDelay: `${i * 50}ms` }}
+              className={`admin-tab rounded-md border-2 px-3 py-1.5 text-sm font-bold uppercase tracking-wide hover:-translate-y-px ${
                 on
-                  ? 'border-brand-400/70 bg-brand-600/25 text-white'
+                  ? 'is-on border-brand-400/70 bg-brand-600/25 text-white'
                   : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:border-[#3d454e] hover:text-white'
               }`}
             >

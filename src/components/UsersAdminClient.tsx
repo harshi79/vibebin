@@ -119,10 +119,11 @@ export default function UsersAdminClient({
           </p>
         ) : (
           <div className="space-y-2">
-            {users.map((u) => (
+            {users.map((u, i) => (
               <div
                 key={u.id}
-                className={`flex w-full items-center gap-3 rounded-lg border-2 bg-[color:var(--vb-panel-2)] p-4 text-left transition-all hover:-translate-x-px hover:-translate-y-px ${
+                style={{ '--row-delay': `${Math.min(i * 40, 400)}ms` } as React.CSSProperties}
+                className={`admin-row flex w-full items-center gap-3 rounded-lg border-2 bg-[color:var(--vb-panel-2)] p-4 text-left transition-all hover:-translate-x-px hover:-translate-y-px ${
                   activeId === u.id
                     ? 'border-amber-400/60'
                     : 'border-white/10 hover:border-white/20'
@@ -153,6 +154,7 @@ export default function UsersAdminClient({
       </div>
 
       <div className="card h-fit p-5 lg:sticky lg:top-20">
+        <div key={activeId ?? 'empty'} className="admin-panel-content">
         {!activeId ? (
           <>
             <h2 className="font-bold text-white">Tag manager</h2>
@@ -228,6 +230,7 @@ export default function UsersAdminClient({
             )}
           </>
         )}
+        </div>
       </div>
     </div>
   );

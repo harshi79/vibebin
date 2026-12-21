@@ -1570,6 +1570,137 @@ a:hover > .pill,
 }
 
 /* ------------------------------------------------------------------ */
+/* Admin panel motion                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Count-up stats — numbers rise in as the page settles. */
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+}
+.admin-stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vb-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.admin-stat.is-live::before {
+  transform: scaleX(1);
+}
+.admin-stat .stat-value {
+  display: inline-block;
+  animation: stat-count-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes stat-count-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Admin tab active pill — soft pulse so the current section reads clearly. */
+.admin-tab {
+  position: relative;
+  animation: admin-tab-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+@keyframes admin-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.admin-tab:active {
+  transform: translateY(1px);
+}
+.admin-tab.is-on::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vb-accent);
+  animation: tab-underline 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes tab-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Admin panel sections — slide-up on mount; re-runs when content swaps. */
+.admin-panel-content {
+  animation: admin-panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes admin-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Admin list rows — slide in left-to-right as data lands. */
+.admin-row {
+  animation: admin-row-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+@keyframes admin-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-stat .stat-value,
+  .admin-tab.is-on::after,
+  .admin-panel-content,
+  .admin-row {
+    animation: none !important;
+  }
+  .admin-tab {
+    animation: none !important;
+  }
+  .admin-stat::before {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* highlight.js — custom theme tuned for VibeBin                       */
 /* ------------------------------------------------------------------ */
 

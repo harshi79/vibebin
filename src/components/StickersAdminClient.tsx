@@ -183,7 +183,7 @@ export default function StickersAdminClient({ initial }: { initial: Sticker[] })
     }`;
 
   return (
-    <div className="mt-6">
+    <div className="admin-panel-content mt-6">
       <div className="mb-5 inline-flex items-center gap-1 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] p-1">
         <button type="button" className={tabBtn(tab === 'pack')} onClick={() => setTab('pack')}>
           Pack ({list.length})

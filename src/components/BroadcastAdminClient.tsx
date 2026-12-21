@@ -176,7 +176,7 @@ export default function BroadcastAdminClient({ userCount = 0 }: { userCount?: nu
   }
 
   return (
-    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
+    <div className="admin-panel-content mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
       <form onSubmit={onSubmit} className="card p-5" aria-busy={busy || undefined}>
         <h2 className="mb-1 font-bold text-white">New broadcast</h2>
         <p className="mb-4 text-sm text-zinc-500">

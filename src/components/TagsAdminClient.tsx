@@ -98,7 +98,7 @@ export default function TagsAdminClient({ initial }: { initial: Tag[] }) {
   }
 
   return (
-    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
+    <div className="admin-panel-content mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-3">
         {tags.length === 0 ? (
           <p className="rounded-lg border border-dashed border-[color:var(--vb-line)] p-10 text-center text-zinc-500">

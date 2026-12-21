@@ -5,6 +5,7 @@ import { requireAdmin } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { users, pastes, tags, stickers } from '@/lib/db/schema';
 import AdminNav from '@/components/AdminNav';
+import AnimatedStat from '@/components/AnimatedStat';
 
 export const metadata: Metadata = { title: 'Admin' };
 export const dynamic = 'force-dynamic';
@@ -32,10 +33,10 @@ export default async function AdminHome() {
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Users" value={Number(u?.n ?? 0)} />
-        <Stat label="Pastes" value={Number(p?.n ?? 0)} />
-        <Stat label="Total views" value={Number(v?.n ?? 0)} />
-        <Stat label="Tags" value={Number(t?.n ?? 0)} />
+        <AnimatedStat label="Users" value={Number(u?.n ?? 0)} delay={0} />
+        <AnimatedStat label="Pastes" value={Number(p?.n ?? 0)} delay={70} />
+        <AnimatedStat label="Total views" value={Number(v?.n ?? 0)} delay={140} />
+        <AnimatedStat label="Tags" value={Number(t?.n ?? 0)} delay={210} />
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -77,15 +78,6 @@ export default async function AdminHome() {
           <p className="mt-1 text-sm text-zinc-400">Reserve usernames only you can use.</p>
         </Link>
       </div>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="card p-4">
-      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">{label}</p>
-      <p className="mt-1 text-3xl font-black tabular-nums tracking-tight text-white">{value.toLocaleString()}</p>
     </div>
   );
 }
