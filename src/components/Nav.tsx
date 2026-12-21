@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import EmojiStatus from './EmojiStatus';
+import SearchIcon from './SearchButton';
 import NotificationBell from './NotificationBell';
 import type { StickerEntry } from '@/lib/stickerPack';
 
@@ -59,6 +60,7 @@ export default function Nav({ session }: { session: NavUser }) {
 
   const mobileLinks = session
     ? [
+        { href: '/search', label: 'Search', description: 'Find public pastes by title or content.' },
         { href: '/dashboard', label: 'Dashboard', description: 'Manage your pastes and links.' },
         { href: '/bookmarks', label: 'Saved posts', description: 'Reopen every paste you bookmarked.' },
         { href: `/u/${session.username}`, label: 'Profile', description: 'Open your public profile page.' },
@@ -66,6 +68,7 @@ export default function Nav({ session }: { session: NavUser }) {
         { href: '/account', label: 'Account', description: 'Password, recovery email, and session controls.' },
       ]
     : [
+        { href: '/search', label: 'Search', description: 'Find public pastes by title or content.' },
         { href: '/login', label: 'Log in', description: 'Access saved pastes and your dashboard.' },
         { href: '/register', label: 'Sign up', description: 'Create an account without changing paste creation.' },
       ];
@@ -98,6 +101,7 @@ export default function Nav({ session }: { session: NavUser }) {
           )}
 
           <div className="ml-auto flex items-center gap-2">
+            <SearchIcon />
             <Link href={primaryHref} className="btn-primary !rounded-md !px-3.5 !py-2 text-sm uppercase tracking-wide sm:!px-4">
               <span className="sm:hidden">Create</span>
               <span className="hidden sm:inline">Create paste</span>
