@@ -113,6 +113,14 @@ export async function incrementPasteViews(id: string): Promise<number | null> {
 
   const now = Date.now();
   const map = dedupG.__vibeviewDedup ?? (dedupG.__vibeviewDedup = new Map());
+  // Periodic prune: entries expire after the dedup window, but the map was
+  // never shrunk — an unbounded slow leak on a long-lived server. Drop
+  // stale entries once the map grows past a threshold.
+  if (map.size > 2048) {
+    for (const [key, ts] of map) {
+      if (now - ts >= VIEW_DEDUP_MS) map.delete(key);
+    }
+  }
   const key = dedupKey(id, visitorIp);
   const last = map.get(key) ?? 0;
   if (now - last < VIEW_DEDUP_MS) return null;
