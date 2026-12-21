@@ -1,4 +1,10 @@
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
+
+const LANGUAGES = [
+  'TypeScript', 'Python', 'Rust', 'Go', 'JavaScript', 'C++', 'SQL', 'Swift',
+  'Kotlin', 'Ruby', 'PHP', 'Java', 'Bash', 'CSS', 'HTML', 'JSON', 'YAML', 'Markdown',
+];
 
 const FEATURES = [
   {
@@ -60,8 +66,9 @@ export default function HomePage() {
             style={{ WebkitTextStroke: '2px var(--vb-accent-2)' }}
           >
             link
-          </span>{' '}
-          worth opening.
+          </span>
+          <span className="hero-caret" aria-hidden />
+          {' '}worth opening.
         </h1>
 
         <p className="mt-6 max-w-2xl text-pretty text-sm leading-7 text-zinc-400 sm:text-lg sm:leading-8">
@@ -77,12 +84,26 @@ export default function HomePage() {
             Free · No account required
           </span>
         </div>
+
+        {/* Language ticker — pausable marquee of supported highlighting. */}
+        <div className="marquee mt-12 w-full max-w-2xl" aria-hidden>
+          <div className="marquee-track">
+            {[...LANGUAGES, ...LANGUAGES].map((lang, i) => (
+              <span
+                key={`${lang}-${i}`}
+                className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-600"
+              >
+                {lang}
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Product proof — a real-looking paste beside the name-effect showcase. */}
       <section className="mx-auto mt-16 max-w-6xl sm:mt-24">
         <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
-          <div className="lg:col-span-3">
+          <Reveal className="lg:col-span-3">
             <p className="eyebrow">What you share</p>
             <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
               Pastes that look this good
@@ -90,9 +111,9 @@ export default function HomePage() {
             <div className="mt-5">
               <DemoPasteCard />
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-2">
+          <Reveal delay={120} className="lg:col-span-2">
             <p className="eyebrow">Who you are</p>
             <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
               Names with attitude
@@ -124,15 +145,15 @@ export default function HomePage() {
                 Claim a name →
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl sm:mt-24">
         <div className="grid gap-5 sm:grid-cols-3">
           {FEATURES.map((feature, i) => (
+            <Reveal key={feature.title} delay={i * 90}>
             <div
-              key={feature.title}
               className="card group flex flex-col gap-4 p-5 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
@@ -150,11 +171,13 @@ export default function HomePage() {
                 <p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl sm:mt-20">
+        <Reveal>
         <div className="glass flex flex-col items-start gap-5 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <h2 className="font-display text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
@@ -168,6 +191,7 @@ export default function HomePage() {
             Create paste
           </Link>
         </div>
+        </Reveal>
       </section>
     </div>
   );
