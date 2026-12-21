@@ -31,13 +31,20 @@ const FEATURES = [
   },
 ];
 
+const NAME_STYLES = [
+  { username: '@nova', label: 'Rainbow', className: 'effect-rainbow' },
+  { username: '@kaede', label: 'Gold', className: 'effect-gold' },
+  { username: '@vex', label: 'RGB split', className: 'effect-glitch-rgb' },
+  { username: '@reef', label: 'Ocean', className: 'effect-ocean' },
+];
+
 export default function HomePage() {
   return (
     <div className="animate-fade-up relative pb-6 pt-10 sm:pt-16 lg:pt-24">
       {/* Decorative watermark — pure CSS, aria-hidden, no content meaning. */}
       <p
         aria-hidden
-        className="pointer-events-none absolute -top-2 right-0 hidden select-none font-black uppercase leading-none tracking-tighter text-transparent lg:block"
+        className="pointer-events-none absolute -top-2 right-0 hidden select-none font-display font-black uppercase leading-none tracking-tighter text-transparent lg:block"
         style={{ WebkitTextStroke: '2px rgba(255,255,255,0.05)', fontSize: 'clamp(6rem,14vw,11rem)' }}
       >
         VibeBin
@@ -72,6 +79,55 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Product proof — a real-looking paste beside the name-effect showcase. */}
+      <section className="mx-auto mt-16 max-w-6xl sm:mt-24">
+        <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
+          <div className="lg:col-span-3">
+            <p className="eyebrow">What you share</p>
+            <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+              Pastes that look this good
+            </h2>
+            <div className="mt-5">
+              <DemoPasteCard />
+            </div>
+          </div>
+
+          <div className="lg:col-span-2">
+            <p className="eyebrow">Who you are</p>
+            <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+              Names with attitude
+            </h2>
+            <div className="card mt-5 flex flex-col gap-3 p-5 sm:p-6">
+              <p className="text-sm leading-6 text-zinc-400">
+                Every profile can wear one of 60+ animated name effects — gradients, neon, glitch,
+                fire, arcade. Pick yours in the Profile Studio.
+              </p>
+              <div className="mt-1 space-y-2.5">
+                {NAME_STYLES.map((style) => (
+                  <div
+                    key={style.username}
+                    className="surface-subtle flex items-center justify-between gap-3 rounded-md px-3.5 py-2.5"
+                  >
+                    <span className={`font-display text-base font-bold ${style.className}`}>
+                      {style.username}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                      {style.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/register"
+                className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-brand-300 transition-colors hover:text-brand-200"
+              >
+                Claim a name →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto mt-16 max-w-6xl sm:mt-24">
         <div className="grid gap-5 sm:grid-cols-3">
           {FEATURES.map((feature, i) => (
@@ -97,6 +153,65 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="mx-auto mt-16 max-w-6xl sm:mt-20">
+        <div className="glass flex flex-col items-start gap-5 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div>
+            <h2 className="font-display text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+              Ready in one click
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              Paste, style, share. Your link is live before the tab loses focus.
+            </p>
+          </div>
+          <Link href="/paste" className="btn-primary !px-7 !py-3.5 text-base uppercase tracking-wide">
+            Create paste
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function DemoPasteCard() {
+  return (
+    <div className="card overflow-hidden">
+      <div className="flex items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="window-dots" aria-hidden>
+            <span className="window-dot bg-red-500/80" />
+            <span className="window-dot bg-amber-400/80" />
+            <span className="window-dot bg-emerald-400/80" />
+          </span>
+          <span className="truncate font-mono text-xs text-zinc-400">cache-invalidate.ts</span>
+        </div>
+        <span className="pill !py-1 !text-[11px]">
+          <span className="h-2 w-2 rounded-full bg-[#3178c6]" />
+          TypeScript
+        </span>
+      </div>
+
+      <pre className="overflow-x-auto bg-[color:var(--vb-inset)] p-4 font-mono text-[12.5px] leading-6 text-zinc-300 sm:p-5 sm:text-[13px]">
+        <code>
+          <span className="hljs-keyword">const</span> <span className="hljs-title function_">invalidate</span> = {'('}
+          <span className="hljs-params">keys: string[]</span>{')'} {'=>'} {'{\n'}
+          {'  '}<span className="hljs-keyword">for</span> {'('}<span className="hljs-keyword">const</span> key{' '}
+          <span className="hljs-keyword">of</span> keys{')'} cache.{'\n'}
+          {'    '}<span className="hljs-title function_">delete</span>(key.{'\n'}
+          {'      '}<span className="hljs-title function_">trim</span>());{'\n'}
+          {'  '}
+          <span className="hljs-keyword">return</span> {'{'} <span className="hljs-attr">ok</span>{'} '},{' '}
+          <span className="hljs-attr">count</span>: keys.<span className="hljs-property">length</span> {'};'};{'\n'}
+          {'}'};
+        </code>
+      </pre>
+
+      <div className="flex flex-wrap items-center gap-2 border-t-2 border-[color:var(--vb-line)] px-4 py-3 text-xs text-zinc-500">
+        <span className="pill">👁 1,204</span>
+        <span className="pill">♥ 87</span>
+        <span className="pill">2h ago</span>
+        <span className="pill">@nova</span>
+      </div>
     </div>
   );
 }

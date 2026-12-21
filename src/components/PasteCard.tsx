@@ -42,7 +42,7 @@ export default function PasteCard({ paste }: { paste: PasteCardData }) {
   return (
     <Link
       href={`/p/${paste.id}`}
-      className="card group animate-pop flex min-h-[160px] flex-col gap-4 rounded-lg p-4 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[7px_7px_0_0_var(--vb-ink)] sm:p-5"
+      className="card card--flat group animate-pop flex min-h-[160px] flex-col gap-4 rounded-lg p-4 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50 hover:shadow-[5px_5px_0_0_var(--vb-ink)] sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

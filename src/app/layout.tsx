@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Archivo } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Logo from '@/components/Logo';
@@ -9,6 +10,13 @@ import { loadStickerByToken } from '@/lib/stickerPack.server';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable}>
       <body className="relative font-sans antialiased">
         <CursorTrail />
         {/* Accent progress bar — the one loud line on the page. */}

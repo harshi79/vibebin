@@ -3,6 +3,8 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  /* Set from next/font (Archivo) on <html>; falls back to the sans stack. */
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
     "Courier New", monospace;
 
@@ -56,6 +58,7 @@
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -1158,6 +1161,18 @@ body::before {
   border: 2px solid var(--vb-line);
   background: var(--vb-panel);
   box-shadow: 5px 5px 0 0 var(--vb-ink);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* Lighter variant for dense lists — same family, less visual weight. */
+.card--flat {
+  border-width: 1px;
+  border-color: var(--vb-line-soft);
+  background: var(--vb-panel-2);
+  box-shadow: 3px 3px 0 0 var(--vb-ink);
 }
 
 /* Recessed, flat sub-surface for options/labels inside a card. */
@@ -1201,6 +1216,13 @@ body::before {
   font-weight: 600;
   color: #c9c9d6;
   line-height: 1;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+a:hover > .pill,
+.card:hover .pill {
+  border-color: #3a3a49;
+  color: #e2e2ee;
 }
 
 .stat-card {
