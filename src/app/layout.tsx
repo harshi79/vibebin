@@ -18,13 +18,33 @@ const archivo = Archivo({
   display: 'swap',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://vibebin.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'VibeBin — Share pastes and customizable profiles',
     template: '%s · VibeBin',
   },
   description:
     'A fast pastebin for developers. Share code with syntax highlighting, expiring links, password protection, unlisted pastes and rich-text formatting. Custom profiles with animated names, video banners and links.',
+  openGraph: {
+    type: 'website',
+    siteName: 'VibeBin',
+    url: siteUrl,
+    title: 'VibeBin — Share pastes and customizable profiles',
+    description:
+      'A fast, private pastebin with syntax highlighting, expiring links, password protection, and rich-text formatting.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'VibeBin — Share pastes and customizable profiles',
+    description:
+      'A fast, private pastebin with syntax highlighting, expiring links, password protection, and rich-text formatting.',
+  },
+  applicationName: 'VibeBin',
+  manifest: '/manifest.webmanifest',
+  icons: { icon: '/icon.svg' },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

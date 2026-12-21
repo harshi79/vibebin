@@ -43,11 +43,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const db = await getDb();
     const [paste] = await db
-      .select({ title: pastes.title })
+      .select({
+        title: pastes.title,
+        visibility: pastes.visibility,
+        passwordHash: pastes.passwordHash,
+      })
       .from(pastes)
       .where(eq(pastes.id, id))
       .limit(1);
-    if (paste) return { title: paste.title };
+    if (paste) {
+      const robots =
+        paste.visibility === 'unlisted' || paste.passwordHash
+          ? { index: false, follow: false }
+          : undefined;
+      return {
+        title: paste.title,
+        description: `A shared paste on VibeBin.`,
+        robots,
+        openGraph: {
+          title: paste.title,
+          description: 'A shared paste on VibeBin.',
+          type: 'article',
+        },
+      };
+    }
   } catch {
     /* ignore */
   }

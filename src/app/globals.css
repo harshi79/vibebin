@@ -1433,7 +1433,27 @@ a:hover > .pill,
 }
 } /* @layer components */
 
+/* Loading skeleton — shimmering blocks that echo the card geometry. */
+.skeleton {
+  border-radius: 4px;
+  background: linear-gradient(
+    100deg,
+    var(--vb-panel-2) 30%,
+    #1c1c28 50%,
+    var(--vb-panel-2) 70%
+  );
+  background-size: 200% 100%;
+  animation: fx-sweep 1.4s linear infinite;
+}
+
 /* Respect reduced motion — kills the ambient/name animations. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: var(--vb-panel-2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
