@@ -6,6 +6,7 @@ import { getDb } from '@/lib/db';
 import { users, pastes, tags, stickers } from '@/lib/db/schema';
 import AdminNav from '@/components/AdminNav';
 import AnimatedStat from '@/components/AnimatedStat';
+import { countOpenReports } from '@/lib/moderation';
 
 export const metadata: Metadata = { title: 'Admin' };
 export const dynamic = 'force-dynamic';
@@ -14,13 +15,14 @@ export default async function AdminHome() {
   await requireAdmin();
   const db = await getDb();
 
-  // All five stats queries are independent — fetch them in parallel.
-  const [[u], [p], [t], [s], [v]] = await Promise.all([
+  // All stats queries are independent — fetch them in parallel.
+  const [[u], [p], [t], [s], [v], openReports] = await Promise.all([
     db.select({ n: sql<number>`count(*)` }).from(users),
     db.select({ n: sql<number>`count(*)` }).from(pastes),
     db.select({ n: sql<number>`count(*)` }).from(tags),
     db.select({ n: sql<number>`count(*)` }).from(stickers),
     db.select({ n: sql<number>`coalesce(sum(${pastes.views}), 0)` }).from(pastes),
+    countOpenReports(db),
   ]);
 
   return (
@@ -28,7 +30,7 @@ export default async function AdminHome() {
       <AdminNav active="/admin" />
       <h1 className="mt-8 text-4xl font-black uppercase tracking-tight text-white">Admin</h1>
       <p className="mt-1 text-sm text-zinc-400">
-        Operate the site: assign tags to users, manage the tag library, curate the sticker pack, and
+        Operate the site: review reported pastes, assign tags to users, manage the tag library, curate the sticker pack, and
         broadcast notifications.
       </p>
 
@@ -46,6 +48,17 @@ export default async function AdminHome() {
         >
           <h3 className="font-black uppercase tracking-tight text-white">Users</h3>
           <p className="mt-1 text-sm text-zinc-400">Search accounts and assign tags.</p>
+        </Link>
+        <Link
+          href="/admin/pastes"
+          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+        >
+          <h3 className="font-black uppercase tracking-tight text-white">Moderation</h3>
+          <p className="mt-1 text-sm text-zinc-400">
+            {openReports > 0
+              ? `${openReports} reported paste${openReports === 1 ? '' : 's'} awaiting review.`
+              : 'No open reports. Search, unlist or delete any paste.'}
+          </p>
         </Link>
         <Link
           href="/admin/tags"

@@ -81,9 +81,9 @@ async function createUser(username: string) {
   return user;
 }
 
-async function loginAs(user: { id: string; username: string }) {
+async function loginAs(user: { id: string; username: string; passwordHash: string }) {
   cookieJar.clear();
-  await createSession({ id: user.id, username: user.username });
+  await createSession(user);
 }
 
 function req(path: string, method = 'POST', body?: unknown): Request {
@@ -128,10 +128,10 @@ async function insertPaste(ownerId: string | null, overrides: Record<string, unk
   return id;
 }
 
-let alice: { id: string; username: string };
-let bob: { id: string; username: string };
-let carol: { id: string; username: string };
-let dave: { id: string; username: string };
+let alice: { id: string; username: string; passwordHash: string };
+let bob: { id: string; username: string; passwordHash: string };
+let carol: { id: string; username: string; passwordHash: string };
+let dave: { id: string; username: string; passwordHash: string };
 
 beforeAll(async () => {
   await getDb();
@@ -299,7 +299,7 @@ describe('NEW_POST notifications', () => {
   });
 
   async function createPasteAs(
-    user: { id: string; username: string },
+    user: { id: string; username: string; passwordHash: string },
     body: Record<string, unknown>,
   ) {
     await loginAs(user);
@@ -491,7 +491,7 @@ describe('notification read state API', () => {
 });
 
 describe('notification listing: ordering + pagination', () => {
-  let paged: { id: string; username: string };
+  let paged: { id: string; username: string; passwordHash: string };
 
   beforeAll(async () => {
     paged = await createUser('paged');

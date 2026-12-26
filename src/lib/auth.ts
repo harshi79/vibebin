@@ -72,10 +72,8 @@ function passwordFingerprint(passwordHash: string): string {
   return createHash('sha256').update(passwordHash).digest('base64url').slice(0, 16);
 }
 
-export async function createSession(user: { id: string; username: string; passwordHash?: string }) {
-  const claims: Record<string, string> = { uid: user.id, username: user.username };
-  if (user.passwordHash) claims.pv = passwordFingerprint(user.passwordHash);
-  const token = await new SignJWT(claims)
+export async function createSession(user: { id: string; username: string; passwordHash: string }) {
+  const token = await new SignJWT({ uid: user.id, username: user.username, pv: passwordFingerprint(user.passwordHash) })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE}s`)
@@ -120,7 +118,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
       .where(eq(users.id, uid))
       .limit(1);
     if (!row || !row.user) return null;
-    if (typeof payload.pv === 'string' && payload.pv !== passwordFingerprint(row.user.passwordHash)) return null;
+    // Tokens without a fingerprint predate password-bound sessions and cannot be revoked, so they are refused.
+    if (typeof payload.pv !== 'string' || payload.pv !== passwordFingerprint(row.user.passwordHash)) return null;
 
     const profile: Profile = row.profile ?? {
       userId: row.user.id,

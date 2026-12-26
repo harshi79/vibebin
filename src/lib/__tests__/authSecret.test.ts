@@ -176,7 +176,7 @@ describe('legitimate flows with a properly configured AUTH_SECRET', () => {
     process.env.AUTH_SECRET = GOOD_SECRET;
     const nova = await userBy('nova');
 
-    await createSession({ id: nova.id, username: nova.username });
+    await createSession(nova);
     expect(cookieJar.has('vb_session')).toBe(true);
 
     const session = await getSessionUser();
@@ -200,7 +200,7 @@ describe('legitimate flows with a properly configured AUTH_SECRET', () => {
     process.env.AUTH_SECRET = GOOD_SECRET;
     const nova = await userBy('nova');
 
-    await createSession({ id: nova.id, username: nova.username });
+    await createSession(nova);
     expect(await isAdmin()).toBe(false); // vb_session does not grant admin
 
     await createAdminSession();
@@ -212,7 +212,7 @@ describe('legitimate flows with a properly configured AUTH_SECRET', () => {
 describe('issuance fails safe when AUTH_SECRET is missing or invalid', () => {
   it('createSession throws (and sets no cookie) when AUTH_SECRET is not set', async () => {
     await expect(
-      createSession({ id: 'whatever', username: 'whatever' }),
+      createSession({ id: 'whatever', username: 'whatever', passwordHash: 'x' }),
     ).rejects.toThrow(/AUTH_SECRET is not set/);
     expect(cookieJar.has('vb_session')).toBe(false);
   });
@@ -225,7 +225,7 @@ describe('issuance fails safe when AUTH_SECRET is missing or invalid', () => {
   it('createSession throws when AUTH_SECRET is the old committed secret', async () => {
     process.env.AUTH_SECRET = OLD_COMMITTED_SECRET;
     await expect(
-      createSession({ id: 'whatever', username: 'whatever' }),
+      createSession({ id: 'whatever', username: 'whatever', passwordHash: 'x' }),
     ).rejects.toThrow(/compromised/);
     expect(cookieJar.has('vb_session')).toBe(false);
   });

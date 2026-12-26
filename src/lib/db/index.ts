@@ -127,6 +127,16 @@ const MIGRATION_STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS notifications_recipient_unread_idx ON notifications (recipient_user_id, is_read, created_at)`,
   `CREATE INDEX IF NOT EXISTS notifications_paste_idx ON notifications (paste_id)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS notifications_dedupe_idx ON notifications (dedupe_key)`,
+
+  // Paste reports — one per (paste, reporter) for the admin moderation queue.
+  `CREATE TABLE IF NOT EXISTS paste_reports (
+    paste_id TEXT NOT NULL REFERENCES pastes(id) ON DELETE CASCADE,
+    reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    reason TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (paste_id, reporter_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS paste_reports_created_idx ON paste_reports (created_at)`,
 ];
 
 // Indexes on the BASE tables (users, pastes). These can't live inside

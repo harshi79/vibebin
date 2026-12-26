@@ -134,7 +134,7 @@ async function createPaste(
 
 async function loginAs(username: string) {
   const u = await userByUsername(username);
-  await createSession({ id: u.id, username: u.username });
+  await createSession(u);
 }
 
 function req(path: string, method = 'GET', body?: unknown): Request {

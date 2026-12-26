@@ -97,7 +97,7 @@ beforeEach(() => {
 describe('creation attributes (baseline — security attributes must not weaken)', () => {
   it('HTTPS: vb_session is set with Secure, SameSite=none, Partitioned, HttpOnly', async () => {
     httpsContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     const entry = lastSet(USER_COOKIE);
     expect(entry.options).toMatchObject({
       httpOnly: true,
@@ -126,7 +126,7 @@ describe('creation attributes (baseline — security attributes must not weaken)
 
   it('HTTP dev: cookies stay non-secure SameSite=lax (no Secure/Partitioned over plain HTTP)', async () => {
     httpContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     expect(lastSet(USER_COOKIE).options).toMatchObject({
       httpOnly: true,
       sameSite: 'lax',
@@ -140,7 +140,7 @@ describe('creation attributes (baseline — security attributes must not weaken)
 describe('deletion attributes match creation attributes (the BUG #4 fix)', () => {
   it('HTTPS: destroySession expires vb_session with the same attributes login used', async () => {
     httpsContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     const created = lastSet(USER_COOKIE);
 
     await destroySession();
@@ -187,7 +187,7 @@ describe('deletion attributes match creation attributes (the BUG #4 fix)', () =>
 
   it('HTTP dev: destroySession attributes also match (SameSite=lax, non-secure)', async () => {
     httpContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     const created = lastSet(USER_COOKIE);
 
     await destroySession();
@@ -222,7 +222,7 @@ describe('deletion attributes match creation attributes (the BUG #4 fix)', () =>
 describe('logout behavior', () => {
   it('after logout the session cookie is empty and getSessionUser returns null', async () => {
     httpsContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     expect(cookieJar.get(USER_COOKIE)).toMatch(/^eyJ/);
 
     await destroySession();
@@ -253,7 +253,7 @@ describe('logout behavior', () => {
 
   it('user logout does not touch the admin cookie and vice versa', async () => {
     httpsContext();
-    await createSession({ id: 'u1', username: 'u1' });
+    await createSession({ id: 'u1', username: 'u1', passwordHash: 'x' });
     await createAdminSession();
 
     await destroySession();

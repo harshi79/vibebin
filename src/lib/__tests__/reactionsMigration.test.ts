@@ -226,7 +226,7 @@ let db: Awaited<ReturnType<typeof getDb>>;
 
 beforeAll(async () => {
   db = await getDb();
-  await createSession({ id: ALICE, username: 'alice' });
+  await createSession({ id: ALICE, username: 'alice', passwordHash: 'x' });
 });
 
 afterAll(() => {

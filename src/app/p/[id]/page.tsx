@@ -24,6 +24,7 @@ import PasteViewer from '@/components/PasteViewer';
 import RichPasteView from '@/components/RichPasteView';
 import UnlockForm from '@/components/UnlockForm';
 import OwnerActions from '@/components/OwnerActions';
+import ReportButton from '@/components/ReportButton';
 import ExpiryCountdown from '@/components/ExpiryCountdown';
 import CopyButton from '@/components/CopyButton';
 import CopyLinkButton from '@/components/CopyLinkButton';
@@ -305,6 +306,7 @@ export default async function PastePage({ params }: Props) {
             </a>
           )}
           {isOwner && <OwnerActions pasteId={paste.id} pinned={paste.pinned} />}
+          {!isOwner && <ReportButton pasteId={paste.id} guest={!session} className={TOOLBAR_BTN} />}
         </div>
       </div>
 

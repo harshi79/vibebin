@@ -86,7 +86,7 @@ async function adminRows(userId: string) {
     .where(and(eq(notifications.recipientUserId, userId), eq(notifications.type, 'ADMIN')));
 }
 
-let member: { id: string; username: string };
+let member: { id: string; username: string; passwordHash: string };
 
 beforeAll(async () => {
   await getDb();
@@ -109,7 +109,7 @@ describe('admin broadcast authorization', () => {
 
   it('rejects a normal signed-in user with 403', async () => {
     cookieJar.clear();
-    await createSession({ id: member.id, username: member.username });
+    await createSession(member);
     const res = await broadcastPOST(req({ title: 'Hi', message: 'Everyone' }));
     expect(res.status).toBe(403);
     expect(await adminRows(member.id)).toHaveLength(0);

@@ -133,7 +133,7 @@ describe('admin authorization', () => {
   it('rejects reservation creation for a normal signed-in user with 403', async () => {
     cookieJar.clear();
     const member = await userByUsername('demo');
-    await createSession({ id: member.id, username: member.username });
+    await createSession(member);
     const res = await createReservation('memberalias', 'demo');
     expect(res.status).toBe(403);
     expect(await isReservedUsername(db, 'memberalias')).toBe(false);
@@ -151,7 +151,7 @@ describe('admin authorization', () => {
     // Switch to a normal user and attempt to delete it.
     cookieJar.clear();
     const member = await userByUsername('demo');
-    await createSession({ id: member.id, username: member.username });
+    await createSession(member);
     const res = await deleteReservation(id!);
     expect(res.status).toBe(403);
     expect(await isReservedUsername(db, 'todelete')).toBe(true);
@@ -253,7 +253,7 @@ describe('reserved usernames cannot be claimed', () => {
   it('rejects renaming to a reserved username with 400', async () => {
     cookieJar.clear();
     const member = await createUser('renamey');
-    await createSession({ id: member.id, username: member.username });
+    await createSession(member);
     const res = await renamePOST(
       jsonRequest('/api/account/rename', 'POST', { username: 'vibebin' }),
     );
@@ -289,7 +289,7 @@ describe('existing username/profile behavior is unchanged', () => {
   it('still allows a normal rename to an unreserved name', async () => {
     cookieJar.clear();
     const member = await createUser('renamer_two');
-    await createSession({ id: member.id, username: member.username });
+    await createSession(member);
     const res = await renamePOST(
       jsonRequest('/api/account/rename', 'POST', { username: 'renamed_ok' }),
     );

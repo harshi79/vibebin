@@ -399,6 +399,25 @@ export const rateLimits = sqliteTable(
   (t) => [primaryKey({ columns: [t.key, t.kind] })],
 );
 
+// ------------------------------------------------------------------
+// Paste reports — members flag a paste for admin review. One report per
+// (paste, reporter); both foreign keys cascade.
+// ------------------------------------------------------------------
+export const pasteReports = sqliteTable(
+  'paste_reports',
+  {
+    pasteId: text('paste_id')
+      .notNull()
+      .references(() => pastes.id, { onDelete: 'cascade' }),
+    reporterId: text('reporter_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    reason: text('reason').notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.pasteId, t.reporterId] }), index('paste_reports_created_idx').on(t.createdAt)],
+);
+
 export type User = typeof users.$inferSelect;
 export type Profile = typeof profiles.$inferSelect;
 export type UsernameReservation = typeof usernameReservations.$inferSelect;
@@ -412,3 +431,4 @@ export type Sticker = typeof stickers.$inferSelect;
 export type Notification = typeof notifications.$inferSelect;
 export type EmailVerification = typeof emailVerifications.$inferSelect;
 export type RateLimit = typeof rateLimits.$inferSelect;
+export type PasteReport = typeof pasteReports.$inferSelect;

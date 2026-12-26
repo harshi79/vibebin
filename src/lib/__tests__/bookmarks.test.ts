@@ -116,7 +116,7 @@ async function createPaste(ownerId: string | null, overrides: Partial<typeof pas
 
 async function loginAs(username: string) {
   const u = await userByUsername(username);
-  await createSession({ id: u.id, username: u.username });
+  await createSession(u);
 }
 
 function req(path: string, method = 'GET'): Request {

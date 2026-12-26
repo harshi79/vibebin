@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
+import { SignJWT } from 'jose';
 
 const tmpDir = mkdtempSync(join(tmpdir(), 'vibebin-session-pw-test-'));
 process.chdir(tmpDir);
@@ -58,6 +59,54 @@ describe('password-bound sessions', () => {
     expect((await getSessionUser())?.user.id).toBe(user.id);
 
     cookieJar.set('vb_session', stolen);
+    expect(await getSessionUser()).toBeNull();
+  });
+
+  async function makeUser() {
+    const db = await getDb();
+    const [user] = await db
+      .insert(users)
+      .values({ id: randomUUID(), username: `pw${randomUUID().slice(0, 8)}`, passwordHash: await hashPassword('pass-123'), createdAt: new Date() })
+      .returning();
+    return user;
+  }
+
+  async function signRaw(claims: Record<string, unknown>) {
+    return new SignJWT(claims)
+      .setProtectedHeader({ alg: 'HS256' })
+      .setIssuedAt()
+      .setExpirationTime('1h')
+      .sign(new TextEncoder().encode(process.env.AUTH_SECRET));
+  }
+
+  it('refuses legacy tokens that carry no password fingerprint', async () => {
+    const user = await makeUser();
+    cookieJar.set('vb_session', await signRaw({ uid: user.id, username: user.username }));
+    expect(await getSessionUser()).toBeNull();
+  });
+
+  it('refuses a token with a forged fingerprint', async () => {
+    const user = await makeUser();
+    cookieJar.set('vb_session', await signRaw({ uid: user.id, username: user.username, pv: 'AAAAAAAAAAAAAAAA' }));
+    expect(await getSessionUser()).toBeNull();
+  });
+
+  it('refuses a token signed with a different secret', async () => {
+    const user = await makeUser();
+    const token = await new SignJWT({ uid: user.id, username: user.username, pv: 'x' })
+      .setProtectedHeader({ alg: 'HS256' })
+      .setExpirationTime('1h')
+      .sign(new TextEncoder().encode('another-secret-0123456789-abcdef0123456789'));
+    cookieJar.set('vb_session', token);
+    expect(await getSessionUser()).toBeNull();
+  });
+
+  it('a valid session stops working once the account is deleted', async () => {
+    const user = await makeUser();
+    await createSession(user);
+    expect((await getSessionUser())?.user.id).toBe(user.id);
+    const db = await getDb();
+    await db.delete(users).where(eq(users.id, user.id));
     expect(await getSessionUser()).toBeNull();
   });
 });
