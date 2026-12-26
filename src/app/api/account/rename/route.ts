@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     .set({ username: newName, usernameChangedAt: new Date() })
     .where(eq(users.id, session.user.id));
 
-  await createSession({ id: session.user.id, username: newName });
+  await createSession({ id: session.user.id, username: newName, passwordHash: session.user.passwordHash });
 
   return NextResponse.json({ ok: true, username: newName });
 }

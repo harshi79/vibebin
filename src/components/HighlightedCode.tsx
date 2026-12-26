@@ -15,6 +15,14 @@ export default function HighlightedCode({ content, language }: { content: string
 
 type Segment = { kind: 'html'; value: string } | { kind: 'text'; value: string };
 
+const ENTITY_RE = /&(lt|gt|quot|#x27|#39|amp);/g;
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', quot: '"', '#x27': "'", '#39': "'", amp: '&' };
+
+/** hljs escapes bare text; React re-escapes it, so decode to avoid showing `&lt;`. */
+function decodeHljsText(text: string): string {
+  return text.replace(ENTITY_RE, (_, name: string) => ENTITIES[name]);
+}
+
 function AutoLinkedText({ text }: { text: string }) {
   return <code className="hljs whitespace-pre">{renderWithLinks(text)}</code>;
 }
@@ -27,7 +35,7 @@ function AutoLinkedHtml({ html }: { html: string }) {
         seg.kind === 'html' ? (
           <span key={i} dangerouslySetInnerHTML={{ __html: seg.value }} />
         ) : (
-          renderLinkSegments(seg.value, `${i}-`)
+          renderLinkSegments(decodeHljsText(seg.value), `${i}-`)
         ),
       )}
     </code>

@@ -113,7 +113,7 @@ export default function HeroShader({ className = '' }: { className?: string }) {
       return {
         x: (e.clientX - r.left) / r.width,
         y: 1 - (e.clientY - r.top) / r.height,
-        inside: e.clientY >= r.top && e.clientY <= r.bottom,
+        inside: e.clientY >= r.top && e.clientY <= r.bottom && e.clientX >= r.left && e.clientX <= r.right,
       };
     };
     const onMove = (e: PointerEvent) => {

@@ -81,7 +81,7 @@ export default function EditorStructureRail({ lines, language, activeLine, scrol
 
   return (
     <div className="structure-rail hidden w-[88px] flex-none flex-col border-l-2 border-[color:var(--vb-line-soft)] bg-black/25 md:flex">
-      <div className="border-b border-[color:var(--vb-line-soft)] px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500" aria-live="polite">
+      <div className="border-b border-[color:var(--vb-line-soft)] px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400">
         <span className="text-[color:var(--vb-accent-2)]">{symbolCount}</span> symbol{symbolCount === 1 ? '' : 's'}
       </div>
       <div className="relative flex-1">

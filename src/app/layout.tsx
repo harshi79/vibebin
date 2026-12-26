@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
@@ -56,6 +56,11 @@ export const metadata: Metadata = {
   icons: { icon: '/icon.svg' },
 };
 
+export const viewport: Viewport = {
+  themeColor: '#0c0e10',
+  colorScheme: 'dark',
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await getSessionUser();
   const statusSticker = session?.profile.statusEmoji
@@ -65,6 +70,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body className="relative font-sans antialiased">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <CursorTrail />
         {/* Scroll progress — fills as the visitor moves down the page. */}
         <ScrollProgress />
@@ -89,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           }
         />
 
-        <main className="mx-auto w-full max-w-7xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">{children}</main>
+        <main id="main" tabIndex={-1} className="mx-auto outline-none w-full max-w-7xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">{children}</main>
 
         <footer className="pb-10 sm:pb-12">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 type Props = {
   children: React.ReactNode;
@@ -12,6 +12,7 @@ type Props = {
 export default function TiltCard({ children, className = '', max = 7 }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
   const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;

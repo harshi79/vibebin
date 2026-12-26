@@ -43,7 +43,6 @@ export default function NamePlayground() {
     <div className="card flex h-full flex-col overflow-hidden">
       <div
         className="playground-stage grid min-h-[132px] place-items-center border-b border-[color:var(--vb-line)] px-4 py-8"
-        aria-live="polite"
       >
         <NameDisplay
           key={`${effect}-${display}`}
@@ -54,7 +53,9 @@ export default function NamePlayground() {
           effect={effect}
           className="break-all text-center font-display text-3xl font-black sm:text-4xl"
         />
-        <span className="sr-only">Showing the {label} effect</span>
+        <span className="sr-only" aria-live={autoplay ? 'off' : 'polite'}>
+          Showing the {label} effect
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5">

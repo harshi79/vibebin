@@ -114,9 +114,12 @@ export default function LineNavigator({ total }: { total: number }) {
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
             {range.start === range.end ? `L${range.start}` : `L${range.start}–${range.end}`}
           </span>
-          <button type="button" onClick={copy} className="line-chip-btn" aria-live="polite">
+          <button type="button" onClick={copy} className="line-chip-btn">
             {copied ? 'Copied' : 'Copy link'}
           </button>
+          <span className="sr-only" role="status">
+            {copied ? 'Line link copied' : ''}
+          </span>
           <button type="button" onClick={clear} className="line-chip-btn" aria-label="Clear line selection">
             ×
           </button>

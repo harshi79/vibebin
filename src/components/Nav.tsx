@@ -30,14 +30,30 @@ export default function Nav({ session }: { session: NavUser }) {
   }, [pathname]);
 
   useEffect(() => {
-    function onClickOutside(e: MouseEvent) {
+    function onOutside(e: Event) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setAccountOpen(false);
         setMobileOpen(false);
       }
     }
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return;
+      const nav = navRef.current;
+      if (!nav) return;
+      const openToggle = nav.querySelector<HTMLElement>('[data-nav-toggle][aria-expanded="true"]');
+      if (!openToggle) return;
+      setAccountOpen(false);
+      setMobileOpen(false);
+      openToggle.focus();
+    }
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   async function logout() {
@@ -134,6 +150,10 @@ export default function Nav({ session }: { session: NavUser }) {
                   }}
                   className="inline-flex items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] sm:pr-3"
                   title="Account menu"
+                  aria-label="Account menu"
+                  aria-haspopup="true"
+                  aria-controls="account-menu-panel"
+                  data-nav-toggle
                   aria-expanded={accountOpen}
                 >
                   {session.avatarUrl ? (
@@ -158,7 +178,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 </button>
 
                 {accountOpen && (
-                  <div className="animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] p-2">
+                  <div id="account-menu-panel" className="animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] p-2">
                     <div className="rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-3 py-3 text-xs text-zinc-400">
                       <p className="font-semibold text-zinc-200">{session.displayName || session.username}</p>
                       <p className="mt-1 font-mono text-[11px] text-zinc-500">@{session.username}</p>
@@ -200,6 +220,7 @@ export default function Nav({ session }: { session: NavUser }) {
               }}
               className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] md:hidden"
               aria-expanded={mobileOpen}
+              data-nav-toggle
               aria-controls="mobile-nav-panel"
               aria-label="Toggle navigation menu"
             >
@@ -235,7 +256,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 }`}
               >
                 <p className="text-sm font-semibold text-white">{link.label}</p>
-                <p className="mt-1 text-xs leading-5 text-zinc-500">{link.description}</p>
+                <p className="mt-1 text-xs leading-5 text-zinc-400">{link.description}</p>
               </Link>
             ))}
           </div>

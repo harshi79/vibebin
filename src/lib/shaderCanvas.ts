@@ -51,11 +51,22 @@ export function useShaderCanvas(
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
     const fs = compile(gl, gl.FRAGMENT_SHADER, fragment);
     const program = gl.createProgram();
-    if (!vs || !fs || !program) return;
+    const releaseProgram = () => {
+      if (program) gl.deleteProgram(program);
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+    };
+    if (!vs || !fs || !program) {
+      releaseProgram();
+      return;
+    }
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      releaseProgram();
+      return;
+    }
     gl.useProgram(program);
 
     const buffer = gl.createBuffer();
@@ -75,6 +86,7 @@ export function useShaderCanvas(
     const startTime = performance.now();
     let frame = 0;
     let visible = true;
+    let lost = false;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
@@ -88,6 +100,7 @@ export function useShaderCanvas(
     };
 
     const draw = (now: number) => {
+      if (lost) return;
       const time = reduced.matches ? 12 : (now - startTime) / 1000;
       renderRef.current({ gl, uniform, width: canvas.width, height: canvas.height, time, now });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -99,7 +112,16 @@ export function useShaderCanvas(
     };
 
     const start = () => {
-      if (!frame && !reduced.matches) frame = requestAnimationFrame(loop);
+      if (!frame && !lost && !reduced.matches) frame = requestAnimationFrame(loop);
+    };
+
+    // The compiled program does not survive a lost context; stop drawing and leave the static backdrop.
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      lost = true;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      canvas.dataset.ready = 'false';
     };
 
     const onVisibility = () => {
@@ -131,6 +153,7 @@ export function useShaderCanvas(
 
     document.addEventListener('visibilitychange', onVisibility);
     reduced.addEventListener('change', onReducedChange);
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -138,10 +161,10 @@ export function useShaderCanvas(
       ro.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       reduced.removeEventListener('change', onReducedChange);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      if (lost) return;
       gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
+      releaseProgram();
     };
   }, [canvasRef, fragment, maxDpr]);
 }

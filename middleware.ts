@@ -19,8 +19,39 @@ function getSecret(): Uint8Array | null {
  * server components do the check themselves so they can render
  * informative messages when the cookie is missing.
  */
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+/**
+ * Session cookies are SameSite=None (so the app works inside embedded
+ * previews), which means the browser attaches them to cross-site POSTs.
+ * Every state-changing API call must therefore originate from this site.
+ * Requests without Sec-Fetch-Site/Origin are not from a browser page and
+ * carry no ambient-credential risk.
+ */
+function isCrossSiteWrite(req: NextRequest): boolean {
+  if (SAFE_METHODS.has(req.method)) return false;
+  const site = req.headers.get('sec-fetch-site');
+  if (site) return site !== 'same-origin' && site !== 'none';
+  const origin = req.headers.get('origin');
+  if (!origin) return false;
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? req.nextUrl.host;
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  if (path.startsWith('/api/')) {
+    if (isCrossSiteWrite(req)) {
+      return NextResponse.json({ error: 'Cross-site request blocked.' }, { status: 403 });
+    }
+    return NextResponse.next();
+  }
+
   const secret = getSecret();
 
   if (path.startsWith('/admin') && path !== '/admin/login') {
@@ -77,5 +108,6 @@ export const config = {
     '/account/:path*',
     '/admin',
     '/admin/:path*',
+    '/api/:path*',
   ],
 };

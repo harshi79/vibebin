@@ -49,6 +49,8 @@ export default function CommandPalette({ username }: { username: string | null }
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const openRef = useRef(false);
+  openRef.current = open;
   const [recent, setRecent] = useState<RecentPaste[]>([]);
   const [page, setPage] = useState<{ symbols: PageSymbol[]; lines: number }>({ symbols: [], lines: 0 });
 
@@ -123,7 +125,7 @@ export default function CommandPalette({ username }: { username: string | null }
 
   const close = useCallback(() => {
     setOpen(false);
-    returnFocus.current?.focus();
+    returnFocus.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -131,8 +133,10 @@ export default function CommandPalette({ username }: { username: string | null }
       const target = e.target as HTMLElement | null;
       const typing = !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        if (target?.isContentEditable) return;
         e.preventDefault();
-        setOpen((o) => !o);
+        if (openRef.current) close();
+        else setOpen(true);
       } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setOpen(true);
@@ -145,7 +149,7 @@ export default function CommandPalette({ username }: { username: string | null }
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('vibebin:command-palette', onOpenRequest);
     };
-  }, []);
+  }, [close]);
 
   useEffect(() => {
     if (!open) return;
@@ -169,9 +173,13 @@ export default function CommandPalette({ username }: { username: string | null }
 
   const go = (cmd: Command | undefined) => {
     if (!cmd) return;
+    if (cmd.run) {
+      close();
+      cmd.run();
+      return;
+    }
     setOpen(false);
-    if (cmd.run) cmd.run();
-    else if (cmd.href) router.push(cmd.href);
+    if (cmd.href) router.push(cmd.href);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -222,7 +230,7 @@ export default function CommandPalette({ username }: { username: string | null }
         </div>
         <ul id="palette-results" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
           {results.length === 0 && (
-            <li className="px-3 py-6 text-center text-sm text-zinc-500">No matches</li>
+            <li role="option" aria-selected="false" aria-disabled="true" className="px-3 py-6 text-center text-sm text-zinc-400">No matches</li>
           )}
           {results.map((cmd, i) => (
             <li

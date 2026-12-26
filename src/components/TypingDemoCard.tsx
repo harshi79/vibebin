@@ -22,6 +22,7 @@ export default function TypingDemoCard() {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setShown(CODE_LINES.length);
           setStarted(true);
           io.disconnect();
         }

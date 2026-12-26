@@ -933,7 +933,7 @@ body::before {
   display: inline-block;
   width: 2px;
   margin-left: 1px;
-  background: var(--name-to, #a78bfa);
+  background: var(--name-to, #4ade80);
   animation: var(--animate-caret);
   border-radius: 2px;
 }
@@ -981,7 +981,7 @@ body::before {
 
 @layer components {
 .tagchip {
-  --tag: var(--tag-color, #a78bfa);
+  --tag: var(--tag-color, #4ade80);
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -1429,18 +1429,20 @@ a:hover > .pill,
 /* Scroll reveal — fade-and-rise driven by IntersectionObserver.        */
 /* ------------------------------------------------------------------ */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2084,4 +2086,21 @@ a:hover > .pill,
   .line-anchor {
     transition: none;
   }
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: #4ade80;
+  color: #0c0e10;
+  font-weight: 800;
+  border: 2px solid #0c0e10;
+  box-shadow: 4px 4px 0 #000;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 16px;
 }

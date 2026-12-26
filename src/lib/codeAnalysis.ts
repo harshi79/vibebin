@@ -39,7 +39,10 @@ const COMMON_RULES: Rule[] = [
   { re: /^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+([A-Za-z_]\w*)/, kind: 'function' },
   { re: /^\s*(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum|trait)\s+([A-Za-z_]\w*)/, kind: 'type' },
   { re: /^\s*impl(?:<[^>]*>)?\s+(?:[\w:<>]+\s+for\s+)?([A-Za-z_]\w*)/, kind: 'impl' },
-  { re: /^\s*(?:public|private|protected|static|final|abstract|internal|virtual|override|\s)+[\w<>[\],?\s]*?\s+([A-Za-z_]\w*)\s*\([^;]*$/, kind: 'method' },
+  {
+    re: /^\s*(?:(?:public|private|protected|static|final|abstract|internal|virtual|override)\s+)+(?:[\w<>[\],?]+\s+)*?([A-Za-z_]\w*)\s*\([^;]*$/,
+    kind: 'method',
+  },
   { re: /^\s*(?:module|class)\s+([A-Z]\w*)/, kind: 'class' },
   { re: /^\s*(?:public\s+|private\s+|protected\s+|static\s+)*function\s+&?([A-Za-z_]\w*)/, kind: 'function' },
 ];
@@ -48,7 +51,7 @@ const SQL_RULE: Rule = {
   re: /^\s*create\s+(?:or\s+replace\s+)?(?:table|view|function|index|procedure|trigger)\s+(?:if\s+not\s+exists\s+)?([\w."]+)/i,
   kind: 'table',
 };
-const CSS_RULE: Rule = { re: /^\s*([^{}@/][^{}]*?)\s*\{\s*$/, kind: 'rule' };
+const CSS_RULE: Rule = { re: /^\s*([^{}@/\s][^{}]*)\{\s*$/, kind: 'rule' };
 const BASH_RULE: Rule = { re: /^\s*(?:function\s+)?([A-Za-z_][\w-]*)\s*\(\)\s*\{?/, kind: 'function' };
 const YAML_RULE: Rule = { re: /^([A-Za-z_][\w-]*):\s*$/, kind: 'key' };
 const HTML_RULE: Rule = { re: /<(h[1-6]|section|main|header|footer|nav|form)\b[^>]*>/i, kind: 'element' };

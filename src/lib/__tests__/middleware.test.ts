@@ -143,3 +143,25 @@ describe('legitimate flows with a properly configured AUTH_SECRET', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('cross-site write protection on /api', () => {
+  function apiRequest(method: string, headers: Record<string, string>): NextRequest {
+    return new NextRequest('http://localhost:3000/api/pastes', { method, headers: { host: 'localhost:3000', ...headers } });
+  }
+
+  it('blocks a cross-site form POST carrying the session cookie', async () => {
+    const res = await middleware(apiRequest('POST', { 'sec-fetch-site': 'cross-site', origin: 'https://evil.example' }));
+    expect(res.status).toBe(403);
+  });
+
+  it('blocks a POST from a foreign Origin when Sec-Fetch-Site is absent', async () => {
+    const res = await middleware(apiRequest('POST', { origin: 'https://evil.example' }));
+    expect(res.status).toBe(403);
+  });
+
+  it('allows same-origin writes and all reads', async () => {
+    expect((await middleware(apiRequest('POST', { 'sec-fetch-site': 'same-origin', origin: 'http://localhost:3000' }))).status).toBe(200);
+    expect((await middleware(apiRequest('POST', { origin: 'http://localhost:3000' }))).status).toBe(200);
+    expect((await middleware(apiRequest('GET', { 'sec-fetch-site': 'cross-site' }))).status).toBe(200);
+  });
+});

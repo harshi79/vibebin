@@ -23,7 +23,8 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { and, eq, sql } from 'drizzle-orm';
 import { getDb } from './db';
-import { emailVerifications, rateLimits, users } from './db/schema';
+import { emailVerifications, users } from './db/schema';
+import { rateLimitAllow } from './rateLimit';
 import { isEmailEnabled, otpEmailHtml, sendEmail } from './email';
 import { issuePasswordReset } from './passwordReset';
 
@@ -63,44 +64,6 @@ function isWellFormedCode(code: string): boolean {
 
 function newOtpCode(): string {
   return String(randomInt(0, 1_000_000)).padStart(6, '0');
-}
-
-/**
- * Fixed-window rate limiter. Returns true while under the cap.
- * The window resets after `windowMs` of inactivity.
- */
-async function rateLimitAllow(
-  key: string,
-  kind: string,
-  windowMs: number,
-  max: number,
-): Promise<boolean> {
-  const db = await getDb();
-  const now = Date.now();
-  return db.transaction(async (tx) => {
-    const [row] = await tx
-      .select()
-      .from(rateLimits)
-      .where(and(eq(rateLimits.key, key), eq(rateLimits.kind, kind)))
-      .limit(1);
-    let windowStart: number;
-    let count: number;
-    if (row && now - row.windowStart.getTime() < windowMs) {
-      windowStart = row.windowStart.getTime();
-      count = row.count + 1;
-    } else {
-      windowStart = now;
-      count = 1;
-    }
-    await tx
-      .insert(rateLimits)
-      .values({ key, kind, windowStart: new Date(windowStart), count })
-      .onConflictDoUpdate({
-        target: [rateLimits.key, rateLimits.kind],
-        set: { windowStart: new Date(windowStart), count },
-      });
-    return count <= max;
-  });
 }
 
 async function findUser(username: string) {

@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
-import { getSessionUser } from '@/lib/auth';
+import { eq } from 'drizzle-orm';
+import { createSession, getSessionUser } from '@/lib/auth';
+import { getDb } from '@/lib/db';
+import { users } from '@/lib/db/schema';
 import { changePassword } from '@/lib/passwordReset';
 
 export const runtime = 'nodejs';
@@ -34,5 +37,9 @@ export async function POST(req: Request) {
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 403 });
   }
+  // Older sessions on other devices stop working; keep this one signed in.
+  const db = await getDb();
+  const [user] = await db.select().from(users).where(eq(users.id, session.user.id)).limit(1);
+  if (user) await createSession(user);
   return NextResponse.json({ ok: true });
 }

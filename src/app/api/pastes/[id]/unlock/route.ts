@@ -4,6 +4,11 @@ import { getDb } from '@/lib/db';
 import { pastes } from '@/lib/db/schema';
 import { verifyPassword } from '@/lib/auth';
 import { incrementPasteViews } from '@/lib/pastes';
+import { getClientIp } from '@/lib/ip';
+import { rateLimitAllow } from '@/lib/rateLimit';
+
+const UNLOCK_WINDOW_MS = 10 * 60 * 1000;
+const UNLOCK_MAX_ATTEMPTS = 20;
 
 export const runtime = 'nodejs';
 
@@ -46,6 +51,11 @@ export async function POST(req: Request, { params }: Props) {
     // Unprotected pastes are counted on the page itself; this endpoint
     // should only be called for protected ones, so bail without counting.
     return NextResponse.json({ content: paste.content, language: paste.language, format: paste.format });
+  }
+
+  const ip = await getClientIp();
+  if (!(await rateLimitAllow(`${ip}:${id}`, 'paste_unlock', UNLOCK_WINDOW_MS, UNLOCK_MAX_ATTEMPTS))) {
+    return NextResponse.json({ error: 'Too many attempts. Try again in a few minutes.' }, { status: 429 });
   }
 
   const ok = await verifyPassword(String(body.password ?? ''), paste.passwordHash);

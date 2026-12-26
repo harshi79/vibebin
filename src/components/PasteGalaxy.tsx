@@ -215,19 +215,20 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         const x = ((projected.x + 1) / 2) * mount.clientWidth;
         const y = ((1 - projected.y) / 2) * mount.clientHeight;
         tip.style.left = `${Math.min(Math.max(x, 110), mount.clientWidth - 110)}px`;
-        tip.style.top = `${y}px`;
+        tip.style.top = `${Math.min(Math.max(y, 72), mount.clientHeight - 16)}px`;
         tip.style.visibility = 'visible';
       };
 
       const render = (now: number) => {
-        const t = (now - start) / 1000;
-        if (!reduced.matches && !dragging) targetSpin += 0.0016;
+        const still = reduced.matches;
+        const t = still ? 4 : (now - start) / 1000;
+        if (!still && !dragging) targetSpin += 0.0016;
         spin += (targetSpin - spin) * 0.08;
         galaxy.rotation.y = spin;
         stars.rotation.y = spin * 0.25;
         core.rotation.x = t * 0.3;
         core.rotation.y = t * 0.2;
-        starMat.uniforms.uTime.value = reduced.matches ? 4 : t;
+        starMat.uniforms.uTime.value = t;
 
         if (!dragging && pinned === null) {
           raycaster.setFromCamera(ndc, camera);
@@ -242,7 +243,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         const idx = active();
         if (idx !== null) {
           halo.position.copy(positions[idx]);
-          halo.scale.setScalar(scales[idx] * 2.1 + Math.sin(t * 4) * 0.02);
+          halo.scale.setScalar(scales[idx] * 2.1 + (still ? 0 : Math.sin(t * 4) * 0.02));
           halo.rotation.y = t;
           haloMat.opacity += (0.9 - haloMat.opacity) * 0.2;
         } else {
@@ -253,9 +254,13 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         syncHover();
       };
 
+      const settled = () =>
+        Math.abs(targetSpin - spin) < 1e-4 && Math.abs(haloMat.opacity - (active() === null ? 0 : 0.9)) < 0.01;
+
       const loop = (now: number) => {
         render(now);
-        frame = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+        const keepGoing = visible && !document.hidden && (!reduced.matches || dragging || !settled());
+        frame = keepGoing ? requestAnimationFrame(loop) : 0;
       };
       const kick = () => {
         if (!frame) frame = requestAnimationFrame(loop);
@@ -272,6 +277,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       };
 
       const onDown = (e: PointerEvent) => {
+        if ((e.target as Element).closest('a')) return;
         dragging = true;
         dragMoved = 0;
         lastX = e.clientX;
@@ -306,7 +312,19 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       const onLeave = () => {
         ndc.set(9, 9);
         hovered = null;
+        kick();
       };
+      const onCancel = (e: PointerEvent) => {
+        dragging = false;
+        if (mount.hasPointerCapture(e.pointerId)) mount.releasePointerCapture(e.pointerId);
+        kick();
+      };
+      const onContextLost = (e: Event) => {
+        e.preventDefault();
+        cancelAnimationFrame(frame);
+        frame = 0;
+      };
+      const onContextRestored = () => kick();
 
       const io = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -326,6 +344,9 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       mount.addEventListener('pointermove', onMove);
       mount.addEventListener('pointerup', onUp);
       mount.addEventListener('pointerleave', onLeave);
+      mount.addEventListener('pointercancel', onCancel);
+      renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
       document.addEventListener('visibilitychange', onVisibility);
 
       resize();
@@ -340,10 +361,14 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         mount.removeEventListener('pointermove', onMove);
         mount.removeEventListener('pointerup', onUp);
         mount.removeEventListener('pointerleave', onLeave);
+        mount.removeEventListener('pointercancel', onCancel);
+        renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+        renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
         document.removeEventListener('visibilitychange', onVisibility);
         [geo, haloGeo, lineGeo, coreGeo, starGeo].forEach((g) => g.dispose());
         [mat, haloMat, lineMat, coreMat, starMat].forEach((m) => m.dispose());
         mesh.dispose();
+        renderer.forceContextLoss();
         renderer.dispose();
         renderer.domElement.remove();
       };
@@ -367,7 +392,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         style={{ cursor: 'grab' }}
       >
         {!ready && (
-          <div className="absolute inset-0 grid place-items-center font-mono text-xs uppercase tracking-[0.2em] text-zinc-600">
+          <div className="absolute inset-0 grid place-items-center font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
             Plotting pastes…
           </div>
         )}
@@ -391,13 +416,13 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
             </span>
           ))}
         </div>
-        <p className="pointer-events-none absolute bottom-3 right-4 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600 sm:block">
+        <p className="pointer-events-none absolute bottom-3 right-4 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 sm:block">
           Drag to orbit · click a star
         </p>
       </div>
 
       <div className="border-t border-[color:var(--vb-line)] px-4 py-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Brightest stars</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">Brightest stars</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {spotlight.map(({ n, i }) => (
             <li key={n.id}>
@@ -411,7 +436,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
               >
                 <span className="h-2 w-2 flex-none rounded-full" style={{ background: colorFor(n.language) }} />
                 <span className="truncate">{n.title}</span>
-                <span className="flex-none font-mono text-[10px] text-zinc-500">{formatViews(n.views)}</span>
+                <span className="flex-none font-mono text-[10px] text-zinc-400">{formatViews(n.views)}</span>
               </Link>
             </li>
           ))}

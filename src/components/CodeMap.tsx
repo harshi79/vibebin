@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
-import { lineHash, LINE_COMMENT, LINE_DECL, type CodeMapData } from '@/lib/codeAnalysis';
+import { lineHash, LINE_COMMENT, type CodeMapData } from '@/lib/codeAnalysis';
 
 const CodeSkyline = dynamic(() => import('./CodeSkyline'), {
   ssr: false,
@@ -80,7 +80,6 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
     });
   };
 
-  const decls = data.kinds.filter((k) => k === LINE_DECL).length;
   const comments = data.kinds.filter((k) => k === LINE_COMMENT).length;
   const commentRatio = data.kinds.length ? Math.round((comments / data.kinds.length) * 100) : 0;
 
@@ -97,7 +96,7 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
           <span className={`inline-block transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden>▸</span>
           Code map
         </button>
-        <dl className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-500">
+        <dl className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-400">
           <div className="flex gap-1.5"><dt>lines</dt><dd className="text-zinc-300">{data.total.toLocaleString()}</dd></div>
           <div className="flex gap-1.5"><dt>symbols</dt><dd className="text-[color:var(--vb-accent-2)]">{data.outline.length}</dd></div>
           <div className="flex gap-1.5"><dt>comments</dt><dd className="text-zinc-300">{commentRatio}%</dd></div>
@@ -106,7 +105,7 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
           )}
         </dl>
         {open && (
-          <p className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600 md:block">
+          <p className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 md:block">
             Every tower is a line · drag to orbit · click to jump
           </p>
         )}
@@ -129,7 +128,7 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
         <div id="code-map-body" className="grid border-t border-[color:var(--vb-line)] lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="relative h-[240px] sm:h-[280px]">
             <CodeSkyline data={data} visible={visible} onPick={goToLine} />
-            <ul className="pointer-events-none absolute bottom-3 left-4 flex gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500" aria-hidden>
+            <ul className="pointer-events-none absolute bottom-3 left-4 flex gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400" aria-hidden>
               <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[color:var(--vb-accent)]" />code</li>
               <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[color:var(--vb-accent-2)]" />declaration</li>
               <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[#52606d]" />comment</li>
@@ -140,7 +139,7 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
             className="max-h-[280px] overflow-y-auto border-t border-[color:var(--vb-line)] p-2 lg:border-l lg:border-t-0"
           >
             {data.outline.length === 0 ? (
-              <p className="px-3 py-6 text-center text-xs leading-5 text-zinc-500">
+              <p className="px-3 py-6 text-center text-xs leading-5 text-zinc-400">
                 No functions, classes or headings detected. Click any tower to jump to its line.
               </p>
             ) : (
@@ -158,9 +157,9 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
                         className={`outline-item flex w-full items-center gap-2 rounded-sm py-1.5 pr-2 text-left ${active ? 'is-active' : ''}`}
                         style={{ paddingLeft: `${8 + sym.depth * 12}px` }}
                       >
-                        <span className="w-14 flex-none font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{sym.kind}</span>
+                        <span className="w-14 flex-none font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{sym.kind}</span>
                         <span className="min-w-0 flex-1 truncate font-mono text-xs">{sym.name}</span>
-                        <span className="flex-none font-mono text-[10px] text-zinc-600">{sym.line}</span>
+                        <span className="flex-none font-mono text-[10px] text-zinc-400">{sym.line}</span>
                       </button>
                     </li>
                   );

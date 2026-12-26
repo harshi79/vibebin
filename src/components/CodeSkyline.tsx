@@ -259,6 +259,13 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
           const hit = raycaster.intersectObject(mesh)[0]?.instanceId;
           if (hit !== undefined) onPickRef.current(lineOf(hit));
         };
+        const onCancel = (e: PointerEvent) => {
+          dragging = false;
+          if (mount.hasPointerCapture(e.pointerId)) mount.releasePointerCapture(e.pointerId);
+          invalidate();
+        };
+        const onContextLost = (e: Event) => e.preventDefault();
+        const onContextRestored = () => invalidate();
         const onLeave = () => {
           ndc.set(9, 9);
           hovered = null;
@@ -271,6 +278,9 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
         mount.addEventListener('pointermove', onMove);
         mount.addEventListener('pointerup', onUp);
         mount.addEventListener('pointerleave', onLeave);
+        mount.addEventListener('pointercancel', onCancel);
+        renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+        renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
         resize();
         syncVisibleRef.current();
@@ -283,6 +293,9 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
           mount.removeEventListener('pointermove', onMove);
           mount.removeEventListener('pointerup', onUp);
           mount.removeEventListener('pointerleave', onLeave);
+          mount.removeEventListener('pointercancel', onCancel);
+          renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+          renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
           syncVisibleRef.current = () => {};
           geo.dispose();
           beaconGeo.dispose();
@@ -291,6 +304,7 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
           grid.geometry.dispose();
           (grid.material as InstanceType<typeof THREE.Material>).dispose();
           mesh.dispose();
+          renderer.forceContextLoss();
           renderer.dispose();
           renderer.domElement.remove();
         };
@@ -306,7 +320,7 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
   return (
     <div ref={mountRef} className="skyline-stage relative h-full min-h-[220px] touch-pan-y select-none" style={{ cursor: 'grab' }}>
       {status !== 'ready' && (
-        <div className="absolute inset-0 grid place-items-center px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-600">
+        <div className="absolute inset-0 grid place-items-center px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
           {status === 'loading' ? 'Raising the skyline…' : '3D view unavailable on this device'}
         </div>
       )}
