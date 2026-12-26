@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "tbs": {
+      "enabled": true
+    },
+    "web3d_mcp": {
+      "enabled": false
+    },
+    "mcp2": {
+      "enabled": true
+    },
+    "f": {
+      "enabled": true
+    },
+    "context7": {
+      "enabled": true
+    }
+  }
+}
