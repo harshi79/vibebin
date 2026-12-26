@@ -1,10 +1,10 @@
 {
   "mcpServers": {
     "tbs": {
-      "enabled": true
+      "enabled": false
     },
     "web3d_mcp": {
-      "enabled": false
+      "enabled": true
     },
     "mcp2": {
       "enabled": true
