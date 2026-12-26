@@ -11,6 +11,7 @@
 
 - Playful, expressive, community-oriented ("vibe" culture) with serious engineering discipline underneath.
 - Signature fun feature: 40+ animated profile name effects (neon, glitch, aurora, gold, etc.) — a key differentiator.
+- User explicitly wants next-generation, non-generic design: shaders, 3D, cinematic motion, intelligent interactions — while preserving all functionality, APIs, DB, and security. Autonomous ownership encouraged; ship one high-impact feature fully rather than many half-done.
 
 ## Visual design & UX direction
 
@@ -18,21 +19,25 @@
 - Centralized design tokens with shared classes: `.card`, `.btn-primary`, `.input`, `.pill`, `.feedback-*`; button press physics, card hover lift.
 - Search results reuse the standard paste-card component in a responsive grid — visual consistency with browse pages is the pattern.
 - Accessibility: global focus-visible ring, `prefers-reduced-motion` support, aria-labels on icon-only nav controls.
-- Known weaknesses: homepage is thin (no demo paste/screenshot); heavy shadows feel bulky in dense grids; system-only fonts lack a characterful display face.
+- **New: shader hero on homepage** — animated field of small green code symbols (terminal-like drift) with pointer-driven density + amber highlight and click ripple; dark scrim behind headline for readability, effect fades on scroll; pauses off-screen/hidden tab; static fallback under reduced-motion or no shader support. First step toward richer immersive visuals; motif (green code glyphs + amber interaction highlights) may extend to profile banners etc.
+- Known weaknesses: homepage previously thin (partly addressed by hero); heavy shadows feel bulky in dense grids; system-only fonts lack a characterful display face.
 
 ## Decisions, constraints & rationale
 
 - Token system is the single source of styling truth; accent swap is low-cost if chosen.
-- **Search implemented** (`/search`): server-side query over public pastes matching title + full content, case-insensitive; 24/page with Previous/Next paging; nav search icon (desktop + mobile menu); included in sitemap.
+- **Search** (`/search`): server-side query over public pastes matching title + full content, case-insensitive; 24/page with Previous/Next paging; nav search icon (desktop + mobile menu); included in sitemap.
 - **Privacy by design**: unlisted, password-protected, and expired pastes are hard-excluded from search results.
-- Input safety: query length caps and SQLite wildcard escaping (explicit ESCAPE clause required — SQLite needs it for wildcard escaping to work).
-- Editing lesson learned: complex file edits via chained string replacement corrupted a file twice; fix was rewriting the mangled block with python — prefer that approach for tricky multi-line edits.
+- Input safety: query length caps and SQLite wildcard escaping (explicit ESCAPE clause required).
+- Editing lesson learned: complex file edits via chained string replacement corrupted a file twice; prefer rewriting mangled blocks with python for tricky multi-line edits.
+- **Build environment limitation**: sandbox cannot download Google Fonts, so full build/type checks failed for unrelated reasons — verify visual changes in preview instead of trusting build output alone. Agent can't view rendered pages; ask user for visual feedback on brightness/speed of effects.
 - Pending design suggestions (awaiting user): distinct accent color (acid green/amber vs violet), homepage demo paste showcase, lighter shadow variant for list items, optional display font for headings.
+- Proposed next features (not yet requested): 3D tilt on homepage code card, shader effect on profile banners, live name-effect preview on homepage.
 
 ## Open questions & assumptions
 
-- Accent color: stay violet or trial an alternative palette? (Awaiting user.)
-- Homepage redesign to showcase a demo paste and name effects? (Awaiting user.)
+- Does the shader hero's brightness/speed feel right? (Awaiting user visual feedback.)
+- Accent color: stay violet or trial an alternative palette? Amber is now present via hero interactions — does that shift the answer?
+- Homepage: add a demo paste showcase alongside the hero?
 - Possible future search upgrades raised but not requested: language filters and matched-text highlighting in result cards.
 - No `.bolt/prompt` present — no explicit global user instructions beyond the conversation.
 - User values polish and honest, high-standard design feedback (invested in design quality).
