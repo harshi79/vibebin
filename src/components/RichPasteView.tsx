@@ -47,13 +47,17 @@ export default function RichPasteView({ doc, stickers, language, bare = false }:
   const lineHighlights = language ? richDocLineHighlights(doc, language) : null;
 
   const body = (
-    <div className="overflow-x-auto px-3 py-4 md:px-4">
+    <div data-code-lines={bare ? undefined : true} className="relative overflow-x-auto px-3 py-4 md:px-4">
       {doc.lines.length === 0 ? (
         <p className="px-2 py-1 text-sm italic text-zinc-500">(empty paste)</p>
       ) : (
         doc.lines.map((line, i) => (
-          <div key={i} className="grid grid-cols-[auto_1fr] gap-4 rounded-xl px-2 py-1.5">
-            <span aria-hidden className="select-none pt-1 text-right font-mono text-[11px] text-zinc-600">
+          <div key={i} data-line={i + 1} className="grid grid-cols-[auto_1fr] gap-4 rounded-xl px-2 py-1.5">
+            <span
+              aria-hidden
+              data-line-anchor={bare ? undefined : i + 1}
+              className="line-anchor select-none pt-1 text-right font-mono text-[11px] text-zinc-600"
+            >
               {i + 1}
             </span>
             <RichLine

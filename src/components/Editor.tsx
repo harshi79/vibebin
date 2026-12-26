@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { LANGUAGES } from '@/lib/languages';
@@ -34,6 +34,8 @@ import {
   richDocTotals,
 } from '@/lib/pasteLimits';
 import { nekoTokenSet, type NekoGif } from '@/lib/neko';
+import { guessLanguage } from '@/lib/codeAnalysis';
+import EditorStructureRail from './EditorStructureRail';
 
 // The live preview reuses the paste page's rich renderer (including
 // language-driven syntax highlighting). Loaded lazily only when the
@@ -170,6 +172,16 @@ export default function Editor({ username }: Props) {
   const [stickerTab, setStickerTab] = useState<'pack' | 'anime'>('pack');
   const [showPreview, setShowPreview] = useState(false);
   const [stickerQuery, setStickerQuery] = useState('');
+  const [canvasScrollEl, setCanvasScrollEl] = useState<HTMLDivElement | null>(null);
+  const [dismissedGuess, setDismissedGuess] = useState<string | null>(null);
+
+  const deferredLines = useDeferredValue(rich.lines);
+  const lineTexts = useMemo(() => deferredLines.map((l) => l.text ?? ''), [deferredLines]);
+  const languageGuess = useMemo(() => {
+    if (language !== 'plaintext') return null;
+    const guess = guessLanguage(lineTexts.join('\n'));
+    return guess && guess !== dismissedGuess && LANGUAGES.some((l) => l.id === guess) ? guess : null;
+  }, [language, lineTexts, dismissedGuess]);
 
   const lineRefs = useRef<Array<HTMLDivElement | null>>([]);
   /** True while a cross-line selection is held (lines disabled). */
@@ -443,6 +455,15 @@ export default function Editor({ username }: Props) {
     range.collapse(true);
     sel.removeAllRanges();
     sel.addRange(range);
+  }
+
+  function jumpToLine(i: number) {
+    const el = lineRefs.current[i];
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    placeCaretAt(el, (el.textContent ?? '').length);
+    setActiveLine(i);
+    el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function splitLineAt(i: number, at: number) {
@@ -1138,12 +1159,14 @@ export default function Editor({ username }: Props) {
               />
             </div>
           ) : (
+            <div className="flex">
             <div
+              ref={setCanvasScrollEl}
               onMouseDown={handleCanvasMouseDown}
               onClick={(e) => {
                 if (e.target === e.currentTarget) lineRefs.current[0]?.focus();
               }}
-              className="paste-editor-scroll h-[clamp(280px,55dvh,560px)] overflow-y-auto overscroll-contain px-3 py-4 transition-colors focus-within:ring-2 focus-within:ring-brand-500/30 md:px-4"
+              className="paste-editor-scroll h-[clamp(280px,55dvh,560px)] min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 transition-colors focus-within:ring-2 focus-within:ring-brand-500/30 md:px-4"
             >
               {rich.lines.map((line, i) => (
                 <div
@@ -1186,8 +1209,38 @@ export default function Editor({ username }: Props) {
                 </div>
               ))}
             </div>
+            {rich.lines.length >= 4 && (
+              <EditorStructureRail
+                lines={lineTexts}
+                language={language}
+                activeLine={activeLine}
+                scrollEl={canvasScrollEl}
+                onJump={jumpToLine}
+              />
+            )}
+            </div>
           )}
         </div>
+
+        {!showPreview && languageGuess && (
+          <div
+            role="status"
+            className="language-hint mt-3 flex flex-wrap items-center gap-3 border-2 border-[color:var(--vb-accent-2)] bg-black/40 px-3 py-2 text-xs text-zinc-300"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--vb-accent-2)]">Detected</span>
+            <span>
+              This looks like <strong className="text-white">{LANGUAGES.find((l) => l.id === languageGuess)?.label}</strong>. Turn on its syntax highlighting?
+            </span>
+            <span className="ml-auto flex gap-2">
+              <button type="button" className="line-chip-btn" onClick={() => setLanguage(languageGuess)}>
+                Use it
+              </button>
+              <button type="button" className="line-chip-btn" onClick={() => setDismissedGuess(languageGuess)}>
+                Keep plain
+              </button>
+            </span>
+          </div>
+        )}
 
         {!showPreview && (
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500">

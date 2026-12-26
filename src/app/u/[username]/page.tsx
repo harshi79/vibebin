@@ -14,6 +14,7 @@ import Avatar from '@/components/Avatar';
 import ProfileBannerShader from '@/components/ProfileBannerShader';
 import SafeImage from '@/components/SafeImage';
 import PasteCard from '@/components/PasteCard';
+import PasteGalaxy from '@/components/PasteGalaxy';
 import SocialPlatformIcon from '@/components/SocialPlatformIcon';
 import { detectSocialPlatform } from '@/lib/socialPlatform';
 import AdminTags from '@/components/AdminTags';
@@ -110,6 +111,10 @@ export default async function ProfilePage({ params }: Props) {
           .where(eq(profiles.userId, user.id)),
     computeBadges(user, profile, nowVisible),
   ]);
+
+  const constellation = nowVisible
+    .filter((paste) => paste.visibility === 'public' && !paste.passwordHash)
+    .map((paste) => ({ id: paste.id, title: paste.title, language: paste.language, views: paste.views }));
 
   const totalViews = nowVisible.reduce((s, paste) => s + paste.views, 0);
   const totalLikes = nowVisible.reduce((s, paste) => s + (paste.likesCount ?? 0), 0);
@@ -274,6 +279,16 @@ export default async function ProfilePage({ params }: Props) {
           <AdminTags userId={user.id} initialTagIds={userTags.map((tag) => tag.id)} />
         )}
       </div>
+
+      {constellation.length >= 3 && (
+        <section className="mt-10" aria-labelledby="constellation-heading">
+          <p className="eyebrow">Constellation</p>
+          <h2 id="constellation-heading" className="mb-4 mt-2 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+            {profile.displayName || user.username}&apos;s universe
+          </h2>
+          <PasteGalaxy nodes={constellation} />
+        </section>
+      )}
 
       <section className="mt-10">
         {pinned.length > 0 && (

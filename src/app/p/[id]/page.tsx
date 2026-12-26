@@ -30,6 +30,12 @@ import CopyLinkButton from '@/components/CopyLinkButton';
 import Avatar from '@/components/Avatar';
 import BookmarkButton from '@/components/BookmarkButton';
 import ReactionBar from '@/components/ReactionBar';
+import CodeMap from '@/components/CodeMap';
+import LineNavigator from '@/components/LineNavigator';
+import RelatedPastes from '@/components/RelatedPastes';
+import RecentPasteTracker from '@/components/RecentPasteTracker';
+import { buildCodeMap } from '@/lib/codeAnalysis';
+import { findRelatedPastes } from '@/lib/relatedPastes';
 
 export const dynamic = 'force-dynamic';
 
@@ -170,6 +176,7 @@ export default async function PastePage({ params }: Props) {
     authorFollowState,
     authorPastes,
     authorStatusSticker,
+    related,
   ] = await Promise.all([
     authorRowPromise,
     needsStickerPack
@@ -200,7 +207,18 @@ export default async function PastePage({ params }: Props) {
     authorRowPromise.then((row) =>
       row?.statusEmoji ? loadStickerByToken(row.statusEmoji, db) : null,
     ),
+    locked
+      ? Promise.resolve([])
+      : findRelatedPastes(db, {
+          id: paste.id,
+          title: paste.title,
+          language: paste.language,
+          content: richDoc ? richDocToPlainText(richDoc) : paste.content,
+        }).catch(() => []),
   ]);
+
+  const codeLines = locked ? [] : richDoc ? richDoc.lines.map((l) => l.text) : paste.content.split('\n');
+  const codeMap = codeLines.length >= 6 ? buildCodeMap(codeLines, paste.language) : null;
 
   // Profile-preview data for the author identity chip (hover card).
   let authorHover: ProfileHoverData | null = null;
@@ -290,6 +308,12 @@ export default async function PastePage({ params }: Props) {
         </div>
       </div>
 
+      {!paste.passwordHash && (
+        <RecentPasteTracker paste={{ id: paste.id, title: paste.title, language: paste.language }} />
+      )}
+      {codeMap && <CodeMap data={codeMap} />}
+      {!locked && <LineNavigator total={codeLines.length} />}
+
       <div>
         {locked ? (
           <UnlockForm pasteId={paste.id} />
@@ -299,6 +323,8 @@ export default async function PastePage({ params }: Props) {
           <PasteViewer content={paste.content} language={paste.language} />
         )}
       </div>
+
+      <RelatedPastes items={related} />
     </div>
   );
 }

@@ -1974,3 +1974,114 @@ a:hover > .pill,
     animation: none;
   }
 }
+
+/* ---- Code Map / Skyline ---- */
+.skyline-stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(74, 222, 128, 0.08), transparent 60%),
+    linear-gradient(180deg, #0d1114 0%, var(--vb-inset) 100%);
+}
+
+.outline-item {
+  color: #a1a1aa;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.outline-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.outline-item.is-active {
+  color: var(--vb-accent);
+  border-left-color: var(--vb-accent);
+  background: rgba(74, 222, 128, 0.06);
+}
+
+/* ---- Shareable line links ---- */
+.line-anchor {
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.line-anchor:hover {
+  color: var(--vb-accent);
+}
+
+.line-highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(227, 179, 65, 0.1);
+  border-left: 3px solid var(--vb-accent-2);
+  transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1), height 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line-highlight-chip {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  pointer-events: auto;
+  color: var(--vb-ink);
+  background: var(--vb-accent-2);
+  border: 2px solid var(--vb-ink);
+  box-shadow: 3px 3px 0 var(--vb-ink);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.line-chip-btn {
+  border: 2px solid var(--vb-ink);
+  background: var(--vb-panel);
+  color: #fff;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.line-chip-btn:hover {
+  background: var(--vb-panel-2);
+}
+
+.line-chip-btn:active {
+  transform: translate(1px, 1px);
+}
+
+.language-hint .line-chip-btn {
+  border-color: var(--vb-line);
+}
+
+.language-hint .line-chip-btn:first-child {
+  background: var(--vb-accent-2);
+  border-color: var(--vb-ink);
+  color: var(--vb-ink);
+}
+
+/* ---- Related pastes ---- */
+.dna-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 1px 6px;
+  color: var(--vb-accent);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-highlight,
+  .outline-item,
+  .line-anchor {
+    transition: none;
+  }
+}

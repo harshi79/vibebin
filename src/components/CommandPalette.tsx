@@ -2,8 +2,25 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { lineHash } from '@/lib/codeAnalysis';
+import { readRecentPastes, type RecentPaste } from './RecentPasteTracker';
 
-type Command = { id: string; label: string; hint: string; href: string; keywords?: string };
+type Command = { id: string; label: string; hint: string; href?: string; run?: () => void; keywords?: string };
+type PageSymbol = { name: string; kind: string; line: number };
+
+function readPageContext(): { symbols: PageSymbol[]; lines: number } {
+  const symbols = Array.from(document.querySelectorAll<HTMLElement>('[data-vb-symbol]')).map((el) => ({
+    name: el.dataset.vbSymbol ?? '',
+    kind: el.dataset.vbSymbolKind ?? 'symbol',
+    line: Number(el.dataset.vbSymbolLine),
+  }));
+  const lines = document.querySelectorAll('[data-code-lines] [data-line]').length;
+  return { symbols: symbols.filter((s) => s.name && s.line > 0), lines };
+}
+
+function jumpTo(line: number) {
+  window.location.hash = lineHash(line, line);
+}
 
 const MAX_QUERY = 120;
 
@@ -32,6 +49,8 @@ export default function CommandPalette({ username }: { username: string | null }
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const [recent, setRecent] = useState<RecentPaste[]>([]);
+  const [page, setPage] = useState<{ symbols: PageSymbol[]; lines: number }>({ symbols: [], lines: 0 });
 
   const commands = useMemo<Command[]>(() => {
     const base: Command[] = [
@@ -59,12 +78,39 @@ export default function CommandPalette({ username }: { username: string | null }
 
   const results = useMemo(() => {
     const q = query.trim();
-    const ranked = commands
+    const lineMatch = /^:(\d{1,6})$/.exec(q);
+    if (page.lines > 0 && lineMatch) {
+      const n = Math.min(Math.max(1, Number(lineMatch[1])), page.lines);
+      return [{ id: 'goto', label: `Go to line ${n}`, hint: `of ${page.lines}`, run: () => jumpTo(n) }];
+    }
+    const symbolCommands = (sq: string, limit: number): Command[] =>
+      page.symbols
+        .map((sym) => ({ sym, s: scoreCommand(sq, sym.name) }))
+        .filter((r) => r.s >= 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, limit)
+        .map(({ sym }, i) => ({
+          id: `sym-${sym.line}-${i}`,
+          label: sym.name,
+          hint: `${sym.kind} · L${sym.line}`,
+          run: () => jumpTo(sym.line),
+        }));
+    if (q.startsWith('@')) return symbolCommands(q.slice(1), 30);
+
+    const recentCommands: Command[] = recent.map((p) => ({
+      id: `recent-${p.id}`,
+      label: p.title || 'Untitled',
+      hint: `Recent · ${p.language}`,
+      href: `/p/${p.id}`,
+      keywords: p.language,
+    }));
+    const ranked = [...commands, ...recentCommands]
       .map((c) => ({ c, s: Math.max(scoreCommand(q, c.label), scoreCommand(q, c.keywords ?? '') - 10) }))
       .filter((r) => r.s >= 0)
       .sort((a, b) => b.s - a.s)
       .map((r) => r.c);
     if (q) {
+      ranked.push(...symbolCommands(q, 5));
       ranked.push({
         id: 'query',
         label: `Search pastes for “${q}”`,
@@ -73,7 +119,7 @@ export default function CommandPalette({ username }: { username: string | null }
       });
     }
     return ranked;
-  }, [commands, query]);
+  }, [commands, query, recent, page]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -104,6 +150,8 @@ export default function CommandPalette({ username }: { username: string | null }
   useEffect(() => {
     if (!open) return;
     returnFocus.current = document.activeElement as HTMLElement | null;
+    setRecent(readRecentPastes().filter((p) => `/p/${p.id}` !== window.location.pathname));
+    setPage(readPageContext());
     setQuery('');
     setActive(0);
     const t = requestAnimationFrame(() => inputRef.current?.focus());
@@ -122,7 +170,8 @@ export default function CommandPalette({ username }: { username: string | null }
   const go = (cmd: Command | undefined) => {
     if (!cmd) return;
     setOpen(false);
-    router.push(cmd.href);
+    if (cmd.run) cmd.run();
+    else if (cmd.href) router.push(cmd.href);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -160,7 +209,7 @@ export default function CommandPalette({ username }: { username: string | null }
             value={query}
             maxLength={MAX_QUERY}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a page or search pastes…"
+            placeholder={page.lines > 0 ? 'Jump anywhere · :42 for a line · @ for symbols' : 'Jump to a page or search pastes…'}
             className="h-14 w-full bg-transparent font-mono text-sm text-white outline-none placeholder:text-zinc-600"
             role="combobox"
             aria-expanded="true"

@@ -28,13 +28,15 @@ export default function PasteViewer({ content, language }: Props) {
         </span>
       </div>
 
-      <div className="flex overflow-x-auto">
+      <div data-code-lines className="relative flex overflow-x-auto">
         <div
           aria-hidden
           className="shrink-0 select-none border-r-2 border-[color:var(--vb-line-soft)] bg-black/25 px-4 py-4 text-right font-mono text-[12px] leading-6 text-zinc-600"
         >
           {lines.map((_, i) => (
-            <div key={i}>{i + 1}</div>
+            <div key={i} data-line={i + 1} data-line-anchor={i + 1} className="line-anchor">
+              {i + 1}
+            </div>
           ))}
         </div>
         <pre className="min-w-0 flex-1 overflow-x-auto px-5 py-4 font-mono text-[13px] leading-6 text-zinc-100">
