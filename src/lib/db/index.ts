@@ -147,6 +147,13 @@ const MIGRATION_STATEMENTS = [
 const BASE_INDEX_STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS users_created_idx ON users (created_at)`,
   `CREATE INDEX IF NOT EXISTS pastes_expires_idx ON pastes (expires_at)`,
+  // Public feed / search / related: filter on visibility, newest first.
+  `CREATE INDEX IF NOT EXISTS pastes_visibility_created_idx ON pastes (visibility, created_at)`,
+  // Profile + dashboard: one author's pastes, pinned first then newest.
+  `CREATE INDEX IF NOT EXISTS pastes_user_pinned_created_idx ON pastes (user_id, pinned, created_at)`,
+  // Foreign keys that cascade on user delete had no index on the child side.
+  `CREATE INDEX IF NOT EXISTS notifications_actor_idx ON notifications (actor_user_id)`,
+  `CREATE INDEX IF NOT EXISTS paste_reports_reporter_idx ON paste_reports (reporter_id)`,
 ];
 
 const SCHEMA_STATEMENTS = [
@@ -246,6 +253,7 @@ const SCHEMA_STATEMENTS = [
     tag_id TEXT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
     PRIMARY KEY (user_id, tag_id)
   )`,
+  `CREATE INDEX IF NOT EXISTS user_tags_tag_idx ON user_tags (tag_id)`,
 
   // Server sticker pack (for the rich-text editor).
   `CREATE TABLE IF NOT EXISTS stickers (
@@ -324,6 +332,10 @@ export async function getDb(): Promise<DB> {
       await seedIfEmpty(db);
       return db;
     })();
+    // A failed cold start must not poison every later request in this process.
+    g.__vibedb.catch(() => {
+      g.__vibedb = undefined;
+    });
   }
   return g.__vibedb;
 }

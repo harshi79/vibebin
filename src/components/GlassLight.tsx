@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { detectDeviceTier } from '@/lib/deviceTier';
 
 const LIT = '.card, .glass';
 
@@ -11,11 +12,14 @@ export default function GlassLight() {
   useEffect(() => {
     const root = document.documentElement;
     const lowTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
-    if ('userAgentData' in navigator && !lowTransparency) root.dataset.refract = 'on';
+    const tier = detectDeviceTier();
+    root.dataset.tier = tier;
+    if ('userAgentData' in navigator && !lowTransparency && tier === 'high') root.dataset.refract = 'on';
 
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       return () => {
         delete root.dataset.refract;
+        delete root.dataset.tier;
       };
     }
 
@@ -34,7 +38,7 @@ export default function GlassLight() {
       const r = target.getBoundingClientRect();
       target.style.setProperty('--gx', `${e.clientX - r.left}px`);
       target.style.setProperty('--gy', `${e.clientY - r.top}px`);
-      target.dataset.lit = 'true';
+      if (target.dataset.lit !== 'true') target.dataset.lit = 'true';
     };
 
     const onMove = (e: PointerEvent) => {
@@ -54,6 +58,7 @@ export default function GlassLight() {
       document.documentElement.removeEventListener('pointerleave', onLeave);
       onLeave();
       delete root.dataset.refract;
+      delete root.dataset.tier;
     };
   }, []);
 

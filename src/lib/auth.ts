@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { SignJWT, jwtVerify } from 'jose';
@@ -99,8 +100,13 @@ export async function destroySession() {
 
 export type SessionUser = { user: User; profile: Profile };
 
-/** Reads the session cookie and loads the full user + profile from the DB. */
-export async function getSessionUser(): Promise<SessionUser | null> {
+/**
+ * Reads the session cookie and loads the full user + profile from the DB.
+ * Memoized per server render, so the layout and page share one lookup.
+ */
+export const getSessionUser = cache(loadSessionUser);
+
+async function loadSessionUser(): Promise<SessionUser | null> {
   const store = await cookies();
   const token = store.get(COOKIE)?.value;
   if (!token) return null;

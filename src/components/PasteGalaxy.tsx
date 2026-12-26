@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LANG_COLORS } from '@/components/PasteCard';
 import { formatViews } from '@/lib/format';
+import { detectDeviceTier } from '@/lib/deviceTier';
 
 export type GalaxyNode = { id: string; title: string; language: string; views: number };
 
@@ -66,16 +67,28 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
     let disposed = false;
     let cleanup = () => {};
 
-    import('three').then((THREE) => {
+    // The 3D engine is a large download; fetch it only once the stage is about to scroll into view.
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearby.disconnect();
+        import('three').then(mountScene);
+      },
+      { rootMargin: '400px 0px' },
+    );
+    nearby.observe(mount);
+
+    const mountScene = (THREE: typeof import('three')) => {
       if (disposed) return;
+      const low = detectDeviceTier() === 'low';
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+        renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true, powerPreference: 'low-power' });
       } catch {
         return;
       }
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.75);
       renderer.setPixelRatio(dpr);
       renderer.setClearColor(0x000000, 0);
       renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -147,7 +160,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       const core = new THREE.Mesh(coreGeo, coreMat);
       galaxy.add(core);
 
-      const STAR_COUNT = 1400;
+      const STAR_COUNT = low ? 700 : 1400;
       const starPos = new Float32Array(STAR_COUNT * 3);
       const starSeed = new Float32Array(STAR_COUNT);
       for (let i = 0; i < STAR_COUNT; i++) {
@@ -372,10 +385,11 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         renderer.dispose();
         renderer.domElement.remove();
       };
-    });
+    };
 
     return () => {
       disposed = true;
+      nearby.disconnect();
       highlightRef.current = () => {};
       cleanup();
     };

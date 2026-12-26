@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
 import { pastes, users, profiles, stickers } from '@/lib/db/schema';
@@ -45,19 +46,17 @@ type Props = { params: Promise<{ id: string }> };
 // Shared toolbar button styling — one cohesive action bar for the paste view.
 const TOOLBAR_BTN = 'btn-ghost !rounded-md !px-3 !py-2 text-xs font-semibold';
 
+// Shared by generateMetadata and the page so one request reads the row once.
+const loadPaste = cache(async (id: string) => {
+  const db = await getDb();
+  const [paste] = await db.select().from(pastes).where(eq(pastes.id, id)).limit(1);
+  return paste ?? null;
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   try {
-    const db = await getDb();
-    const [paste] = await db
-      .select({
-        title: pastes.title,
-        visibility: pastes.visibility,
-        passwordHash: pastes.passwordHash,
-      })
-      .from(pastes)
-      .where(eq(pastes.id, id))
-      .limit(1);
+    const paste = await loadPaste(id);
     if (paste) {
       const robots =
         paste.visibility === 'unlisted' || paste.passwordHash
@@ -84,8 +83,8 @@ export default async function PastePage({ params }: Props) {
   const { id } = await params;
   const db = await getDb();
 
-  const [[paste], , session] = await Promise.all([
-    db.select().from(pastes).where(eq(pastes.id, id)).limit(1),
+  const [paste, , session] = await Promise.all([
+    loadPaste(id),
     // Throttled expiry purge — avoids a DELETE on every page view; expired
     // pastes are also filtered lazily below.
     purgeExpiredIfDue(db),
@@ -95,16 +94,14 @@ export default async function PastePage({ params }: Props) {
 
   const isOwner = !!session && session.user.id === paste.userId;
 
-  if (!isOwner && !paste.passwordHash) {
-    // One round trip: the increment reads back the stored count through
-    // `UPDATE … RETURNING`, so no second full-row SELECT is needed. When
-    // the visitor is deduplicated (rapid refresh) nothing is written and
-    // the count already loaded above is displayed unchanged.
-    const views = await incrementPasteViews(paste.id);
-    if (views !== null) paste.views = views;
-  }
+  // One round trip: the increment reads back the stored count through
+  // `UPDATE … RETURNING`. A deduplicated visitor (rapid refresh) writes
+  // nothing and keeps the loaded count. Runs alongside the fan-out below.
+  const viewsPromise =
+    !isOwner && !paste.passwordHash ? incrementPasteViews(paste.id) : Promise.resolve(null);
 
   if (paste.expiresAt && paste.expiresAt.getTime() <= Date.now()) {
+    await viewsPromise;
     return (
       <div className="grid min-h-[50vh] place-items-center pt-8 text-center">
         <div className="card animate-pop max-w-md rounded-xl p-6 text-center sm:p-8">
@@ -178,6 +175,7 @@ export default async function PastePage({ params }: Props) {
     authorPastes,
     authorStatusSticker,
     related,
+    views,
   ] = await Promise.all([
     authorRowPromise,
     needsStickerPack
@@ -216,7 +214,9 @@ export default async function PastePage({ params }: Props) {
           language: paste.language,
           content: richDoc ? richDocToPlainText(richDoc) : paste.content,
         }).catch(() => []),
+    viewsPromise,
   ]);
+  if (views !== null) paste.views = views;
 
   const codeLines = locked ? [] : richDoc ? richDoc.lines.map((l) => l.text) : paste.content.split('\n');
   const codeMap = codeLines.length >= 6 ? buildCodeMap(codeLines, paste.language) : null;

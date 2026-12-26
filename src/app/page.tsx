@@ -63,20 +63,22 @@ const FEATURES = [
 
 export default async function HomePage() {
   const db = await getDb();
-  const [pasteRow] = await db
-    .select({
-      n: sql<number>`count(*)`,
-      views: sql<number>`coalesce(sum(${pastes.views}), 0)`,
-    })
-    .from(pastes)
-    .where(eq(pastes.visibility, 'public'));
-  const [userRow] = await db.select({ n: sql<number>`count(*)` }).from(users);
-  const galaxyNodes = await db
-    .select({ id: pastes.id, title: pastes.title, language: pastes.language, views: pastes.views })
-    .from(pastes)
-    .where(publicListingFilter())
-    .orderBy(desc(pastes.createdAt))
-    .limit(60);
+  const [[pasteRow], [userRow], galaxyNodes] = await Promise.all([
+    db
+      .select({
+        n: sql<number>`count(*)`,
+        views: sql<number>`coalesce(sum(${pastes.views}), 0)`,
+      })
+      .from(pastes)
+      .where(eq(pastes.visibility, 'public')),
+    db.select({ n: sql<number>`count(*)` }).from(users),
+    db
+      .select({ id: pastes.id, title: pastes.title, language: pastes.language, views: pastes.views })
+      .from(pastes)
+      .where(publicListingFilter())
+      .orderBy(desc(pastes.createdAt))
+      .limit(60),
+  ]);
 
   const statPastes = Math.max(Number(pasteRow?.n ?? 0), 1);
   const statViews = Number(pasteRow?.views ?? 0);

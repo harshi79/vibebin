@@ -1651,6 +1651,17 @@ a:hover > .pill,
   }
 }
 
+/* The opaque ambient canvas fully covers the CSS orb field; stop animating what nobody sees. */
+body:has(.ambient-glass[data-ready="true"])::before {
+  animation: none;
+}
+
+/* Low-end devices (set by GlassLight): cheaper blur radius, no SVG refraction pass. */
+html[data-tier="low"] {
+  --vb-blur: 12px;
+  --vb-sat: 140%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before,
   .card:hover::before,

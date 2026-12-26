@@ -66,6 +66,7 @@ export default function ProfileBannerShader({ from, accent, to }: Props) {
       gl.uniform3f(uniform('u_c'), ...colors.c);
     },
     1,
+    { fps: 30 },
   );
 
   return <canvas ref={canvasRef} aria-hidden className="hero-shader absolute inset-0 h-full w-full" />;

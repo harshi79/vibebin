@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type RefObject } from 'react';
+import { detectDeviceTier, nextQualityScale } from './deviceTier';
 
 const VERT = `
 attribute vec2 a_pos;
@@ -14,7 +15,19 @@ export type ShaderFrame = {
   height: number;
   time: number;
   now: number;
+  /** Milliseconds since the previous drawn frame (capped), for frame-rate independent easing. */
+  dt: number;
 };
+
+export type ShaderOptions = {
+  /** Upper bound on redraws per second; slow ambient effects look identical at 30. */
+  fps?: number;
+};
+
+/** Frame-rate independent version of `value += (target - value) * rate` tuned at 60fps. */
+export function ease(value: number, target: number, rate: number, dt: number) {
+  return value + (target - value) * (1 - Math.pow(1 - rate, dt / 16.667));
+}
 
 function compile(gl: WebGLRenderingContext, type: number, src: string) {
   const shader = gl.createShader(type);
@@ -32,12 +45,15 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
  * Runs a full-canvas fragment shader. Pauses off-screen and in hidden tabs,
  * renders one still frame under reduced motion, and marks the canvas
  * `data-ready` once a frame is drawn so CSS can fade it in. No WebGL = no-op.
+ * Resolution adapts to the device tier and steps down if frames run slow;
+ * low-tier devices also get `VB_LOW` defined (fewer noise octaves).
  */
 export function useShaderCanvas(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   fragment: string,
   render: (frame: ShaderFrame) => void,
   maxDpr = 1.5,
+  { fps = 60 }: ShaderOptions = {},
 ) {
   const renderRef = useRef(render);
   renderRef.current = render;
@@ -45,11 +61,19 @@ export function useShaderCanvas(
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', {
+      antialias: false,
+      alpha: false,
+      depth: false,
+      stencil: false,
+      preserveDrawingBuffer: false,
+      powerPreference: 'low-power',
+    });
     if (!gl) return;
 
+    const low = detectDeviceTier() === 'low';
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, fragment);
+    const fs = compile(gl, gl.FRAGMENT_SHADER, (low ? '#define VB_LOW 1\n' : '') + fragment);
     const program = gl.createProgram();
     const releaseProgram = () => {
       if (program) gl.deleteProgram(program);
@@ -87,9 +111,14 @@ export function useShaderCanvas(
     let frame = 0;
     let visible = true;
     let lost = false;
+    let scale = low ? 0.65 : 1;
+    let lastDraw = 0;
+    let sampleMs = 0;
+    let samples = 0;
+    const frameMs = 1000 / fps;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * scale;
       const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -102,17 +131,39 @@ export function useShaderCanvas(
     const draw = (now: number) => {
       if (lost) return;
       const time = reduced.matches ? 12 : (now - startTime) / 1000;
-      renderRef.current({ gl, uniform, width: canvas.width, height: canvas.height, time, now });
+      const dt = lastDraw ? Math.min(now - lastDraw, 100) : frameMs;
+      lastDraw = now;
+      renderRef.current({ gl, uniform, width: canvas.width, height: canvas.height, time, now, dt });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // Average spacing of consecutive drawn frames; gaps (tab switches, pauses) are ignored.
+    const measure = (gap: number) => {
+      if (gap > 250 || scale <= 0.5) return;
+      sampleMs += gap;
+      if (++samples < 90) return;
+      const next = nextQualityScale(sampleMs / samples, frameMs, scale);
+      sampleMs = 0;
+      samples = 0;
+      if (next !== scale) {
+        scale = next;
+        resize();
+      }
+    };
+
     const loop = (now: number) => {
-      draw(now);
+      const gap = now - lastDraw;
+      if (gap >= frameMs - 2) {
+        draw(now);
+        measure(gap);
+      }
       frame = visible && !reduced.matches && !document.hidden ? requestAnimationFrame(loop) : 0;
     };
 
     const start = () => {
-      if (!frame && !lost && !reduced.matches) frame = requestAnimationFrame(loop);
+      if (frame || lost || reduced.matches) return;
+      lastDraw = 0;
+      frame = requestAnimationFrame(loop);
     };
 
     // The compiled program does not survive a lost context; stop drawing and leave the static backdrop.
@@ -166,7 +217,7 @@ export function useShaderCanvas(
       gl.deleteBuffer(buffer);
       releaseProgram();
     };
-  }, [canvasRef, fragment, maxDpr]);
+  }, [canvasRef, fragment, maxDpr, fps]);
 }
 
 /** Parses `#rgb` / `#rrggbb` into 0–1 floats; returns the fallback otherwise. */
@@ -199,7 +250,11 @@ float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
   mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
+#ifdef VB_LOW
+  for (int i = 0; i < 3; i++) {
+#else
   for (int i = 0; i < 4; i++) {
+#endif
     v += a * noise(p);
     p = r * p * 2.02 + vec2(1.7, 9.2);
     a *= 0.5;

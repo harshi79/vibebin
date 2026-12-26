@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LINE_BLANK, LINE_COMMENT, LINE_DECL, type CodeMapData } from '@/lib/codeAnalysis';
+import { detectDeviceTier } from '@/lib/deviceTier';
 
 type Props = {
   data: CodeMapData;
@@ -47,15 +48,16 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
     import('three')
       .then((THREE) => {
         if (disposed) return;
+        const low = detectDeviceTier() === 'low';
         let renderer: InstanceType<typeof THREE.WebGLRenderer>;
         try {
-          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+          renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true, powerPreference: 'low-power' });
         } catch {
           setStatus('failed');
           return;
         }
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.75));
         renderer.setClearColor(0x000000, 0);
         renderer.domElement.setAttribute('aria-hidden', 'true');
         renderer.domElement.className = 'absolute inset-0 h-full w-full';

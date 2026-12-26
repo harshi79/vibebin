@@ -115,6 +115,8 @@ export const pastes = sqliteTable(
     index('pastes_user_idx').on(t.userId),
     index('pastes_created_idx').on(t.createdAt),
     index('pastes_expires_idx').on(t.expiresAt),
+    index('pastes_visibility_created_idx').on(t.visibility, t.createdAt),
+    index('pastes_user_pinned_created_idx').on(t.userId, t.pinned, t.createdAt),
   ],
 );
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { GLSL_LIQUID, useShaderCanvas } from '@/lib/shaderCanvas';
+import { GLSL_LIQUID, ease, useShaderCanvas } from '@/lib/shaderCanvas';
 
 // Full-viewport liquid glass light field: a slow refracting surface lit by a
 // light that follows the pointer, tinted with the aqua / sky / amber palette.
@@ -52,17 +52,18 @@ export default function AmbientGlass() {
   useShaderCanvas(
     canvasRef,
     FRAG,
-    ({ gl, uniform, width, height, time }) => {
+    ({ gl, uniform, width, height, time, dt }) => {
       const s = state.current;
-      s.x += (s.tx - s.x) * 0.04;
-      s.y += (s.ty - s.y) * 0.04;
-      s.s += (s.scroll - s.s) * 0.06;
+      s.x = ease(s.x, s.tx, 0.04, dt);
+      s.y = ease(s.y, s.ty, 0.04, dt);
+      s.s = ease(s.s, s.scroll, 0.06, dt);
       gl.uniform2f(uniform('u_res'), width, height);
       gl.uniform1f(uniform('u_time'), time * 0.6);
       gl.uniform2f(uniform('u_mouse'), s.x, s.y);
       gl.uniform1f(uniform('u_scroll'), s.s);
     },
     0.5,
+    { fps: 30 },
   );
 
   useEffect(() => {
