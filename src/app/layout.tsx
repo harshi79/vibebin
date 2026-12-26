@@ -6,6 +6,7 @@ import Nav from '@/components/Nav';
 import Logo from '@/components/Logo';
 import CursorTrail from '@/components/CursorTrail';
 import ScrollProgress from '@/components/ScrollProgress';
+import CommandPalette from '@/components/CommandPalette';
 import { getSessionUser } from '@/lib/auth';
 import { loadStickerByToken } from '@/lib/stickerPack.server';
 
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CursorTrail />
         {/* Scroll progress — fills as the visitor moves down the page. */}
         <ScrollProgress />
+        <CommandPalette username={session?.user.username ?? null} />
         {/* Quiet monochrome grid backdrop. */}
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="absolute -left-24 top-24 h-72 w-72 rotate-3 border border-white/[0.03]" />

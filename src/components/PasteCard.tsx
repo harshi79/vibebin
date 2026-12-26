@@ -14,7 +14,7 @@ export type PasteCardData = {
   author?: { username: string; displayName: string | null; avatarUrl: string | null } | null;
 };
 
-const LANG_COLORS: Record<string, string> = {
+export const LANG_COLORS: Record<string, string> = {
   javascript: '#f7df1e',
   typescript: '#3178c6',
   python: '#3776ab',

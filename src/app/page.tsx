@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { eq, sql } from 'drizzle-orm';
+import { desc, eq, sql } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
+import { publicListingFilter } from '@/lib/pastes';
 import { pastes, users } from '@/lib/db/schema';
 import Reveal from '@/components/Reveal';
 import AnimatedStat from '@/components/AnimatedStat';
@@ -8,6 +9,7 @@ import TypingDemoCard from '@/components/TypingDemoCard';
 import HeroShader from '@/components/HeroShader';
 import TiltCard from '@/components/TiltCard';
 import NamePlayground from '@/components/NamePlayground';
+import PasteGalaxy from '@/components/PasteGalaxy';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,6 +71,12 @@ export default async function HomePage() {
     .from(pastes)
     .where(eq(pastes.visibility, 'public'));
   const [userRow] = await db.select({ n: sql<number>`count(*)` }).from(users);
+  const galaxyNodes = await db
+    .select({ id: pastes.id, title: pastes.title, language: pastes.language, views: pastes.views })
+    .from(pastes)
+    .where(publicListingFilter())
+    .orderBy(desc(pastes.createdAt))
+    .limit(60);
 
   const statPastes = Math.max(Number(pasteRow?.n ?? 0), 1);
   const statViews = Number(pasteRow?.views ?? 0);
@@ -193,6 +201,27 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {galaxyNodes.length > 0 && (
+        <section className="mx-auto mt-20 max-w-6xl sm:mt-28">
+          <Reveal>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow">Live from the community</p>
+                <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+                  The paste galaxy
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-6 text-zinc-400">
+                The latest public pastes as stars. Each arm is a language, and brighter stars have more views.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={80} className="mt-6">
+            <PasteGalaxy nodes={galaxyNodes} />
+          </Reveal>
+        </section>
+      )}
 
       <section className="mx-auto mt-20 max-w-6xl sm:mt-28">
         <Reveal>

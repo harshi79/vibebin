@@ -101,6 +101,15 @@ export default function Nav({ session }: { session: NavUser }) {
           )}
 
           <div className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('vibebin:command-palette'))}
+              aria-label="Open command palette"
+              title="Command palette (Ctrl K)"
+              className="hidden h-10 items-center gap-1.5 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white lg:inline-flex"
+            >
+              <span className="text-brand-400">$</span> Ctrl K
+            </button>
             <SearchIcon />
             <Link href={primaryHref} className="btn-primary !rounded-md !px-3.5 !py-2 text-sm uppercase tracking-wide sm:!px-4">
               <span className="sm:hidden">Create</span>

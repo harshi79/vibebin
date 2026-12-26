@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import OrbitalField from '@/components/OrbitalField';
 
 const SUGGESTIONS = [
   { href: '/paste', label: 'Create a paste', description: 'Share code or text in seconds.' },
@@ -8,18 +9,21 @@ const SUGGESTIONS = [
 
 export default function NotFound() {
   return (
-    <div className="grid min-h-[60vh] place-items-center pt-10 text-center">
-      <div className="animate-pop w-full max-w-lg">
-        <p className="text-7xl font-black">
+    <div className="relative grid min-h-[60vh] place-items-center pt-10 text-center">
+      <div aria-hidden className="lost-orbit">
+        <OrbitalField />
+      </div>
+      <div className="animate-pop relative w-full max-w-lg">
+        <p className="text-7xl font-black drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
           <span
             className="effect-gradient-text"
-            style={{ '--name-from': '#a78bfa', '--name-to': '#22d3ee' } as React.CSSProperties}
+            style={{ '--name-from': '#4ade80', '--name-to': '#e3b341' } as React.CSSProperties}
           >
             404
           </span>
         </p>
         <h1 className="mt-3 text-xl font-black uppercase tracking-tight text-white">
-          Page not found
+          Lost in orbit
         </h1>
         <p className="mt-2 text-zinc-400">
           The page you&apos;re looking for doesn&apos;t exist or the paste was removed.

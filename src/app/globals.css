@@ -1890,3 +1890,87 @@ a:hover > .pill,
     radial-gradient(circle at 50% 120%, rgba(74, 222, 128, 0.12), transparent 60%),
     var(--vb-inset);
 }
+
+/* Paste galaxy */
+.galaxy-stage {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(74, 222, 128, 0.08), transparent 70%),
+    var(--vb-inset);
+}
+
+.galaxy-tooltip {
+  width: 220px;
+  transform: translate(-50%, calc(-100% - 18px));
+  padding: 10px 12px;
+  border: 2px solid var(--vb-line);
+  background: rgba(18, 21, 24, 0.94);
+  box-shadow: 4px 4px 0 var(--vb-ink);
+  border-radius: var(--radius-md);
+  animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 404 orbital stage */
+.lost-orbit {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  width: 100vw;
+  height: calc(100% + 6rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 75%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 75%, transparent);
+}
+
+.lost-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 40% 55% at 50% 55%, rgba(12, 14, 16, 0.72), transparent 75%);
+}
+
+/* Command palette */
+.palette-backdrop {
+  background: rgba(5, 7, 10, 0.7);
+  backdrop-filter: blur(6px);
+  animation: fade-up 0.2s ease both;
+}
+
+.palette-panel {
+  border: 2px solid var(--vb-line);
+  background: var(--vb-panel);
+  box-shadow: 8px 8px 0 var(--vb-ink);
+  border-radius: var(--radius-lg);
+  animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.palette-item {
+  color: #d4d4d8;
+  border-left: 2px solid transparent;
+}
+
+.palette-item[aria-selected="true"] {
+  color: #fff;
+  background: var(--vb-panel-2);
+  border-left-color: var(--vb-accent);
+}
+
+.palette-kbd {
+  display: inline-block;
+  border: 1px solid var(--vb-line);
+  background: var(--vb-inset);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-backdrop,
+  .palette-panel,
+  .galaxy-tooltip {
+    animation: none;
+  }
+}

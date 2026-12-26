@@ -1,8 +1,17 @@
-import { and, eq, isNotNull, lt, or, sql } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull, lt, or, sql } from 'drizzle-orm';
 import { customAlphabet } from 'nanoid';
 import { getDb, type DB } from './db';
 import { pastes } from './db/schema';
 import { getClientIp } from './ip';
+
+/** Public, never password-protected, not expired (purge is lazy, so expiry is also filtered at read time). */
+export function publicListingFilter(now = Date.now()) {
+  return and(
+    eq(pastes.visibility, 'public'),
+    isNull(pastes.passwordHash),
+    or(isNull(pastes.expiresAt), sql`${pastes.expiresAt} > ${now}`),
+  );
+}
 
 const nanoid = customAlphabet('0123456789abcdefghjkmnpqrstuvwxyz', 8);
 

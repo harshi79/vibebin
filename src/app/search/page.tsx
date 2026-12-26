@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { and, desc, eq, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, or, sql } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
+import { publicListingFilter } from '@/lib/pastes';
 import { pastes, users } from '@/lib/db/schema';
 import SearchPasteCard from '@/components/SearchPasteCard';
 import Reveal from '@/components/Reveal';
@@ -28,13 +29,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const db = await getDb();
   const hasQuery = query.length > 0;
 
-  // Public, never password-protected, not expired (purge is lazy, so
-  // expiration must also be filtered here at read time).
-  const visibility = and(
-    eq(pastes.visibility, 'public'),
-    isNull(pastes.passwordHash),
-    or(isNull(pastes.expiresAt), sql`${pastes.expiresAt} > ${Date.now()}`),
-  );
+  const visibility = publicListingFilter();
 
   // Escape LIKE wildcards so user input is matched literally.
   const pattern = `%${query.replace(/[\\%_]/g, '\\$&')}%`;
