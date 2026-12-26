@@ -1,0 +1,157 @@
+'use client';
+
+import { useEffect, useRef, type RefObject } from 'react';
+
+const VERT = `
+attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+`;
+
+export type ShaderFrame = {
+  gl: WebGLRenderingContext;
+  uniform: (name: string) => WebGLUniformLocation | null;
+  width: number;
+  height: number;
+  time: number;
+  now: number;
+};
+
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, src);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+/**
+ * Runs a full-canvas fragment shader. Pauses off-screen and in hidden tabs,
+ * renders one still frame under reduced motion, and marks the canvas
+ * `data-ready` once a frame is drawn so CSS can fade it in. No WebGL = no-op.
+ */
+export function useShaderCanvas(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  fragment: string,
+  render: (frame: ShaderFrame) => void,
+  maxDpr = 1.5,
+) {
+  const renderRef = useRef(render);
+  renderRef.current = render;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return;
+
+    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl, gl.FRAGMENT_SHADER, fragment);
+    const program = gl.createProgram();
+    if (!vs || !fs || !program) return;
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(program, 'a_pos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const locations = new Map<string, WebGLUniformLocation | null>();
+    const uniform = (name: string) => {
+      if (!locations.has(name)) locations.set(name, gl.getUniformLocation(program, name));
+      return locations.get(name) ?? null;
+    };
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const startTime = performance.now();
+    let frame = 0;
+    let visible = true;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+    };
+
+    const draw = (now: number) => {
+      const time = reduced.matches ? 12 : (now - startTime) / 1000;
+      renderRef.current({ gl, uniform, width: canvas.width, height: canvas.height, time, now });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const loop = (now: number) => {
+      draw(now);
+      frame = visible && !reduced.matches && !document.hidden ? requestAnimationFrame(loop) : 0;
+    };
+
+    const start = () => {
+      if (!frame && !reduced.matches) frame = requestAnimationFrame(loop);
+    };
+
+    const onVisibility = () => {
+      if (!document.hidden) start();
+    };
+
+    const onReducedChange = () => {
+      resize();
+      draw(performance.now());
+      start();
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+    });
+    io.observe(canvas);
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (!frame) draw(performance.now());
+    });
+    ro.observe(canvas);
+
+    resize();
+    draw(performance.now());
+    start();
+    canvas.dataset.ready = 'true';
+
+    document.addEventListener('visibilitychange', onVisibility);
+    reduced.addEventListener('change', onReducedChange);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      reduced.removeEventListener('change', onReducedChange);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    };
+  }, [canvasRef, fragment, maxDpr]);
+}
+
+/** Parses `#rgb` / `#rrggbb` into 0–1 floats; returns the fallback otherwise. */
+export function hexToRgb(value: unknown, fallback: [number, number, number]): [number, number, number] {
+  if (typeof value !== 'string') return fallback;
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim());
+  if (!m) return fallback;
+  const hex = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
+  const n = parseInt(hex, 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}

@@ -1,11 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-
-const VERT = `
-attribute vec2 a_pos;
-void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-`;
+import { useShaderCanvas } from '@/lib/shaderCanvas';
 
 // Domain-warped flow field quantized into a monospace cell grid; each cell draws
 // a procedural glyph (dot, dash, plus, block) whose density follows the field.
@@ -92,164 +88,56 @@ void main() {
 }
 `;
 
-function compile(gl: WebGLRenderingContext, type: number, src: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, src);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
 export default function HeroShader({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pointer = useRef({ tx: 0.7, ty: 0.6, th: 0, x: 0.7, y: 0.6, h: 0 });
+  const ripple = useRef({ x: 0.5, y: 0.5, start: -1e5 });
+
+  useShaderCanvas(canvasRef, FRAG, ({ gl, uniform, width, height, time, now }) => {
+    const p = pointer.current;
+    p.x += (p.tx - p.x) * 0.08;
+    p.y += (p.ty - p.y) * 0.08;
+    p.h += (p.th - p.h) * 0.06;
+    gl.uniform2f(uniform('u_res'), width, height);
+    gl.uniform1f(uniform('u_time'), time);
+    gl.uniform2f(uniform('u_mouse'), p.x, p.y);
+    gl.uniform1f(uniform('u_hover'), p.h);
+    gl.uniform3f(uniform('u_ripple'), ripple.current.x, ripple.current.y, (now - ripple.current.start) / 1000);
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-    if (!gl) return;
-
-    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
-    const program = gl.createProgram();
-    if (!program) return;
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(program, 'a_pos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(program, 'u_res');
-    const uTime = gl.getUniformLocation(program, 'u_time');
-    const uMouse = gl.getUniformLocation(program, 'u_mouse');
-    const uHover = gl.getUniformLocation(program, 'u_hover');
-    const uRipple = gl.getUniformLocation(program, 'u_ripple');
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const target = { x: 0.7, y: 0.6, hover: 0 };
-    const mouse = { x: 0.7, y: 0.6, hover: 0 };
-    const ripple = { x: 0.5, y: 0.5, start: -10 };
-    const startTime = performance.now();
-    let frame = 0;
-    let visible = true;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-    };
-
-    const draw = (now: number) => {
-      const time = reduced.matches ? 12 : (now - startTime) / 1000;
-      mouse.x += (target.x - mouse.x) * 0.08;
-      mouse.y += (target.y - mouse.y) * 0.08;
-      mouse.hover += (target.hover - mouse.hover) * 0.06;
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, time);
-      gl.uniform2f(uMouse, mouse.x, mouse.y);
-      gl.uniform1f(uHover, mouse.hover);
-      gl.uniform3f(uRipple, ripple.x, ripple.y, (now - ripple.start) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    const loop = (now: number) => {
-      draw(now);
-      frame = visible && !reduced.matches && !document.hidden ? requestAnimationFrame(loop) : 0;
-    };
-
-    const start = () => {
-      if (!frame) frame = requestAnimationFrame(loop);
-    };
-
     const toLocal = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height, inside: e.clientY >= r.top && e.clientY <= r.bottom };
+      return {
+        x: (e.clientX - r.left) / r.width,
+        y: 1 - (e.clientY - r.top) / r.height,
+        inside: e.clientY >= r.top && e.clientY <= r.bottom,
+      };
     };
-
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const p = toLocal(e);
-      target.x = p.x;
-      target.y = p.y;
-      target.hover = p.inside ? 1 : 0;
+      const l = toLocal(e);
+      pointer.current.tx = l.x;
+      pointer.current.ty = l.y;
+      pointer.current.th = l.inside ? 1 : 0;
     };
-
     const onDown = (e: PointerEvent) => {
-      const p = toLocal(e);
-      if (!p.inside || reduced.matches) return;
-      ripple.x = p.x;
-      ripple.y = p.y;
-      ripple.start = performance.now();
-      start();
+      const l = toLocal(e);
+      if (!l.inside) return;
+      ripple.current = { x: l.x, y: l.y, start: performance.now() };
     };
-
     const onLeave = () => {
-      target.hover = 0;
+      pointer.current.th = 0;
     };
-
-    const onVisibility = () => {
-      if (!document.hidden) start();
-    };
-
-    const onReducedChange = () => {
-      resize();
-      if (reduced.matches) draw(performance.now());
-      else start();
-    };
-
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-    });
-    io.observe(canvas);
-
-    const ro = new ResizeObserver(() => {
-      resize();
-      if (reduced.matches) draw(performance.now());
-    });
-    ro.observe(canvas);
-
-    resize();
-    draw(performance.now());
-    start();
-
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
-    document.addEventListener('visibilitychange', onVisibility);
-    reduced.addEventListener('change', onReducedChange);
-    canvas.dataset.ready = 'true';
-
     return () => {
-      cancelAnimationFrame(frame);
-      io.disconnect();
-      ro.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-      reduced.removeEventListener('change', onReducedChange);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
     };
   }, []);
 

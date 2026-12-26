@@ -6,6 +6,8 @@ import Reveal from '@/components/Reveal';
 import AnimatedStat from '@/components/AnimatedStat';
 import TypingDemoCard from '@/components/TypingDemoCard';
 import HeroShader from '@/components/HeroShader';
+import TiltCard from '@/components/TiltCard';
+import NamePlayground from '@/components/NamePlayground';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,12 +58,6 @@ const FEATURES = [
   },
 ];
 
-const NAME_STYLES = [
-  { username: '@nova', label: 'Rainbow', className: 'effect-rainbow' },
-  { username: '@kaede', label: 'Gold', className: 'effect-gold' },
-  { username: '@vex', label: 'RGB split', className: 'effect-glitch-rgb' },
-  { username: '@reef', label: 'Ocean', className: 'effect-ocean' },
-];
 
 export default async function HomePage() {
   const db = await getDb();
@@ -178,7 +174,9 @@ export default async function HomePage() {
               Pastes that look this good
             </h2>
             <div className="mt-5">
-              <TypingDemoCard />
+              <TiltCard>
+                <TypingDemoCard />
+              </TiltCard>
             </div>
           </Reveal>
 
@@ -187,32 +185,10 @@ export default async function HomePage() {
             <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
               Names with attitude
             </h2>
-            <div className="card mt-5 flex flex-col gap-3 p-5 sm:p-6">
-              <p className="text-sm leading-6 text-zinc-400">
-                Every profile can wear one of 60+ animated name effects — gradients, neon, glitch,
-                fire, arcade. Pick yours in the Profile Studio.
-              </p>
-              <div className="mt-1 space-y-2.5">
-                {NAME_STYLES.map((style) => (
-                  <div
-                    key={style.username}
-                    className="surface-subtle flex items-center justify-between gap-3 rounded-md px-3.5 py-2.5"
-                  >
-                    <span className={`font-display text-base font-bold ${style.className}`}>
-                      {style.username}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                      {style.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <Link
-                href="/register"
-                className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-brand-300 transition-colors hover:text-brand-200"
-              >
-                Claim a name →
-              </Link>
+            <div className="mt-5">
+              <TiltCard max={5}>
+                <NamePlayground />
+              </TiltCard>
             </div>
           </Reveal>
         </div>
@@ -227,8 +203,9 @@ export default async function HomePage() {
         </Reveal>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature, i) => (
-            <Reveal key={feature.title} delay={i * 90}>
-              <div className="card group flex h-full flex-col gap-4 p-5 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5">
+            <Reveal key={feature.title} delay={i * 90} className="h-full">
+              <TiltCard max={9} className="h-full">
+              <div className="card group flex h-full flex-col gap-4 p-5">
                 <div className="flex items-center justify-between gap-3">
                   <span className="grid h-10 w-10 flex-none place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-brand-300">
                     {feature.icon}
@@ -244,6 +221,7 @@ export default async function HomePage() {
                   <p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p>
                 </div>
               </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

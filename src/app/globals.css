@@ -1817,3 +1817,76 @@ a:hover > .pill,
     background: rgba(12, 14, 16, 0.6);
   }
 }
+
+/* 3D tilt cards — transform driven by pointer-set custom properties. */
+.tilt-stage {
+  perspective: 1100px;
+}
+
+.tilt-card {
+  position: relative;
+  height: 100%;
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.tilt-card[data-tilting="true"] {
+  transition: transform 0.08s linear;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    rgba(227, 179, 65, 0.14),
+    rgba(74, 222, 128, 0.05) 35%,
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+.tilt-card[data-tilting="true"] .tilt-glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .tilt-card,
+  .tilt-card[data-tilting="true"] {
+    transform: none;
+  }
+  .tilt-glare {
+    display: none;
+  }
+}
+
+/* Name playground chips */
+.effect-chip {
+  border: 1px solid var(--vb-line);
+  background: var(--vb-panel-2);
+  color: #a1a1aa;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.effect-chip:hover {
+  color: #f4f4f5;
+  border-color: color-mix(in srgb, var(--vb-accent) 50%, var(--vb-line));
+}
+
+.effect-chip[aria-pressed="true"] {
+  color: #05070a;
+  background: var(--vb-accent);
+  border-color: var(--vb-accent);
+}
+
+.playground-stage {
+  background:
+    radial-gradient(circle at 50% 120%, rgba(74, 222, 128, 0.12), transparent 60%),
+    var(--vb-inset);
+}

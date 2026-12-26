@@ -11,6 +11,7 @@ import { formatDate, formatViews } from '@/lib/format';
 import NameDisplay from '@/components/NameDisplay';
 import { sanitizeNameEffect } from '@/lib/nameEffects';
 import Avatar from '@/components/Avatar';
+import ProfileBannerShader from '@/components/ProfileBannerShader';
 import SafeImage from '@/components/SafeImage';
 import PasteCard from '@/components/PasteCard';
 import SocialPlatformIcon from '@/components/SocialPlatformIcon';
@@ -129,11 +130,13 @@ export default async function ProfilePage({ params }: Props) {
           <SafeImage src={profile.bannerUrl} className="h-full w-full object-cover" />
         ) : (
           <div
-            className="h-full w-full"
+            className="relative h-full w-full"
             style={{
               background: `linear-gradient(120deg, ${profile.nameFrom}33, ${profile.accent}55 45%, ${profile.nameTo}33)`,
             }}
-          />
+          >
+            <ProfileBannerShader from={profile.nameFrom} accent={profile.accent} to={profile.nameTo} />
+          </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-night-950/20 to-transparent" />
       </div>
