@@ -5,6 +5,7 @@ import { pastes, users } from '@/lib/db/schema';
 import Reveal from '@/components/Reveal';
 import AnimatedStat from '@/components/AnimatedStat';
 import TypingDemoCard from '@/components/TypingDemoCard';
+import HeroShader from '@/components/HeroShader';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,6 +80,11 @@ export default async function HomePage() {
 
   return (
     <div className="animate-fade-up relative pb-6 pt-10 sm:pt-16 lg:pt-24">
+      <div aria-hidden className="hero-stage">
+        <HeroShader className="absolute inset-0 h-full w-full" />
+        <div className="hero-stage-scrim" />
+      </div>
+
       {/* Decorative watermark — pure CSS, aria-hidden, no content meaning. */}
       <p
         aria-hidden

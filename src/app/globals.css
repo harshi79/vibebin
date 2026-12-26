@@ -1778,3 +1778,42 @@ a:hover > .pill,
 .hljs-strong {
   font-weight: 600;
 }
+
+/* Homepage shader stage — full-bleed behind the hero, fading into the page. */
+.hero-stage {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  width: 100vw;
+  height: 58rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+.hero-shader {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-shader[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Keeps hero copy at full contrast over the brightest glyphs. */
+.hero-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(12, 14, 16, 0.82), rgba(12, 14, 16, 0.35) 70%, transparent);
+}
+
+@media (max-width: 640px) {
+  .hero-stage {
+    height: 64rem;
+  }
+  .hero-stage-scrim {
+    background: rgba(12, 14, 16, 0.6);
+  }
+}
