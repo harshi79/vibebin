@@ -85,7 +85,7 @@ function EmptyState({ filter }: { filter: Filter }) {
       <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300">
         <BellIcon className="h-7 w-7" />
       </div>
-      <h2 className="mt-5 text-2xl font-black uppercase tracking-tight text-white">
+      <h2 className="mt-5 text-2xl font-semibold tracking-tight text-white">
         {unread ? "You're all caught up" : 'No notifications yet'}
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">
@@ -98,10 +98,10 @@ function EmptyState({ filter }: { filter: Filter }) {
 function ErrorState({ signedOut, onRetry }: { signedOut: boolean; onRetry: () => void }) {
   return (
     <div className="card rounded-lg px-5 py-12 text-center sm:px-8 sm:py-14">
-      <div className="mx-auto grid h-12 w-12 place-items-center rounded-md border-2 border-red-500/30 bg-red-500/10 text-xl text-red-300">
+      <div className="mx-auto grid h-12 w-12 place-items-center rounded-md border border-red-500/30 bg-red-500/10 text-xl text-red-300">
         {signedOut ? '↗' : '!'}
       </div>
-      <h2 className="mt-4 text-xl font-black uppercase tracking-tight text-white">
+      <h2 className="mt-4 text-xl font-semibold tracking-tight text-white">
         {signedOut ? 'Your session ended' : "Couldn't load notifications"}
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">
@@ -347,7 +347,7 @@ export default function NotificationCenter() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <p className="eyebrow">Activity inbox</p>
-            <h1 className="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
               Notifications
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">
@@ -383,7 +383,7 @@ export default function NotificationCenter() {
                 onClick={() => setActiveFilter(option)}
                 className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm px-5 py-2 text-xs font-black uppercase tracking-[0.16em] transition-colors sm:flex-none ${
                   active
-                    ? 'bg-brand-500 text-white'
+                    ? 'bg-brand-300 text-[#042f2e]'
                     : 'text-zinc-500 hover:bg-white/[0.05] hover:text-zinc-200'
                 }`}
               >

@@ -17,7 +17,7 @@ export default async function PastePage() {
       <div className="mx-auto w-full max-w-6xl">
         <header className="mb-5 px-0.5 sm:mb-6">
           <p className="eyebrow">New paste</p>
-          <h1 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             Create a paste
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-[15px]">

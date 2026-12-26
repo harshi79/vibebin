@@ -22,7 +22,7 @@ export default function NotFound() {
             404
           </span>
         </p>
-        <h1 className="mt-3 text-xl font-black uppercase tracking-tight text-white">
+        <h1 className="mt-3 text-xl font-semibold tracking-tight text-white">
           Lost in orbit
         </h1>
         <p className="mt-2 text-zinc-400">

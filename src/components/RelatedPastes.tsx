@@ -8,7 +8,7 @@ export default function RelatedPastes({ items }: { items: RelatedPaste[] }) {
   return (
     <section className="mt-10" aria-labelledby="related-heading">
       <p className="eyebrow">Shared DNA</p>
-      <h2 id="related-heading" className="mt-2 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+      <h2 id="related-heading" className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
         More like this
       </h2>
       <p className="mt-1 text-sm text-zinc-500">Public pastes that reuse the same names as this one.</p>

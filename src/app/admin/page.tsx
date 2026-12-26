@@ -28,7 +28,7 @@ export default async function AdminHome() {
   return (
     <div className="pt-10">
       <AdminNav active="/admin" />
-      <h1 className="mt-8 text-4xl font-black uppercase tracking-tight text-white">Admin</h1>
+      <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white">Admin</h1>
       <p className="mt-1 text-sm text-zinc-400">
         Operate the site: review reported pastes, assign tags to users, manage the tag library, curate the sticker pack, and
         broadcast notifications.
@@ -44,16 +44,16 @@ export default async function AdminHome() {
       <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Link
           href="/admin/users"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Users</h3>
+          <h3 className="font-semibold tracking-tight text-white">Users</h3>
           <p className="mt-1 text-sm text-zinc-400">Search accounts and assign tags.</p>
         </Link>
         <Link
           href="/admin/pastes"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Moderation</h3>
+          <h3 className="font-semibold tracking-tight text-white">Moderation</h3>
           <p className="mt-1 text-sm text-zinc-400">
             {openReports > 0
               ? `${openReports} reported paste${openReports === 1 ? '' : 's'} awaiting review.`
@@ -62,32 +62,32 @@ export default async function AdminHome() {
         </Link>
         <Link
           href="/admin/tags"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Tags</h3>
+          <h3 className="font-semibold tracking-tight text-white">Tags</h3>
           <p className="mt-1 text-sm text-zinc-400">Create the tags you can award.</p>
         </Link>
         <Link
           href="/admin/stickers"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Stickers</h3>
+          <h3 className="font-semibold tracking-tight text-white">Stickers</h3>
           <p className="mt-1 text-sm text-zinc-400">
             Curate the {Number(s?.n ?? 0)} sticker(s) the rich editor offers.
           </p>
         </Link>
         <Link
           href="/admin/notifications"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Broadcast</h3>
+          <h3 className="font-semibold tracking-tight text-white">Broadcast</h3>
           <p className="mt-1 text-sm text-zinc-400">Send a notification to every registered user.</p>
         </Link>
         <Link
           href="/admin/reservations"
-          className="card rounded-lg p-5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-brand-400/50"
+          className="card rounded-lg p-5 transition-all hover:-translate-y-0.5 hover:border-brand-400/50"
         >
-          <h3 className="font-black uppercase tracking-tight text-white">Username reservations</h3>
+          <h3 className="font-semibold tracking-tight text-white">Username reservations</h3>
           <p className="mt-1 text-sm text-zinc-400">Reserve usernames only you can use.</p>
         </Link>
       </div>

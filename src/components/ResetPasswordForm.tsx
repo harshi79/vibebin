@@ -56,7 +56,7 @@ export default function ResetPasswordForm({ initialToken }: { initialToken: stri
             ✅
           </div>
           <p className="eyebrow justify-center">Password updated</p>
-          <h1 className="mt-4 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">All set</h1>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">All set</h1>
           <p className="mt-3 text-sm leading-6 text-zinc-400">
             You can now sign in with your new password. The reset link has been used and can no
             longer be reused.
@@ -84,7 +84,7 @@ export default function ResetPasswordForm({ initialToken }: { initialToken: stri
               🔒
             </div>
             <p className="eyebrow justify-center">Choose a new password</p>
-            <h1 className="mt-4 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Secure your account
             </h1>
             <p className="mt-2 text-sm leading-6 text-zinc-400">

@@ -78,7 +78,7 @@ function EmptyState() {
       <div className="mx-auto grid h-14 w-14 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] text-brand-300">
         <BookmarkIcon />
       </div>
-      <h2 className="mt-5 text-2xl font-black uppercase tracking-tight text-white">
+      <h2 className="mt-5 text-2xl font-semibold tracking-tight text-white">
         No saved posts yet.
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">
@@ -95,10 +95,10 @@ function EmptyState() {
 function ErrorState({ signedOut, onRetry }: { signedOut: boolean; onRetry: () => void }) {
   return (
     <div className="card rounded-lg px-5 py-12 text-center sm:px-8 sm:py-14">
-      <div className="mx-auto grid h-12 w-12 place-items-center rounded-md border-2 border-red-500/30 bg-red-500/10 text-xl text-red-300">
+      <div className="mx-auto grid h-12 w-12 place-items-center rounded-md border border-red-500/30 bg-red-500/10 text-xl text-red-300">
         {signedOut ? '↗' : '!'}
       </div>
-      <h2 className="mt-4 text-xl font-black uppercase tracking-tight text-white">
+      <h2 className="mt-4 text-xl font-semibold tracking-tight text-white">
         {signedOut ? 'Your session ended' : "Couldn't load saved posts"}
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-400">
@@ -288,7 +288,7 @@ export default function BookmarksList() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <p className="eyebrow">Your library</p>
-            <h1 className="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
               Saved posts
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">
@@ -353,7 +353,7 @@ export default function BookmarksList() {
                       disabled={removingIds.has(row.pasteId)}
                       aria-label={`Remove bookmark for ${row.title}`}
                       title="Remove from saved posts"
-                      className="btn-ghost !rounded-md !px-3 !py-1.5 text-[11px] font-bold uppercase tracking-wide hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 disabled:cursor-wait disabled:opacity-60"
+                      className="btn-ghost !rounded-md !px-3 !py-1.5 text-[11px] font-semibold hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 disabled:cursor-wait disabled:opacity-60"
                     >
                       {removingIds.has(row.pasteId) ? 'Removing…' : 'Remove'}
                     </button>

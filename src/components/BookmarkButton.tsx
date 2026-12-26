@@ -84,7 +84,7 @@ export default function BookmarkButton({ pasteId, initialBookmarked, guest = fal
         aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark this paste'}
         title={bookmarked ? 'Saved — click to remove' : 'Save'}
         disabled={busy}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-md border-2 px-3 py-2 text-xs font-bold uppercase tracking-wide transition-all active:translate-x-px active:translate-y-px disabled:cursor-wait disabled:opacity-60 ${
+        className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold transition-all active:scale-[0.97] disabled:cursor-wait disabled:opacity-60 ${
           bookmarked
             ? 'border-brand-400/70 bg-brand-500/15 text-brand-300 hover:bg-brand-500/25'
             : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-300 hover:border-brand-400/50 hover:text-brand-300'

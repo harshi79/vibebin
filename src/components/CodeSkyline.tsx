@@ -11,11 +11,11 @@ type Props = {
 };
 
 const KIND_COLORS: Record<number, number> = {
-  [LINE_BLANK]: 0x1b2026,
-  [LINE_COMMENT]: 0x52606d,
-  [LINE_DECL]: 0xe3b341,
+  [LINE_BLANK]: 0x16232c,
+  [LINE_COMMENT]: 0x56707e,
+  [LINE_DECL]: 0xf6c177,
 };
-const CODE_COLOR = 0x4ade80;
+const CODE_COLOR = 0x5eead4;
 
 function layout(count: number) {
   const cols = Math.min(96, Math.max(16, Math.ceil(Math.sqrt(count * 2.6))));
@@ -64,7 +64,7 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
         const count = data.heights.length;
         const { cols, rows } = layout(count);
         const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog(0x0c0e10, 30, 140);
+        scene.fog = new THREE.Fog(0x05080d, 30, 140);
         const city = new THREE.Group();
         scene.add(city);
 
@@ -98,17 +98,17 @@ export default function CodeSkyline({ data, visible, onPick }: Props) {
         mesh.computeBoundingSphere();
         city.add(mesh);
 
-        const grid = new THREE.GridHelper(Math.max(cols, rows) + 6, Math.max(cols, rows) + 6, 0x2a3138, 0x161b20);
+        const grid = new THREE.GridHelper(Math.max(cols, rows) + 6, Math.max(cols, rows) + 6, 0x1d3a44, 0x0c1a22);
         grid.position.y = -0.01;
         city.add(grid);
 
         const beaconGeo = new THREE.BoxGeometry(0.98, 1, 0.98);
         beaconGeo.translate(0, 0.5, 0);
-        const beaconMat = new THREE.MeshBasicMaterial({ color: 0xe3b341, wireframe: true, transparent: true, opacity: 0 });
+        const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf6c177, wireframe: true, transparent: true, opacity: 0 });
         const beacon = new THREE.Mesh(beaconGeo, beaconMat);
         city.add(beacon);
 
-        scene.add(new THREE.HemisphereLight(0xdfffe9, 0x0c0e10, 1.6));
+        scene.add(new THREE.HemisphereLight(0xe0fbff, 0x05080d, 1.6));
         const sun = new THREE.DirectionalLight(0xffffff, 1.4);
         sun.position.set(-20, 40, 25);
         scene.add(sun);

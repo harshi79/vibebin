@@ -113,7 +113,7 @@ export default async function SearchPage({ searchParams }: Props) {
     <div className="pt-4 sm:pt-6">
       <Reveal>
         <p className="eyebrow">Explore</p>
-        <h1 className="mt-3 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
           Search pastes
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
@@ -145,7 +145,7 @@ export default async function SearchPage({ searchParams }: Props) {
           <div className="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by language">
             <Link
               href={langLink('')}
-              className={`pill transition-colors ${!lang ? '!border-brand-400/70 !bg-brand-500/15 !text-brand-200' : 'hover:!border-[#3d454e] hover:text-white'}`}
+              className={`pill transition-colors ${!lang ? '!border-brand-400/70 !bg-brand-500/15 !text-brand-200' : 'hover:!border-white/20 hover:text-white'}`}
             >
               All
             </Link>
@@ -153,7 +153,7 @@ export default async function SearchPage({ searchParams }: Props) {
               <Link
                 key={l.id}
                 href={langLink(l.id)}
-                className={`pill transition-colors ${lang === l.id ? '!border-brand-400/70 !bg-brand-500/15 !text-brand-200' : 'hover:!border-[#3d454e] hover:text-white'}`}
+                className={`pill transition-colors ${lang === l.id ? '!border-brand-400/70 !bg-brand-500/15 !text-brand-200' : 'hover:!border-white/20 hover:text-white'}`}
               >
                 {l.label}
                 <span className="ml-1.5 text-[10px] text-zinc-500">{availableLangs.get(l.id)}</span>
@@ -176,7 +176,7 @@ export default async function SearchPage({ searchParams }: Props) {
       )}
 
       {cards.length === 0 ? (
-        <div className="mt-6 rounded-lg border border-dashed border-[color:var(--vb-line)] p-10 text-center">
+        <div className="mt-6 rounded-lg border border-solid border-[color:var(--vb-line)] p-10 text-center">
           <p className="text-sm text-zinc-500">
             {hasQuery || lang ? 'Nothing matched that search.' : 'No public pastes yet.'}
           </p>

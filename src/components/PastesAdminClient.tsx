@@ -6,9 +6,9 @@ import { useRouter } from 'next/navigation';
 import type { ModerationRow } from '@/lib/moderation';
 
 const BTN =
-  'rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-[#3d454e] hover:text-white disabled:opacity-50';
+  'rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-50';
 const DANGER_BTN =
-  'rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50';
+  'rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50';
 
 export default function PastesAdminClient({
   initial,
@@ -84,7 +84,7 @@ export default function PastesAdminClient({
                 href={href(v)}
                 role="tab"
                 aria-selected={on}
-                className={`rounded-md border-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${
+                className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
                   on
                     ? 'border-brand-400/70 bg-brand-600/25 text-white'
                     : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:text-white'
@@ -117,7 +117,7 @@ export default function PastesAdminClient({
       )}
 
       {rows.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[color:var(--vb-line)] p-10 text-center text-zinc-400">
+        <p className="rounded-lg border border-solid border-[color:var(--vb-line)] p-10 text-center text-zinc-400">
           {reported ? 'No open reports. Nothing needs review right now.' : 'No pastes match.'}
         </p>
       ) : (

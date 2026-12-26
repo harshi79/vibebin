@@ -210,7 +210,7 @@ export default function CommandPalette({ username }: { username: string | null }
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center gap-3 border-b-2 border-[color:var(--vb-line)] px-4">
+        <div className="flex items-center gap-3 border-b border-[color:var(--vb-line)] px-4">
           <span className="font-mono text-sm text-brand-400" aria-hidden>$</span>
           <input
             ref={inputRef}
@@ -218,7 +218,7 @@ export default function CommandPalette({ username }: { username: string | null }
             maxLength={MAX_QUERY}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={page.lines > 0 ? 'Jump anywhere · :42 for a line · @ for symbols' : 'Jump to a page or search pastes…'}
-            className="h-14 w-full bg-transparent font-mono text-sm text-white outline-none placeholder:text-zinc-600"
+            className="h-14 w-full bg-transparent font-mono text-sm text-white outline-none placeholder:text-zinc-500"
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-results"
@@ -247,7 +247,7 @@ export default function CommandPalette({ username }: { username: string | null }
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-4 border-t border-[color:var(--vb-line)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-600">
+        <div className="flex items-center gap-4 border-t border-[color:var(--vb-line)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
           <span><kbd className="palette-kbd">↑↓</kbd> move</span>
           <span><kbd className="palette-kbd">Enter</kbd> open</span>
           <span className="ml-auto hidden sm:inline"><kbd className="palette-kbd">/</kbd> or <kbd className="palette-kbd">Ctrl K</kbd> anywhere</span>

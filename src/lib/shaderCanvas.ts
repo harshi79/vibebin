@@ -178,3 +178,45 @@ export function hexToRgb(value: unknown, fallback: [number, number, number]): [n
   const n = parseInt(hex, 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
+
+/**
+ * Liquid glass height field + surface normal (domain-warped fbm), adapted from
+ * the MIT "liquid-glass" hero preset by three3d.app. Defines hash/noise/fbm,
+ * `liquidHeight(p, t)` and `liquidNormal(p, t)`.
+ */
+export const GLSL_LIQUID = `
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = r * p * 2.02 + vec2(1.7, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+float liquidHeight(vec2 p, float t) {
+  vec2 q = vec2(fbm(p + vec2(0.0, t * 0.05)), fbm(p + vec2(5.2, 1.3) - t * 0.04));
+  return fbm(p + 2.6 * q);
+}
+
+vec3 liquidNormal(vec2 p, float t, out float h) {
+  float e = 0.035;
+  h = liquidHeight(p, t);
+  float hx = liquidHeight(p + vec2(e, 0.0), t) - h;
+  float hy = liquidHeight(p + vec2(0.0, e), t) - h;
+  return normalize(vec3(-hx, -hy, e * 0.9));
+}
+`;

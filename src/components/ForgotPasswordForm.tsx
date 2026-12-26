@@ -97,7 +97,7 @@ export default function ForgotPasswordForm() {
               🔑
             </div>
             <p className="eyebrow justify-center">Password recovery</p>
-            <h1 className="mt-4 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Reset your password
             </h1>
             <p className="mt-2 text-sm leading-6 text-zinc-400">

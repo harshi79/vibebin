@@ -470,7 +470,7 @@ describe('NotificationBell see-all and mobile sheet', () => {
       (b) => b.getAttribute('aria-label') === 'Close notifications',
     );
     expect(closeBtn).not.toBeNull();
-    expect(container.querySelector('[class*="bg-black/60"]')).not.toBeNull();
+    expect(container.querySelector('[data-notification-scrim]')).not.toBeNull();
     await click(closeBtn!);
     expect(panel()).toBeNull();
   });

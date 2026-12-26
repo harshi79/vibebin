@@ -232,7 +232,7 @@ export default function StickersAdminClient({ initial }: { initial: Sticker[] })
                 const c = ANIME_CATEGORIES[Math.floor(Math.random() * ANIME_CATEGORIES.length)];
                 loadCategory(c);
               }}
-              className="rounded border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-brand-400/60 hover:text-white"
+              className="rounded border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1 text-xs font-semibold text-zinc-300 transition-colors hover:border-brand-400/60 hover:text-white"
             >
               🎲 Random
             </button>
@@ -294,7 +294,7 @@ export default function StickersAdminClient({ initial }: { initial: Sticker[] })
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {list.length === 0 ? (
-              <p className="col-span-full rounded-lg border border-dashed border-[color:var(--vb-line)] p-10 text-center text-zinc-500">
+              <p className="col-span-full rounded-lg border border-solid border-[color:var(--vb-line)] p-10 text-center text-zinc-500">
                 No stickers yet.
               </p>
             ) : (
@@ -368,7 +368,7 @@ export default function StickersAdminClient({ initial }: { initial: Sticker[] })
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-md border border-brand-400/40 bg-amber-500 py-2.5 text-sm font-black uppercase tracking-wide text-black transition-all hover:-translate-x-px hover:-translate-y-px hover:bg-amber-400 active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-50"
+                className="w-full btn-primary !py-2.5 text-sm disabled:opacity-50"
               >
                 {busy ? 'Saving…' : 'Add sticker'}
               </button>

@@ -112,7 +112,7 @@ export default function FollowStats({ username, followersCount, followingCount, 
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/75 p-4 pt-[8vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 pt-[8vh] backdrop-blur-md"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setOpen(null);
           }}
@@ -121,9 +121,9 @@ export default function FollowStats({ username, followersCount, followingCount, 
             role="dialog"
             aria-modal="true"
             aria-label={open === 'followers' ? 'Followers' : 'Following'}
-            className="animate-pop w-full max-w-md overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)]"
+            className="animate-pop w-full max-w-md overflow-hidden glass rounded-2xl"
           >
-            <div className="flex items-center justify-between border-b-2 border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] px-5 py-3.5">
               <h3 className="text-sm font-bold text-white">
                 {open === 'followers' ? 'Followers' : 'Following'}
               </h3>

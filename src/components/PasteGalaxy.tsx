@@ -83,7 +83,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       mount.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x0c0e10, 0.055);
+      scene.fog = new THREE.FogExp2(0x05080d, 0.055);
       const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
       camera.position.set(0, 4.2, 9.5);
       camera.lookAt(0, 0, 0);
@@ -125,7 +125,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       galaxy.add(mesh);
 
       const haloGeo = new THREE.IcosahedronGeometry(1, 1);
-      const haloMat = new THREE.MeshBasicMaterial({ color: 0xe3b341, wireframe: true, transparent: true, opacity: 0 });
+      const haloMat = new THREE.MeshBasicMaterial({ color: 0xf6c177, wireframe: true, transparent: true, opacity: 0 });
       const halo = new THREE.Mesh(haloGeo, haloMat);
       galaxy.add(halo);
 
@@ -143,7 +143,7 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
       galaxy.add(new THREE.LineSegments(lineGeo, lineMat));
 
       const coreGeo = new THREE.IcosahedronGeometry(0.32, 2);
-      const coreMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, wireframe: true, transparent: true, opacity: 0.55 });
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.55 });
       const core = new THREE.Mesh(coreGeo, coreMat);
       galaxy.add(core);
 
@@ -170,8 +170,8 @@ export default function PasteGalaxy({ nodes }: { nodes: GalaxyNode[] }) {
         uniforms: {
           uTime: { value: 0 },
           uPixelRatio: { value: dpr },
-          uColorA: { value: new THREE.Color(0x4ade80) },
-          uColorB: { value: new THREE.Color(0xe3b341) },
+          uColorA: { value: new THREE.Color(0x5eead4) },
+          uColorB: { value: new THREE.Color(0xf6c177) },
         },
       });
       const stars = new THREE.Points(starGeo, starMat);

@@ -92,8 +92,8 @@ export default async function HomePage() {
       {/* Decorative watermark — pure CSS, aria-hidden, no content meaning. */}
       <p
         aria-hidden
-        className="pointer-events-none absolute -top-2 right-0 hidden select-none font-display font-black uppercase leading-none tracking-tighter text-transparent lg:block"
-        style={{ WebkitTextStroke: '2px rgba(255,255,255,0.05)', fontSize: 'clamp(6rem,14vw,11rem)' }}
+        className="pointer-events-none absolute -top-2 right-0 hidden select-none font-display font-semibold leading-none tracking-tighter text-transparent lg:block"
+        style={{ WebkitTextStroke: '1px rgba(255,255,255,0.07)', fontSize: 'clamp(6rem,14vw,11rem)' }}
       >
         VibeBin
       </p>
@@ -101,7 +101,7 @@ export default async function HomePage() {
       <section className="relative mx-auto flex max-w-4xl flex-col items-start text-left">
         <p className="eyebrow">$ vibebin --share --public</p>
 
-        <h1 className="mt-7 max-w-3xl text-balance text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl sm:leading-[0.95] lg:text-7xl">
+        <h1 className="mt-7 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl sm:leading-[1.05] lg:text-7xl">
           Sharing code, at{' '}
           <span
             className="text-transparent"
@@ -119,12 +119,12 @@ export default async function HomePage() {
         </p>
 
         <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          <Link href="/paste" className="btn-primary w-full !px-7 !py-3.5 text-base uppercase tracking-wide sm:w-auto">
+          <Link href="/paste" className="btn-primary w-full !px-7 !py-3.5 text-base sm:w-auto">
             Create paste
           </Link>
           <Link
             href="/search"
-            className="grid w-full place-items-center rounded-md border-2 border-[color:var(--vb-line)] px-7 py-3.5 font-display text-base font-bold uppercase tracking-wide text-zinc-200 transition-colors hover:border-brand-400/60 hover:text-white sm:w-auto"
+            className="btn-ghost w-full !px-7 !py-3.5 text-base sm:w-auto"
           >
             Explore pastes
           </Link>
@@ -178,7 +178,7 @@ export default async function HomePage() {
         <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
           <Reveal className="lg:col-span-3">
             <p className="eyebrow">What you share</p>
-            <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+            <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Pastes that look this good
             </h2>
             <div className="mt-5">
@@ -190,7 +190,7 @@ export default async function HomePage() {
 
           <Reveal delay={120} className="lg:col-span-2">
             <p className="eyebrow">Who you are</p>
-            <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+            <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Names with attitude
             </h2>
             <div className="mt-5">
@@ -208,7 +208,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="eyebrow">Live from the community</p>
-                <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+                <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                   The paste galaxy
                 </h2>
               </div>
@@ -226,7 +226,7 @@ export default async function HomePage() {
       <section className="mx-auto mt-20 max-w-6xl sm:mt-28">
         <Reveal>
           <p className="eyebrow">Why VibeBin</p>
-          <h2 className="mt-3 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+          <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
             Built different, on purpose
           </h2>
         </Reveal>
@@ -244,7 +244,7 @@ export default async function HomePage() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-base font-black uppercase tracking-tight text-white">
+                  <h3 className="text-base font-semibold tracking-tight text-white">
                     {feature.title}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p>
@@ -260,7 +260,7 @@ export default async function HomePage() {
         <Reveal>
           <div className="glass flex flex-col items-start gap-5 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div>
-              <h2 className="font-display text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
                 Your first paste is 10 seconds away
               </h2>
               <p className="mt-2 text-sm leading-6 text-zinc-400">

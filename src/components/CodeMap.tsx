@@ -131,7 +131,7 @@ export default function CodeMap({ data }: { data: CodeMapData }) {
             <ul className="pointer-events-none absolute bottom-3 left-4 flex gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400" aria-hidden>
               <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[color:var(--vb-accent)]" />code</li>
               <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[color:var(--vb-accent-2)]" />declaration</li>
-              <li className="flex items-center gap-1.5"><span className="h-2 w-2 bg-[#52606d]" />comment</li>
+              <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#56707e]" />comment</li>
             </ul>
           </div>
           <nav

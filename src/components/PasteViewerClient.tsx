@@ -15,7 +15,7 @@ export default function PasteViewerClient({ content, language }: Props) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)]">
-      <div className="flex items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line-soft)] bg-black/30 px-4 py-2.5 sm:px-5">
+      <div className="flex items-center justify-between gap-3 border-b border-[color:var(--vb-line-soft)] bg-black/30 px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="window-dots" aria-hidden="true">
             <span className="window-dot bg-rose-400/80" />

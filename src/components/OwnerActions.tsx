@@ -36,7 +36,7 @@ export default function OwnerActions({
     }
   }
 
-  const btn = 'btn-ghost !rounded-md !px-3 !py-2 text-xs font-bold uppercase tracking-wide';
+  const btn = 'btn-ghost !rounded-md !px-3 !py-2 text-xs font-semibold';
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2">

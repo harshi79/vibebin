@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useShaderCanvas } from '@/lib/shaderCanvas';
+import { GLSL_LIQUID, useShaderCanvas } from '@/lib/shaderCanvas';
 
-// Domain-warped flow field quantized into a monospace cell grid; each cell draws
-// a procedural glyph (dot, dash, plus, block) whose density follows the field.
+// A monospace field of procedural code glyphs seen through a sheet of liquid
+// glass: the liquid surface normal bends each pixel's lookup into the glyph
+// grid (refraction), and the same surface throws specular and fresnel light.
 const FRAG = `
 precision mediump float;
 uniform vec2 u_res;
@@ -12,28 +13,7 @@ uniform float u_time;
 uniform vec2 u_mouse;
 uniform float u_hover;
 uniform vec3 u_ripple;
-
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 4; i++) {
-    v += a * noise(p);
-    p = p * 2.03 + vec2(1.7, 9.2);
-    a *= 0.5;
-  }
-  return v;
-}
-
+${GLSL_LIQUID}
 float glyph(vec2 c, float level) {
   vec2 d = abs(c - 0.5);
   float dotG = step(length(c - 0.5), 0.12);
@@ -49,22 +29,11 @@ float glyph(vec2 c, float level) {
 }
 
 void main() {
-  vec2 frag = gl_FragCoord.xy;
-  float cellSize = 14.0;
-  vec2 cell = floor(frag / cellSize);
-  vec2 inCell = fract(frag / cellSize);
-  vec2 center = (cell + 0.5) * cellSize;
-
+  vec2 frag0 = gl_FragCoord.xy;
   float aspect = u_res.x / u_res.y;
-  vec2 uv = center / u_res;
-  vec2 p = vec2(uv.x * aspect, uv.y) * 2.2;
-  float t = u_time * 0.06;
-
-  vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
-  float field = fbm(p + 2.4 * q + vec2(t * 1.5, -t));
-
+  vec2 uv0 = frag0 / u_res;
+  vec2 here = vec2(uv0.x * aspect, uv0.y);
   vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);
-  vec2 here = vec2(uv.x * aspect, uv.y);
   float md = distance(here, m);
   float lens = u_hover * smoothstep(0.32, 0.0, md);
 
@@ -72,19 +41,37 @@ void main() {
   float age = u_ripple.z;
   float ring = smoothstep(0.05, 0.0, abs(rd - age * 0.9)) * smoothstep(1.4, 0.0, age);
 
-  float level = clamp(field * 1.25 - 0.18 + lens * 0.55 + ring * 0.8, 0.0, 1.0);
+  float h;
+  vec3 n = liquidNormal(here * 1.6, u_time * 0.5, h);
+  vec2 frag = frag0 + n.xy * (22.0 + 40.0 * lens + 60.0 * ring);
+
+  float cellSize = 14.0;
+  vec2 cell = floor(frag / cellSize);
+  vec2 inCell = fract(frag / cellSize);
+  vec2 uv = (cell + 0.5) * cellSize / u_res;
+  vec2 p = vec2(uv.x * aspect, uv.y) * 2.2;
+  float t = u_time * 0.06;
+  vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
+  float field = fbm(p + 2.4 * q + vec2(t * 1.5, -t));
+
+  float level = clamp(field * 1.25 - 0.2 + lens * 0.5 + ring * 0.8, 0.0, 1.0);
   float flicker = 0.85 + 0.15 * hash(cell + floor(u_time * 3.0));
   float g = glyph(inCell, level) * flicker;
 
-  vec3 green = vec3(0.29, 0.87, 0.5);
-  vec3 amber = vec3(0.89, 0.70, 0.25);
-  vec3 col = mix(green, amber, clamp(lens * 1.2 + ring, 0.0, 1.0));
-  float intensity = g * (0.08 + level * 0.34);
+  vec3 aqua = vec3(0.37, 0.92, 0.83);
+  vec3 sky = vec3(0.49, 0.83, 0.99);
+  vec3 amber = vec3(0.96, 0.76, 0.47);
+  vec3 col = mix(mix(aqua, sky, smoothstep(0.35, 0.8, h)), amber, clamp(lens * 1.2 + ring, 0.0, 1.0));
+  float intensity = g * (0.06 + level * 0.3);
 
-  float scan = 0.92 + 0.08 * sin(frag.y * 0.9);
-  float vignette = smoothstep(1.25, 0.25, distance(uv, vec2(0.5, 0.55)));
-  vec3 base = vec3(0.047, 0.055, 0.063);
-  gl_FragColor = vec4(base + col * intensity * scan * vignette, 1.0);
+  vec3 l = normalize(vec3(m - here, 0.8));
+  float spec = pow(clamp(dot(n, normalize(l + vec3(0.0, 0.0, 1.0))), 0.0, 1.0), 28.0);
+  float fres = pow(1.0 - n.z, 2.0);
+
+  float vignette = smoothstep(1.25, 0.25, distance(uv0, vec2(0.5, 0.55)));
+  vec3 base = vec3(0.02, 0.031, 0.051);
+  vec3 glassLight = aqua * fres * 0.5 + vec3(0.92, 0.98, 1.0) * spec * (0.06 + 0.22 * u_hover);
+  gl_FragColor = vec4(base + (col * intensity + glassLight) * vignette, 1.0);
 }
 `;
 

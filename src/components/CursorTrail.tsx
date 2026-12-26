@@ -109,7 +109,7 @@ export default function CursorTrail() {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (particles.length > 0) {
-        ctx.fillStyle = 'rgba(74, 222, 128, 1)';
+        ctx.fillStyle = 'rgba(94, 234, 212, 1)';
         for (const p of particles) {
           ctx.globalAlpha = Math.min(p.life / p.maxLife, 0.85);
           ctx.beginPath();

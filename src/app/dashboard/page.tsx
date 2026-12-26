@@ -32,7 +32,7 @@ export default async function DashboardPage({ searchParams }: Props) {
       <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
         <div className="card animate-fade-up rounded-xl px-5 py-5 sm:px-6 sm:py-6">
           <p className="eyebrow">Dashboard</p>
-          <h1 className="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
             Your paste workspace
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">

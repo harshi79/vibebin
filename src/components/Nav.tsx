@@ -93,13 +93,14 @@ export default function Nav({ session }: { session: NavUser }) {
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
       <nav
         ref={navRef}
-        className="glass mx-auto w-full max-w-7xl rounded-lg px-3 py-2.5 sm:px-4 sm:py-3"
+        className="glass glass--on-lens mx-auto w-full max-w-7xl rounded-[22px] px-3 py-2.5 sm:px-4 sm:py-3"
       >
+        <span aria-hidden className="glass-lens" />
         <div className="flex items-center gap-2 sm:gap-3">
           <Link href="/" className="flex min-w-0 flex-1 items-center gap-3 pr-1" aria-label="VibeBin home">
             <Logo />
             <div className="hidden min-w-0 lg:block">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-brand-300">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-300">
                 Developer pastebin
               </p>
               <p className="truncate font-mono text-[11px] text-zinc-500">
@@ -109,7 +110,7 @@ export default function Nav({ session }: { session: NavUser }) {
           </Link>
 
           {desktopLinks.length > 0 && (
-            <div className="hidden md:flex items-center gap-1 rounded-md border border-[color:var(--vb-line-soft)] bg-black/30 p-1">
+            <div className="hidden md:flex items-center gap-1 rounded-full border border-[color:var(--vb-line-soft)] bg-black/25 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
               {desktopLinks.map((link) => (
                 <NavLink key={link.href} href={link.href} label={link.label} active={pathname === link.href} />
               ))}
@@ -122,12 +123,12 @@ export default function Nav({ session }: { session: NavUser }) {
               onClick={() => window.dispatchEvent(new Event('vibebin:command-palette'))}
               aria-label="Open command palette"
               title="Command palette (Ctrl K)"
-              className="hidden h-10 items-center gap-1.5 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white lg:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-white/25 hover:text-white lg:inline-flex"
             >
               <span className="text-brand-400">$</span> Ctrl K
             </button>
             <SearchIcon />
-            <Link href={primaryHref} className="btn-primary !rounded-md !px-3.5 !py-2 text-sm uppercase tracking-wide sm:!px-4">
+            <Link href={primaryHref} className="btn-primary !px-3.5 !py-2 text-sm sm:!px-4">
               <span className="sm:hidden">Create</span>
               <span className="hidden sm:inline">Create paste</span>
             </Link>
@@ -148,7 +149,7 @@ export default function Nav({ session }: { session: NavUser }) {
                     setAccountOpen((open) => !open);
                     setMobileOpen(false);
                   }}
-                  className="inline-flex items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] sm:pr-3"
+                  className="inline-flex items-center gap-2 rounded-full border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] py-1 pl-1 pr-2.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.08] sm:pr-3"
                   title="Account menu"
                   aria-label="Account menu"
                   aria-haspopup="true"
@@ -160,7 +161,7 @@ export default function Nav({ session }: { session: NavUser }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={session.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-md bg-brand-500 text-xs font-black text-white">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-300 text-xs font-black text-[#042f2e]">
                       {(session.displayName || session.username).slice(0, 1).toUpperCase()}
                     </span>
                   )}
@@ -178,7 +179,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 </button>
 
                 {accountOpen && (
-                  <div id="account-menu-panel" className="animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] p-2">
+                  <div id="account-menu-panel" className="glass animate-pop absolute right-0 top-[calc(100%+0.65rem)] z-50 w-[min(16rem,calc(100vw-2rem))] rounded-2xl p-2">
                     <div className="rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-3 py-3 text-xs text-zinc-400">
                       <p className="font-semibold text-zinc-200">{session.displayName || session.username}</p>
                       <p className="mt-1 font-mono text-[11px] text-zinc-500">@{session.username}</p>
@@ -190,11 +191,11 @@ export default function Nav({ session }: { session: NavUser }) {
                       <MenuLink href="/bookmarks" label="Saved posts" />
                       <MenuLink href="/account" label="Account & security" />
                     </div>
-                    <div className="my-2 border-t-2 border-dashed border-[color:var(--vb-line-soft)]" />
+                    <div className="my-2 border-t border-[color:var(--vb-line-soft)]" />
                     <button
                       onClick={logout}
                       disabled={busy}
-                      className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+                      className="flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm font-semibold text-zinc-300 transition-colors hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
                     >
                       Log out
                     </button>
@@ -203,10 +204,10 @@ export default function Nav({ session }: { session: NavUser }) {
               </div>
             ) : (
               <div className="hidden items-center gap-2 md:flex">
-                <Link href="/login" className="btn-ghost !rounded-md !px-3.5 !py-2 text-sm">
+                <Link href="/login" className="btn-ghost !px-3.5 !py-2 text-sm">
                   Log in
                 </Link>
-                <Link href="/register" className="btn-primary !rounded-md !px-4 !py-2 text-sm uppercase tracking-wide">
+                <Link href="/register" className="btn-primary !px-4 !py-2 text-sm">
                   Sign up
                 </Link>
               </div>
@@ -218,7 +219,7 @@ export default function Nav({ session }: { session: NavUser }) {
                 setMobileOpen((open) => !open);
                 setAccountOpen(false);
               }}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228] md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] md:hidden"
               aria-expanded={mobileOpen}
               data-nav-toggle
               aria-controls="mobile-nav-panel"
@@ -232,14 +233,14 @@ export default function Nav({ session }: { session: NavUser }) {
         {mobileOpen && (
           <div
             id="mobile-nav-panel"
-            className="animate-pop mt-3 grid gap-2 rounded-lg border border-dashed border-[color:var(--vb-line)] bg-black/20 p-2 md:hidden"
+            className="animate-pop mt-3 grid gap-2 rounded-2xl border border-[color:var(--vb-line-soft)] bg-black/20 p-2 md:hidden"
           >
             {!session && (
               <div className="grid grid-cols-2 gap-2 pb-1">
-                <Link href="/login" className="btn-ghost !rounded-md !px-3 !py-2.5 text-sm">
+                <Link href="/login" className="btn-ghost !px-3 !py-2.5 text-sm">
                   Log in
                 </Link>
-                <Link href="/register" className="btn-primary !rounded-md !px-3 !py-2.5 text-sm">
+                <Link href="/register" className="btn-primary !px-3 !py-2.5 text-sm">
                   Sign up
                 </Link>
               </div>
@@ -249,10 +250,10 @@ export default function Nav({ session }: { session: NavUser }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-md border-2 px-3.5 py-3 text-left transition-colors ${
+                className={`rounded-xl border px-3.5 py-3 text-left transition-colors ${
                   pathname === link.href
                     ? 'border-brand-400/60 bg-brand-500/10'
-                    : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] hover:border-[color:var(--vb-line)] hover:bg-[#1d2228]'
+                    : 'border-[color:var(--vb-line-soft)] bg-[color:var(--vb-panel-2)] hover:border-[color:var(--vb-line)] hover:bg-white/[0.08]'
                 }`}
               >
                 <p className="text-sm font-semibold text-white">{link.label}</p>
@@ -270,9 +271,9 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   return (
     <Link
       href={href}
-      className={`rounded-md px-3.5 py-2 text-sm font-bold uppercase tracking-wide transition-all ${
+      className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all ${
         active
-          ? 'bg-brand-500 text-white'
+          ? 'bg-brand-300 text-[#042f2e] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_18px_-8px_rgba(94,234,212,0.7)]'
           : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
       }`}
     >

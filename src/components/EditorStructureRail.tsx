@@ -12,8 +12,8 @@ type Props = {
 };
 
 const COLORS: Record<number, string> = {
-  [LINE_COMMENT]: '#52606d',
-  [LINE_DECL]: '#e3b341',
+  [LINE_COMMENT]: '#56707e',
+  [LINE_DECL]: '#f6c177',
 };
 
 export default function EditorStructureRail({ lines, language, activeLine, scrollEl, onJump }: Props) {
@@ -58,7 +58,7 @@ export default function EditorStructureRail({ lines, language, activeLine, scrol
       if (kind === LINE_BLANK) continue;
       const x = 6 + Math.min(map.indents[i], 24) * 0.9;
       const len = Math.max(3, (map.heights[i] / 120) * (w - x - 6));
-      ctx.fillStyle = COLORS[kind] ?? `rgba(74, 222, 128, ${Math.max(0.35, 0.9 - map.indents[i] / 30)})`;
+      ctx.fillStyle = COLORS[kind] ?? `rgba(94, 234, 212, ${Math.max(0.35, 0.9 - map.indents[i] / 30)})`;
       ctx.fillRect(x, i * step, len, barH);
     }
     const active = Math.floor(activeLine / map.bucket);

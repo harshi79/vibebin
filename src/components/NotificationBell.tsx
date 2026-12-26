@@ -200,7 +200,7 @@ export default function NotificationBell({ onOpen }: Props) {
         ref={bellRef}
         type="button"
         onClick={toggle}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-[#3d454e] hover:bg-[#1d2228]"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
         aria-label={badge ? `Notifications, ${badge} unread` : 'Notifications'}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -222,7 +222,7 @@ export default function NotificationBell({ onOpen }: Props) {
         {badge && (
           <span
             aria-hidden
-            className="absolute -right-1.5 -top-1.5 grid min-w-[18px] place-items-center rounded-full border-2 border-[color:var(--vb-panel-2)] bg-red-500 px-1 text-[10px] font-black leading-[14px] text-white"
+            className="absolute -right-1.5 -top-1.5 grid min-w-[18px] place-items-center rounded-full border border-[color:var(--vb-panel-2)] bg-red-500 px-1 text-[10px] font-black leading-[14px] text-white"
           >
             {badge}
           </span>
@@ -235,16 +235,17 @@ export default function NotificationBell({ onOpen }: Props) {
           <div
             aria-hidden
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/60 md:hidden"
+            data-notification-scrim
+            className="fixed inset-0 z-40 bg-black/45 backdrop-blur-sm md:hidden"
           />
 
           <div
             id="notification-panel"
             role="dialog"
             aria-label="Notifications"
-            className="animate-pop fixed inset-x-2 bottom-2 z-50 flex max-h-[min(74dvh,32rem)] flex-col overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.65rem)] md:max-h-[26rem] md:w-[24rem]"
+            className="animate-pop fixed inset-x-2 bottom-2 z-50 flex max-h-[min(74dvh,32rem)] flex-col overflow-hidden glass rounded-2xl md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.65rem)] md:max-h-[26rem] md:w-[24rem]"
           >
-            <div className="flex items-center justify-between gap-2 border-b-2 border-dashed border-[color:var(--vb-line-soft)] px-4 py-3">
+            <div className="flex items-center justify-between gap-2 border-b border-solid border-[color:var(--vb-line-soft)] px-4 py-3">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-brand-300">
                 Notifications
               </p>
@@ -253,7 +254,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   type="button"
                   onClick={() => void markAll()}
                   disabled={unreadCount === 0 || markingAll}
-                  className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white disabled:opacity-50"
+                  className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-white/25 hover:text-white disabled:opacity-50"
                 >
                   {markingAll ? 'Marking…' : 'Mark all as read'}
                 </button>
@@ -261,7 +262,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close notifications"
-                  className="grid h-9 w-9 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white md:hidden"
+                  className="grid h-9 w-9 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-white/25 hover:text-white md:hidden"
                 >
                   ×
                 </button>
@@ -286,7 +287,7 @@ export default function NotificationBell({ onOpen }: Props) {
                   <button
                     type="button"
                     onClick={() => void refresh()}
-                    className="mt-3 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-[#3d454e] hover:text-white"
+                    className="mt-3 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
                   >
                     Try again
                   </button>
@@ -327,7 +328,7 @@ export default function NotificationBell({ onOpen }: Props) {
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="block border-t-2 border-dashed border-[color:var(--vb-line-soft)] px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-brand-300 transition-colors hover:bg-white/[0.06] hover:text-brand-200"
+              className="block border-t border-solid border-[color:var(--vb-line-soft)] px-4 py-3 text-center text-sm font-semibold text-brand-300 transition-colors hover:bg-white/[0.06] hover:text-brand-200"
             >
               See all notifications →
             </Link>

@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Sora, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Logo from '@/components/Logo';
 import CursorTrail from '@/components/CursorTrail';
 import ScrollProgress from '@/components/ScrollProgress';
 import CommandPalette from '@/components/CommandPalette';
+import AmbientGlass from '@/components/AmbientGlass';
+import GlassLight from '@/components/GlassLight';
 import { getSessionUser } from '@/lib/auth';
 import { loadStickerByToken } from '@/lib/stickerPack.server';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const archivo = Archivo({
+const sora = Sora({
   subsets: ['latin'],
-  weight: ['600', '700', '800', '900'],
-  variable: '--font-archivo',
+  variable: '--font-sora',
   display: 'swap',
 });
 
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0c0e10',
+  themeColor: '#05080d',
   colorScheme: 'dark',
 };
 
@@ -68,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${sora.variable} ${jetbrainsMono.variable}`}>
       <body className="relative font-sans antialiased">
         <a href="#main" className="skip-link">
           Skip to content
@@ -77,11 +78,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Scroll progress — fills as the visitor moves down the page. */}
         <ScrollProgress />
         <CommandPalette username={session?.user.username ?? null} />
-        {/* Quiet monochrome grid backdrop. */}
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-24 top-24 h-72 w-72 rotate-3 border border-white/[0.03]" />
-          <div className="absolute -right-28 bottom-24 h-80 w-80 -rotate-2 border border-white/[0.025]" />
-        </div>
+        <AmbientGlass />
+        <GlassLight />
+        <svg aria-hidden focusable="false" width="0" height="0" className="pointer-events-none absolute h-0 w-0 overflow-hidden">
+          <filter id="vb-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
 
         <Nav
           session={
@@ -101,7 +106,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <footer className="pb-10 sm:pb-12">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-            <div className="glass rounded-xl px-5 py-5 sm:px-6 sm:py-6">
+            <div className="glass rounded-[28px] px-5 py-5 sm:px-7 sm:py-6">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0">
                   <p className="eyebrow">Built for developers</p>

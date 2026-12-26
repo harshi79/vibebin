@@ -38,14 +38,14 @@ export default function AdminLoginForm() {
         className="w-full rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] px-4 py-2.5 text-sm text-zinc-100 outline-none transition-colors focus:border-amber-400/80"
       />
       {error && (
-        <p className="animate-pop rounded-md border-2 border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+        <p className="animate-pop rounded-md border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={busy || !pw}
-        className="w-full rounded-md border border-brand-400/40 bg-amber-500 py-3 text-sm font-black uppercase tracking-wide text-black transition-all hover:-translate-x-px hover:-translate-y-px hover:bg-amber-400 active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-50"
+        className="w-full btn-primary !py-3 text-sm disabled:opacity-50"
       >
         {busy ? 'Checking…' : 'Sign in'}
       </button>

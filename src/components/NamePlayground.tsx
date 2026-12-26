@@ -10,7 +10,7 @@ const SHOWCASE: NameEffect[] = [
 ];
 
 const PALETTES = [
-  { label: 'Phosphor', from: '#4ade80', to: '#e3b341' },
+  { label: 'Glacier', from: '#5eead4', to: '#f6c177' },
   { label: 'Tide', from: '#22d3ee', to: '#3b82f6' },
   { label: 'Ember', from: '#f97316', to: '#facc15' },
   { label: 'Bloom', from: '#f472b6', to: '#fb7185' },
@@ -101,7 +101,7 @@ export default function NamePlayground() {
               aria-label={`${p.label} colors`}
               aria-pressed={i === palette}
               onClick={() => setPalette(i)}
-              className="h-7 w-7 rounded-sm border-2 transition-transform hover:-translate-y-0.5"
+              className="h-7 w-7 rounded-sm border transition-transform hover:-translate-y-0.5"
               style={{
                 background: `linear-gradient(135deg, ${p.from}, ${p.to})`,
                 borderColor: i === palette ? '#fff' : 'var(--vb-line)',

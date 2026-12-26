@@ -290,7 +290,7 @@ export default function ReactionBar({ pasteId, initialCounts, initialMine, guest
           aria-label={mine ? `Change reaction (current ${mine})` : 'React to this paste'}
           title={mine ? 'Change reaction' : 'React'}
           data-current-reaction={mine ?? ''}
-          className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md border-2 px-2.5 py-2 text-xs font-bold uppercase tracking-wide transition-all active:translate-x-px active:translate-y-px sm:min-h-0 ${
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md border px-2.5 py-2 text-xs font-semibold transition-all active:scale-[0.97] sm:min-h-0 ${
             active
               ? 'border-brand-400/70 bg-brand-500/15 text-brand-200 hover:bg-brand-500/25'
               : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-300 hover:border-brand-400/50 hover:text-brand-300'
@@ -340,7 +340,7 @@ export default function ReactionBar({ pasteId, initialCounts, initialMine, guest
                 : `${isActive ? 'Remove' : 'React with'} ${entry.reaction}`
             }
             title={isActive ? 'You reacted — click to remove' : 'React'}
-            className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-md border-2 px-2 py-1 text-xs font-bold transition-all active:translate-x-px active:translate-y-px sm:min-h-0 ${
+            className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-md border px-2 py-1 text-xs font-bold transition-all active:scale-[0.97] sm:min-h-0 ${
               isActive
                 ? 'border-brand-400/70 bg-brand-500/15 text-brand-200 hover:bg-brand-500/25'
                 : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-300 hover:border-brand-400/50 hover:text-brand-300'

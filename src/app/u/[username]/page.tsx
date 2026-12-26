@@ -150,11 +150,11 @@ export default async function ProfilePage({ params }: Props) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end">
             <div
-              className="w-fit rounded-full border-2 p-1"
+              className="w-fit rounded-full border p-1 backdrop-blur-xl"
               style={{
-                borderColor: 'var(--vb-line)',
+                borderColor: 'var(--vb-line-hi)',
                 background: 'var(--vb-panel)',
-                boxShadow: `6px 6px 0 var(--vb-ink)`,
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 40px -16px rgba(0,0,0,0.9), 0 0 0 6px rgba(255,255,255,0.03)',
               }}
             >
               <Avatar
@@ -169,7 +169,7 @@ export default async function ProfilePage({ params }: Props) {
                   unicode status and the animated sticker/GIF status share
                   the exact same vertically-centered slot. */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h1 className="inline-flex min-w-0 items-center break-words text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
+                <h1 className="inline-flex min-w-0 items-center break-words text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
                   <NameDisplay
                     text={profile.displayName || user.username}
                     from={profile.nameFrom}
@@ -223,7 +223,7 @@ export default async function ProfilePage({ params }: Props) {
           {badges.map((badge) => (
             <span
               key={badge.id}
-              className="inline-flex items-center gap-1 rounded border border-black/40 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-white"
+              className="inline-flex items-center gap-1 rounded border border-black/40 px-2.5 py-1 font-mono text-[11px] font-semibold text-white"
               style={{ background: `linear-gradient(100deg, ${badge.from}, ${badge.to})` }}
               title={badge.label}
             >
@@ -260,7 +260,7 @@ export default async function ProfilePage({ params }: Props) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-bold transition-transform hover:-translate-x-px hover:-translate-y-px hover:brightness-110"
+                  className="flex items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-bold transition-transform hover:-translate-y-px hover:brightness-110"
                   style={{
                     borderColor: `${accent}66`,
                     background: `${accent}14`,
@@ -283,7 +283,7 @@ export default async function ProfilePage({ params }: Props) {
       {constellation.length >= 3 && (
         <section className="mt-10" aria-labelledby="constellation-heading">
           <p className="eyebrow">Constellation</p>
-          <h2 id="constellation-heading" className="mb-4 mt-2 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+          <h2 id="constellation-heading" className="mb-4 mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
             {profile.displayName || user.username}&apos;s universe
           </h2>
           <PasteGalaxy nodes={constellation} />
@@ -293,7 +293,7 @@ export default async function ProfilePage({ params }: Props) {
       <section className="mt-10">
         {pinned.length > 0 && (
           <>
-            <h2 className="mb-4 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">Pinned</h2>
+            <h2 className="mb-4 text-xl font-semibold tracking-tight text-white sm:text-2xl">Pinned</h2>
             <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {pinned.map((paste) => (
                 <PasteCard key={paste.id} paste={paste} />
@@ -302,7 +302,7 @@ export default async function ProfilePage({ params }: Props) {
           </>
         )}
 
-        <h2 className="mb-4 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">Pastes</h2>
+        <h2 className="mb-4 text-xl font-semibold tracking-tight text-white sm:text-2xl">Pastes</h2>
         {rest.length === 0 && pinned.length === 0 ? (
           <p className="card rounded-lg px-6 py-8 text-center text-zinc-400 sm:px-8 sm:py-10">
             {isOwner ? (

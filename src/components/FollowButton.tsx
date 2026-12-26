@@ -82,12 +82,12 @@ export default function FollowButton({
         disabled={busy}
         aria-pressed={following}
         aria-label={following ? `Unfollow ${username}` : `Follow ${username}`}
-        className={`group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border-2 font-bold uppercase tracking-wide transition-all active:translate-x-px active:translate-y-px disabled:cursor-wait disabled:opacity-60 ${
+        className={`group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border font-semibold transition-all active:scale-[0.97] disabled:cursor-wait disabled:opacity-60 ${
           fullWidth ? 'w-full' : ''
         } ${size === 'sm' ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'} ${
           following
             ? 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-200 hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-300'
-            : 'border-brand-400/40 bg-brand-500 text-white hover:-translate-x-px hover:-translate-y-px hover:bg-brand-500'
+            : 'border-brand-400/40 bg-brand-300 text-[#042f2e] hover:-translate-y-px hover:bg-brand-500'
         }`}
       >
         {following ? (

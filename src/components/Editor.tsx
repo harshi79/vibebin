@@ -59,7 +59,7 @@ const COLORS = [
 ] as const;
 
 const tb =
-  'inline-flex items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-all hover:border-[#3d454e] hover:bg-[#1d2228] hover:text-white active:translate-x-px active:translate-y-px';
+  'inline-flex items-center gap-2 rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-semibold text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:scale-[0.97]';
 const tbActive = 'border-brand-400/70 bg-brand-600/25 text-white';
 
 function emptyDoc(): RichDoc {
@@ -849,14 +849,14 @@ export default function Editor({ username }: Props) {
       }}
       className="glass animate-fade-up overflow-hidden rounded-xl"
     >
-      <div className="border-b-2 border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-4 py-4 sm:px-6 sm:py-5">
+      <div className="border-b border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="eyebrow">Unified editor</p>
             <input
               type="text"
               aria-label="Paste title"
-              className="mt-3 w-full bg-transparent text-[1.9rem] font-black uppercase tracking-tight text-white placeholder-zinc-600 outline-none sm:text-[2.2rem]"
+              className="mt-3 w-full bg-transparent text-[1.9rem] font-semibold tracking-tight text-white placeholder-zinc-600 outline-none sm:text-[2.2rem]"
               placeholder="Untitled paste"
               value={title}
               maxLength={120}
@@ -900,7 +900,7 @@ export default function Editor({ username }: Props) {
         </div>
       </div>
 
-      <div className="border-b-2 border-[color:var(--vb-line-soft)] bg-black/[0.25] px-4 py-3 sm:px-5">
+      <div className="border-b border-[color:var(--vb-line-soft)] bg-black/[0.25] px-4 py-3 sm:px-5">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
@@ -1123,7 +1123,7 @@ export default function Editor({ username }: Props) {
 
       <div className="px-4 pb-3 pt-4 sm:px-5 sm:pt-5">
         <div className="overflow-hidden rounded-lg border border-[color:var(--vb-line)] bg-[color:var(--vb-inset)] shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line-soft)] bg-black/30 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--vb-line-soft)] bg-black/30 px-4 py-3">
             <div className="flex items-center gap-3">
               <span className="window-dots" aria-hidden="true">
                 <span className="window-dot bg-rose-400/80" />
@@ -1225,7 +1225,7 @@ export default function Editor({ username }: Props) {
         {!showPreview && languageGuess && (
           <div
             role="status"
-            className="language-hint mt-3 flex flex-wrap items-center gap-3 border-2 border-[color:var(--vb-accent-2)] bg-black/40 px-3 py-2 text-xs text-zinc-300"
+            className="language-hint mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[color:var(--vb-accent-2)]/50 bg-amber-300/[0.06] px-3 backdrop-blur-md py-2 text-xs text-zinc-300"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--vb-accent-2)]">Detected</span>
             <span>
@@ -1266,7 +1266,7 @@ export default function Editor({ username }: Props) {
 
       <div
         className={`flex flex-col gap-4 px-4 py-4 sm:px-5 sm:flex-row sm:items-center sm:justify-between ${
-          error ? '' : 'border-t-2 border-[color:var(--vb-line-soft)]'
+          error ? '' : 'border-t border-[color:var(--vb-line-soft)]'
         }`}
       >
         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
@@ -1309,8 +1309,8 @@ export default function Editor({ username }: Props) {
                   role="tab"
                   aria-selected={stickerTab === 'pack'}
                   onClick={() => switchStickerTab('pack')}
-                  className={`rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors ${
-                    stickerTab === 'pack' ? 'bg-brand-500 text-white' : 'text-zinc-500 hover:text-zinc-200'
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    stickerTab === 'pack' ? 'bg-brand-300 text-[#042f2e]' : 'text-zinc-500 hover:text-zinc-200'
                   }`}
                 >
                   Stickers
@@ -1320,8 +1320,8 @@ export default function Editor({ username }: Props) {
                   role="tab"
                   aria-selected={stickerTab === 'anime'}
                   onClick={() => switchStickerTab('anime')}
-                  className={`rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors ${
-                    stickerTab === 'anime' ? 'bg-brand-500 text-white' : 'text-zinc-500 hover:text-zinc-200'
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    stickerTab === 'anime' ? 'bg-brand-300 text-[#042f2e]' : 'text-zinc-500 hover:text-zinc-200'
                   }`}
                 >
                   Anime GIFs
@@ -1366,7 +1366,7 @@ export default function Editor({ username }: Props) {
                         title={g.label}
                         disabled={importingGif === g.url}
                         onClick={() => importAndInsertGif(g.url, { source: 'giphy', id: g.id })}
-                        className="flex aspect-square min-h-[58px] items-center justify-center overflow-hidden rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-[#14141e]"
+                        className="flex aspect-square min-h-[58px] items-center justify-center overflow-hidden rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-white/[0.08]"
                       >
                         <img
                           src={g.preview || g.url}
@@ -1398,7 +1398,7 @@ export default function Editor({ username }: Props) {
                             })
                           : applyStickerToActiveLine(g.token)
                       }
-                      className="flex aspect-square min-h-[58px] items-center justify-center rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-[#14141e]"
+                      className="flex aspect-square min-h-[58px] items-center justify-center rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-white/[0.08]"
                     >
                       {g.url ? (
                         <img
@@ -1428,7 +1428,7 @@ export default function Editor({ username }: Props) {
                     key={s.token}
                     title={`${s.token} — ${s.label || ''}`}
                     onClick={() => applyStickerToActiveLine(s.token, s.url)}
-                    className="flex aspect-square min-h-[58px] items-center justify-center rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-[#14141e]"
+                    className="flex aspect-square min-h-[58px] items-center justify-center rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] transition-colors hover:border-brand-400/60 hover:bg-white/[0.08]"
                   >
                     {s.url ? (
                       <img

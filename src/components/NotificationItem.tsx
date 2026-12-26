@@ -32,7 +32,7 @@ function NotificationTypeIcon({ type }: { type: NotificationType }) {
   return (
     <span
       aria-hidden
-      className={`grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 ${tone}`}
+      className={`grid h-11 w-11 shrink-0 place-items-center rounded-md border ${tone}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -175,8 +175,8 @@ export default function NotificationItem({
           ? `card relative flex gap-3.5 overflow-hidden rounded-lg px-4 py-4 transition-all sm:px-5 sm:py-5 ${
               n.isRead
                 ? 'bg-[color:var(--vb-panel)]'
-                : 'border-brand-400/55 bg-brand-500/[0.08] shadow-[5px_5px_0_0_rgba(139,92,246,0.25)]'
-            } ${busy ? 'opacity-70' : 'hover:border-[#3d454e] hover:-translate-y-0.5'}`
+                : 'border-brand-400/55 bg-brand-500/[0.08] shadow-[0_16px_40px_-18px_rgba(94,234,212,0.45)]'
+            } ${busy ? 'opacity-70' : 'hover:border-white/25 hover:-translate-y-0.5'}`
           : `relative flex gap-2.5 px-3.5 py-3 transition-colors md:px-4 ${
               n.isRead ? 'bg-transparent' : 'bg-brand-500/[0.08]'
             }`
@@ -284,8 +284,8 @@ export default function NotificationItem({
             aria-label={n.message ? `View post: ${n.message}` : 'View post'}
             className={
               center
-                ? 'mt-3 block rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-3 py-3 transition-colors hover:border-[color:var(--vb-line)] hover:bg-[#15151f]'
-                : 'mt-2 block rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-2.5 py-2 transition-colors hover:border-[color:var(--vb-line)] hover:bg-[#15151f]'
+                ? 'mt-3 block rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-3 py-3 transition-colors hover:border-[color:var(--vb-line)] hover:bg-white/[0.08]'
+                : 'mt-2 block rounded-md border border-[color:var(--vb-line-soft)] bg-[color:var(--vb-inset)] px-2.5 py-2 transition-colors hover:border-[color:var(--vb-line)] hover:bg-white/[0.08]'
             }
           >
             {n.message && (
@@ -328,7 +328,7 @@ export default function NotificationItem({
             <div
               aria-hidden
               onClick={closeAdminPopup}
-              className="absolute inset-0 bg-black/75 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-black/50 backdrop-blur-md"
             />
             <div
               ref={dialogRef}
@@ -336,9 +336,9 @@ export default function NotificationItem({
               aria-modal="true"
               aria-label={n.title}
               tabIndex={-1}
-              className="relative flex max-h-[82dvh] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)] outline-none"
+              className="relative flex max-h-[82dvh] w-full max-w-lg flex-col overflow-hidden glass rounded-2xl outline-none"
             >
-              <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-[color:var(--vb-line-soft)] px-4 py-3 sm:px-5 sm:py-4">
+              <div className="flex items-start justify-between gap-3 border-b border-solid border-[color:var(--vb-line-soft)] px-4 py-3 sm:px-5 sm:py-4">
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300">
                     Admin broadcast
@@ -351,7 +351,7 @@ export default function NotificationItem({
                   type="button"
                   onClick={closeAdminPopup}
                   aria-label="Close broadcast"
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-[#3d454e] hover:text-white"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-lg leading-none text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
                 >
                   ×
                 </button>

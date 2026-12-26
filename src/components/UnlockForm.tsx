@@ -60,7 +60,7 @@ export default function UnlockForm({ pasteId }: { pasteId: string }) {
       <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-2xl sm:h-14 sm:w-14">
         🔒
       </div>
-      <h2 className="text-xl font-black uppercase tracking-tight text-white sm:text-2xl">Password protected</h2>
+      <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">Password protected</h2>
       <p className="mb-6 mt-2 text-sm leading-6 text-zinc-400">
         Enter the password to view this paste.
       </p>
@@ -77,7 +77,7 @@ export default function UnlockForm({ pasteId }: { pasteId: string }) {
         <button
           type="submit"
           disabled={busy || !password}
-          className="btn-primary w-full justify-center py-2.5 text-sm font-bold uppercase tracking-wide"
+          className="btn-primary w-full justify-center py-2.5 text-sm font-semibold"
         >
           {busy ? 'Unlocking…' : 'Unlock paste'}
         </button>

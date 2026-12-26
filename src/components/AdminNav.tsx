@@ -23,7 +23,7 @@ export default function AdminNav({ active }: { active?: string }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[color:var(--vb-line)] pb-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--vb-line)] pb-3">
       <div className="flex flex-wrap items-center gap-1.5">
         {ITEMS.map((it, i) => {
           const on = active ? it.href === active : pathname === it.href;
@@ -32,10 +32,10 @@ export default function AdminNav({ active }: { active?: string }) {
               key={it.href}
               href={it.href}
               style={{ animationDelay: `${i * 50}ms` }}
-              className={`admin-tab rounded-md border-2 px-3 py-1.5 text-sm font-bold uppercase tracking-wide hover:-translate-y-px ${
+              className={`admin-tab rounded-full border px-3.5 py-1.5 text-sm font-semibold hover:-translate-y-px ${
                 on
                   ? 'is-on border-brand-400/70 bg-brand-600/25 text-white'
-                  : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:border-[#3d454e] hover:text-white'
+                  : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-400 hover:border-white/25 hover:text-white'
               }`}
             >
               {it.label}
@@ -45,7 +45,7 @@ export default function AdminNav({ active }: { active?: string }) {
       </div>
       <button
         onClick={logout}
-        className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
+        className="rounded-full border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3.5 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
       >
         Sign out
       </button>

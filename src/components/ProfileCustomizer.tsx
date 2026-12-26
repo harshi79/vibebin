@@ -98,9 +98,9 @@ export default function ProfileCustomizer({
   const label = 'mb-2 block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-500';
   const card = 'card rounded-xl p-5 sm:p-6';
   const tabBtn = (active: boolean) =>
-    `inline-flex min-h-[2.75rem] flex-1 items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold uppercase tracking-wide transition-all sm:flex-none ${
+    `inline-flex min-h-[2.75rem] flex-1 items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-all sm:flex-none ${
       active
-        ? 'bg-brand-500 text-white'
+        ? 'bg-brand-300 text-[#042f2e]'
         : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
     }`;
 
@@ -131,7 +131,7 @@ export default function ProfileCustomizer({
       <div className="animate-fade-up space-y-5">
         <div className="card rounded-xl px-5 py-5 sm:px-6 sm:py-6">
           <p className="eyebrow">Profile studio</p>
-          <h2 className="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-4xl">
             Customize your public presence
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
@@ -153,7 +153,7 @@ export default function ProfileCustomizer({
 
         {tab === 'profile' && (
           <div className={card}>
-            <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-white">Profile</h2>
+            <h2 className="mb-4 text-lg font-semibold tracking-tight text-white">Profile</h2>
             <div className="space-y-4">
               <div>
                 <label className={label}>Display name</label>
@@ -189,7 +189,7 @@ export default function ProfileCustomizer({
             <hr className="my-5 border-white/5" />
 
             <div>
-              <h2 className="mb-1 text-lg font-black uppercase tracking-tight text-white">Emoji status</h2>
+              <h2 className="mb-1 text-lg font-semibold tracking-tight text-white">Emoji status</h2>
               <p className="mb-3 text-xs leading-5 text-zinc-500">
                 A custom emoji shown beside your name and username. Pick from the selector or type
                 your own — remove it any time.
@@ -310,7 +310,7 @@ export default function ProfileCustomizer({
 
             <hr className="my-5 border-white/5" />
 
-            <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-white">Media (URLs only)</h2>
+            <h2 className="mb-4 text-lg font-semibold tracking-tight text-white">Media (URLs only)</h2>
             <p className="mb-4 text-xs leading-5 text-zinc-500">
               Direct uploads are disabled to keep the database small. Host your avatar and banner
               anywhere (your own CDN, Discord, Imgur, catbox, etc.) and paste the URL below.
@@ -393,14 +393,14 @@ export default function ProfileCustomizer({
         {tab === 'name' && (
           <>
             <div className={card}>
-              <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-white">One-click effect templates</h2>
+              <h2 className="mb-4 text-lg font-semibold tracking-tight text-white">One-click effect templates</h2>
               <div className="flex flex-wrap gap-2">
                 {templates.map((template) => (
                   <button
                     key={template.id}
                     type="button"
                     onClick={() => applyTemplate(template)}
-                    className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-zinc-200 transition-all hover:-translate-x-px hover:-translate-y-px hover:border-brand-400/60 hover:bg-[#1d2228]"
+                    className="rounded-md border border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] px-3 py-2 text-xs font-semibold text-zinc-200 transition-all hover:-translate-y-px hover:border-brand-400/60 hover:bg-white/[0.08]"
                   >
                     {template.label}
                   </button>
@@ -409,7 +409,7 @@ export default function ProfileCustomizer({
             </div>
 
             <div className={card}>
-              <h2 className="mb-4 text-lg font-black uppercase tracking-tight text-white">Name styling</h2>
+              <h2 className="mb-4 text-lg font-semibold tracking-tight text-white">Name styling</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className={label}>Color style</label>
@@ -584,7 +584,7 @@ export default function ProfileCustomizer({
 
       <div className="lg:sticky lg:top-24 lg:self-start">
         <p className="eyebrow">Live preview</p>
-        <div className="animate-fade-up mt-3 overflow-hidden rounded-xl border border-[color:var(--vb-line)] bg-[color:var(--vb-panel)]">
+        <div className="animate-fade-up mt-3 overflow-hidden glass rounded-2xl">
           <div className="relative h-36">
             {state.bannerUrl && state.bannerType === 'video' ? (
               <video
@@ -628,7 +628,7 @@ export default function ProfileCustomizer({
                 }}
               />
             ) : (
-              <span className="grid h-16 w-16 place-items-center rounded-full border bg-brand-500 text-xl font-black text-[#052e16]" style={{ borderColor: 'var(--vb-line)' }}>
+              <span className="grid h-16 w-16 place-items-center rounded-full border bg-brand-500 text-xl font-black text-[#042f2e]" style={{ borderColor: 'var(--vb-line)' }}>
                 {(state.displayName || username).slice(0, 1).toUpperCase()}
               </span>
             )}

@@ -55,7 +55,7 @@ export default function AuthForm({
       <div className="grid w-full max-w-5xl gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
         <div className="hidden lg:block lg:pr-6">
           <p className="eyebrow">Welcome to VibeBin</p>
-          <h1 className="mt-4 max-w-xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white xl:text-5xl">
+          <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight text-white xl:text-5xl">
             A better home for pastes and developer profiles.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-8 text-zinc-400">
@@ -79,7 +79,7 @@ export default function AuthForm({
                 </svg>
               </div>
               <p className="eyebrow justify-center">Account access</p>
-              <h1 className="mt-4 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 {isRegister ? 'Create your account' : 'Sign in'}
               </h1>
               <p className="mt-2 text-sm leading-6 text-zinc-400">

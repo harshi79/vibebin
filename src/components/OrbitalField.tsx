@@ -14,15 +14,15 @@ float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); 
 mat2 rot(float a){ float c = cos(a); float s = sin(a); return mat2(c, -s, s, c); }
 
 vec3 orbit(vec2 p, vec2 m, float t){
-  vec3 col = vec3(0.047, 0.055, 0.063);
+  vec3 col = vec3(0.02, 0.031, 0.051);
   p -= m * 0.07;
   p = rot(0.18 + m.x * 0.12) * p;
   float tilt = 0.36 + m.y * 0.08;
-  col += vec3(0.89, 0.70, 0.25) * 0.012 / (dot(p, p) + 0.012);
+  col += vec3(0.96, 0.76, 0.47) * 0.012 / (dot(p, p) + 0.012);
   for (int i = 0; i < 4; i++){
     float rr = 0.25 + float(i) * 0.17;
     float ring = abs(length(p / vec2(1.6, tilt)) - rr);
-    col += vec3(0.35, 0.6, 0.45) * exp(-ring * 260.0) * 0.08;
+    col += vec3(0.3, 0.62, 0.7) * exp(-ring * 260.0) * 0.08;
   }
   for (int i = 0; i < 72; i++){
     float fi = float(i);
@@ -33,7 +33,7 @@ vec3 orbit(vec2 p, vec2 m, float t){
     float front = 0.5 + 0.5 * sin(a);
     vec2 dv = p - c;
     float d2 = dot(dv, dv);
-    vec3 pc = mix(vec3(0.29, 0.87, 0.5), vec3(0.89, 0.70, 0.25), step(0.62, hash(vec2(fi, 7.0))));
+    vec3 pc = mix(vec3(0.37, 0.92, 0.83), vec3(0.96, 0.76, 0.47), step(0.62, hash(vec2(fi, 7.0))));
     col += pc * (0.000035 + 0.00006 * front) / (d2 + 0.00004);
   }
   return col;

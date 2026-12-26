@@ -14,7 +14,7 @@ export default function SearchButton() {
       className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors ${
         active
           ? 'border-brand-400/60 bg-brand-500/15 text-brand-200'
-          : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-300 hover:border-[#3d454e] hover:bg-[#1d2228] hover:text-white'
+          : 'border-[color:var(--vb-line)] bg-[color:var(--vb-panel-2)] text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white'
       }`}
     >
       <svg viewBox="0 0 20 20" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
